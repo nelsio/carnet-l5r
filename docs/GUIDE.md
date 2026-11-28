@@ -144,15 +144,14 @@ Dans la Bibliothèque vide, **Modèles de personnage** propose trois fiches comp
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/sombre/04-fiche.png">
-  <img src="img/guide/04-fiche.png" alt="Fiche de Kakita Haruto sur ordinateur, six zones marquées d'un sceau" width="640">
+  <img src="img/guide/04-fiche.png" alt="Fiche de Kakita Haruto sur ordinateur, cinq zones marquées d'un sceau" width="640">
 </picture>
 
 - **一** (1) **Bibliothèque** : retrouver toutes tes fiches.
-- **二** (2) **Lanceur de dés** : afficher ou masquer le lanceur, à droite de l'écran.
-- **三** (3) **Ressources** : le portail des Chroniques de Rokugan, ce guide, les nouveautés.
-- **四** (4) **Fiche · Assistant L5R · Statistiques** : les trois écrans du Carnet.
-- **五** (5) **Barre d'état** : blessures, Vide, déplacement, ND d'armure. Elle te suit quand tu défiles.
-- **六** (6) **Edit** : passe le bloc en saisie ; **Terminer** le referme.
+- **二** (2) **Ressources** : le portail des Chroniques de Rokugan, ce guide, les nouveautés.
+- **三** (3) **Fiche · Assistant L5R · Statistiques** : les trois écrans du Carnet.
+- **四** (4) **Barre d'état** : blessures, Vide, déplacement, ND d'armure. Elle te suit quand tu défiles.
+- **五** (5) **Edit** : passe le bloc en saisie ; **Terminer** le referme.
 
 Ta fiche s'enregistre d'elle-même à chaque modification.
 
@@ -175,7 +174,7 @@ Sur téléphone, la même fiche tient sur une colonne :
   <img src="img/guide/04-fiche-mobile.png" alt="Fiche de Kakita Haruto sur téléphone, trois zones marquées d'un sceau" width="256">
 </picture>
 
-- **一** (1) **Boutons ronds de l'en-tête** : Bibliothèque, lanceur de dés, thème, Ressources.
+- **一** (1) **Boutons ronds de l'en-tête** : Bibliothèque, thème, Ressources.
 - **二** (2) **Barre d'état** : la même qu'à l'ordinateur, en plus compact.
 - **三** (3) **Fiche · Assistant · Statistiques** : les onglets passent en bas de l'écran.
 - **四** (4) **FR | EN** : la langue, au bout de la rangée.
@@ -317,22 +316,23 @@ Choisir une action ouvre le **lanceur** (un panneau qui monte du bas sur mobile)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/sombre/06-lanceur.png">
-  <img src="img/guide/06-lanceur.png" alt="Lanceur de dés après une Attaque · Katana réussie, cinq zones marquées d'un sceau" width="304">
+  <img src="img/guide/06-lanceur.png" alt="Lanceur de dés après une Attaque · Katana réussie, six zones marquées d'un sceau" width="304">
 </picture>
 
-- **一** (1) **Réserve** : `5g3` = 5 dés lancés, 3 gardés.
-- **二** (2) **Réussite** : ta chance de réussite contre le ND final.
-- **三** (3) **Augm. libres** : les augmentations que tu annonces, `+5` au ND chacune.
-- **四** (4) **Lancer** : l'outil lance les dés pour toi.
-- **五** (5) **Résultat** : les dés gardés, le total contre le ND et la marge.
+- **一** (1) **Dés : Carnet | Vrais dés** : qui lance les dés, le Carnet ou toi (voir plus bas).
+- **二** (2) **Réserve** : `5g3` = 5 dés lancés, 3 gardés.
+- **三** (3) **Réussite** : ta chance de réussite contre le ND final.
+- **四** (4) **Augm. libres** : les augmentations que tu annonces, `+5` au ND chacune.
+- **五** (5) **Lancer** : l'outil lance les dés pour toi.
+- **六** (6) **Résultat** : les dés gardés, le total contre le ND et la marge.
 
 Le lanceur donne aussi **Min · Moy. · Max**, les augmentations gratuites, le bonus fixe, le point de Vide, la **spécialisation** (elle relance les `1`), les manœuvres des attaques, et la ligne **« lancer à la main »** : les règles de relance pour **jouer avec tes propres dés** (« Les `10` explosent… », bonus à ajouter au total). Les augmentations sont limitées par ton Anneau de Vide.
 
-**Dés de l'outil ou vrais dés ?** Par défaut, l'outil lance les dés : bouton **Lancer**, résultat et historique. Pour jouer avec tes dés, appuie sur **Lanceur de dés** dans l'en-tête (l'icône de dé sur mobile) pour le masquer. Le choix est mémorisé. Avec tes dés, quand le score compte pour la suite (Initiative, attaques, Défense totale), saisis ton **Total** dans **Ton jet aux vrais dés** puis **Noter le résultat** : le Carnet affiche ton Initiative, ajoute la Défense totale à ton ND d'armure et pré-remplit les dégâts (Augmentation des dégâts, Feinte), comme s'il avait lancé. Le total est celui de la ligne « lancer à la main », bonus compris.
+**Dés de l'outil ou vrais dés ?** Par défaut, l'outil lance les dés : bouton **Lancer**, résultat et historique. La bascule **Dés : Carnet | Vrais dés**, en haut du lanceur, choisit qui lance : **Vrais dés** masque le bouton **Lancer** pour que tu joues avec tes dés. Le choix est mémorisé et vaut pour tous les jets. Avec tes dés, quand le score compte pour la suite (Initiative, attaques, Défense totale), saisis ton **Total** dans **Ton jet aux vrais dés** puis **Noter le résultat** : le Carnet affiche ton Initiative, ajoute la Défense totale à ton ND d'armure et pré-remplit les dégâts (Augmentation des dégâts, Feinte), comme s'il avait lancé. Le total est celui de la ligne « lancer à la main », bonus compris.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/sombre/06b-vrais-des.png">
-  <img src="img/guide/06b-vrais-des.png" alt="Lanceur masqué : total d'une Attaque · Katana noté aux vrais dés, quatre zones marquées d'un sceau" width="304">
+  <img src="img/guide/06b-vrais-des.png" alt="Lanceur en vrais dés : total d'une Attaque · Katana noté, quatre zones marquées d'un sceau" width="304">
 </picture>
 
 - **一** (1) **Total** : la somme de tes dés gardés, bonus compris.

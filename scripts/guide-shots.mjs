@@ -24,7 +24,7 @@ const LABELS = {
     photo: "Depuis une photo…", forge: /Ouvrir la Forge/, blank: "Nouvelle fiche vierge", importJson: "Importer un JSON", importJsonMore: "Importer un JSON…",
     useTemplate: (type) => `Utiliser le modèle ${type}`, templates: "Modèles de personnage",
     copyPrompt: "Copier le prompt", aiReply: "Réponse de l'IA", check: "Vérifier",
-    library: "Bibliothèque", roller: /^Lanceur de dés/, resources: "Ressources", view: "Vue",
+    library: "Bibliothèque", diceSwitch: "Dés", realDice: "Vrais dés", resources: "Ressources", view: "Vue",
     editRings: "Edit : Anneaux & Traits", rings: "Anneaux & Traits", agility: "Agilité", done: /^Terminer/,
     newDayMore: "Nouvelle journée…", newDay: "Nouvelle journée", situation: "Situation", aid: "Assistant L5R", stats: "Statistiques",
     combatType: "Type de combat", skirmish: "Escarmouche", combat: "Combat", attack: /^Attaque · Katana/, damageRow: /^└ Dégâts · Katana/, memento: /^Mémento de combat/,
@@ -40,7 +40,7 @@ const LABELS = {
     photo: "From a photo…", forge: /Open the Forge/, blank: "New blank sheet", importJson: "Import a JSON", importJsonMore: "Import a JSON…",
     useTemplate: (type) => `Use the ${type} template`, templates: "Character templates",
     copyPrompt: "Copy the prompt", aiReply: "AI reply", check: "Check",
-    library: "Library", roller: /^Dice roller/, resources: "Resources", view: "View",
+    library: "Library", diceSwitch: "Dice", realDice: "Real dice", resources: "Resources", view: "View",
     editRings: "Edit: Rings & Traits", rings: "Rings & Traits", agility: "Agility", done: /^Done/,
     newDayMore: "New day…", newDay: "New day", situation: "Situation", aid: "L5R Assistant", stats: "Statistics",
     combatType: "Combat type", skirmish: "Skirmish", combat: "Combat", attack: /^Attack · Katana/, damageRow: /^└ Damage · Katana/, memento: /^Mémento de combat/,
@@ -136,11 +136,10 @@ const SHOTS = [
     id: "04-fiche", kanji: "帳面", viewport: "desktop", display: 640, open: "Bushi", steps: async () => {},
     marks: (p) => [
       [1, p.getByRole("button", { name: T.library, exact: true }), "bl"],
-      [2, p.getByRole("button", { name: T.roller }), "bl"],
-      [3, p.getByRole("button", { name: T.resources }), "br"],
-      [4, p.getByRole("group", { name: T.view }), "bl"],
-      [5, p.locator(".status-in"), "bl"],
-      [6, p.getByRole("button", { name: T.editRings }), "tr"],
+      [2, p.getByRole("button", { name: T.resources }), "tr"],
+      [3, p.getByRole("group", { name: T.view }), "bl"],
+      [4, p.locator(".status-in"), "bl"],
+      [5, p.getByRole("button", { name: T.editRings }), "tr"],
     ],
     clip: null,
   },
@@ -191,7 +190,7 @@ const SHOTS = [
     margin: 8,
   },
   {
-    // Du titre de l'action à la ligne de résultat, sans « Derniers jets » (annexe 59.5).
+    // De la bascule des dés (annexe 63.4) à la ligne de résultat, sans « Derniers jets » (annexe 59.5).
     id: "06-lanceur", kanji: "賽", viewport: "desktop", display: 304, open: "Bushi",
     steps: async (p) => {
       await skirmish(p);
@@ -201,27 +200,28 @@ const SHOTS = [
     marks: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
       return [
-        [1, d.locator(".poolbig"), "tr"],
-        [2, d.locator(".ch"), "tr"],
-        [3, d.getByRole("spinbutton", { name: T.raisesExtra }), "tr"],
-        [4, d.locator(".rollbtn"), "tr"],
-        [5, d.locator(".verdict"), "tr"],
+        [1, d.getByRole("group", { name: T.diceSwitch, exact: true }), "bl"],
+        [2, d.locator(".poolbig"), "tr"],
+        [3, d.locator(".ch"), "tr"],
+        [4, d.getByRole("spinbutton", { name: T.raisesExtra }), "tr"],
+        [5, d.locator(".rollbtn"), "tr"],
+        [6, d.locator(".verdict"), "tr"],
       ];
     },
     clip: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
-      return { x: [d], y: [d.getByRole("heading").first(), d.locator(".verdict"), d.locator(".verdict + *")] };
+      return { x: [d], y: [d.locator(".rhead"), d.locator(".verdict"), d.locator(".verdict + *")] };
     },
     margin: 16,
   },
   {
-    // Lanceur masqué : Attaque · Katana, 1 Augmentation des dégâts, total 31 noté aux vrais dés (annexe 62.7).
+    // Vrais dés : Attaque · Katana, 1 Augmentation des dégâts, total 31 noté aux vrais dés (annexe 62.7) ; bascule du lanceur (annexe 63.4).
     id: "06b-vrais-des", kanji: "賽", viewport: "desktop", display: 304, open: "Bushi",
     steps: async (p) => {
-      await p.getByRole("button", { name: T.roller }).click();
       await skirmish(p);
       await p.getByRole("button", { name: T.attack }).click(); await settle(p);
       const d = p.getByRole("dialog", { name: T.rollerDialog });
+      await d.getByRole("group", { name: T.diceSwitch, exact: true }).getByRole("button", { name: T.realDice }).click();
       await d.getByRole("button", { name: T.addDamage }).click();
       await d.getByRole("spinbutton", { name: T.realTotal }).fill("31");
       await d.getByRole("button", { name: T.realNote }).click();

@@ -8,6 +8,7 @@ import perso from "../../reference/perso-test-shugenja.json";
 import kakita from "../fixtures/kakita-v1.json";
 import { chooseStance } from "../helpers/stance";
 import { VIEW } from "../helpers/views";
+import { chooseDice } from "../helpers/dice";
 
 const kuni = (patch: Partial<Character> = {}): Character => ({ ...CharacterSchema.parse(structuredClone(perso)), ...patch });
 
@@ -63,8 +64,8 @@ describe("Ligne « Sorts » de la barre d'état (F.5)", () => {
 describe("Emplacements au lancer (F.5)", () => {
   it("ligne « Emplacement » : Terre 3/3, puis « libre » quand la Terre est épuisée, puis « aucun emplacement » (G7)", async () => {
     await renderApp(kuni({ spellSlotsUsed: { earth: 3, free: 1 } }));
-    click("Lanceur de dés : affiché");
     toMagic();
+    chooseDice("Vrais dés");
     fireEvent.click(card("Lancer · Frappe de jade"));
     expect(roller().getByTestId("spell-slot")).toHaveTextContent("libre 1/2");
     fireEvent.click(roller().getByRole("button", { name: "Réussi" }));
@@ -76,8 +77,8 @@ describe("Emplacements au lancer (F.5)", () => {
 
   it("G8 aux vrais dés : Raté dépense l'emplacement ; Réussi puis « Annuler (interrompu) » le rend", async () => {
     const storage = await renderApp(kuni());
-    click("Lanceur de dés : affiché");
     toMagic();
+    chooseDice("Vrais dés");
     fireEvent.click(card("Lancer · Frappe de jade"));
     expect(roller().getByTestId("spell-slot")).toHaveTextContent("Terre 3/3");
     click("Raté");

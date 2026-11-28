@@ -147,15 +147,14 @@ In the empty Library, **Character templates** offers three complete sheets: **Bu
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/en/sombre/04-fiche.png">
-  <img src="img/guide/en/04-fiche.png" alt="Kakita Haruto's sheet on desktop, six areas marked with a seal" width="640">
+  <img src="img/guide/en/04-fiche.png" alt="Kakita Haruto's sheet on desktop, five areas marked with a seal" width="640">
 </picture>
 
 - **一** (1) **Library**: find all your sheets.
-- **二** (2) **Dice roller**: show or hide the roller, on the right of the screen.
-- **三** (3) **Resources**: the Chroniques de Rokugan portal, this guide, what's new.
-- **四** (4) **Sheet · L5R Assistant · Statistics**: the Carnet's three screens.
-- **五** (5) **Status bar**: wounds, Void, movement, Armor TN. It follows you as you scroll.
-- **六** (6) **Edit**: switches the block to input; **Done** closes it.
+- **二** (2) **Resources**: the Chroniques de Rokugan portal, this guide, what's new.
+- **三** (3) **Sheet · L5R Assistant · Statistics**: the Carnet's three screens.
+- **四** (4) **Status bar**: wounds, Void, movement, Armor TN. It follows you as you scroll.
+- **五** (5) **Edit**: switches the block to input; **Done** closes it.
 
 Your sheet saves itself on every change.
 
@@ -178,7 +177,7 @@ On a phone, the same sheet fits in one column:
   <img src="img/guide/en/04-fiche-mobile.png" alt="Kakita Haruto's sheet on a phone, three areas marked with a seal" width="256">
 </picture>
 
-- **一** (1) **Round header buttons**: Library, dice roller, theme, Resources; the **FR | EN** toggle closes the row.
+- **一** (1) **Round header buttons**: Library, theme, Resources; the **FR | EN** toggle closes the row.
 - **二** (2) **Status bar**: the same as on desktop, more compact.
 - **三** (3) **Sheet · Assistant · Statistics**: the tabs move to the bottom of the screen.
 
@@ -319,22 +318,23 @@ Choosing an action opens the **roller** (a panel that slides up from the bottom 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/en/sombre/06-lanceur.png">
-  <img src="img/guide/en/06-lanceur.png" alt="Dice roller after a successful Attack · Katana, five areas marked with a seal" width="304">
+  <img src="img/guide/en/06-lanceur.png" alt="Dice roller after a successful Attack · Katana, six areas marked with a seal" width="304">
 </picture>
 
-- **一** (1) **Pool**: `5k3` = roll 5 dice, keep 3.
-- **二** (2) **Success**: your odds of success against the final TN.
-- **三** (3) **Extra Raises**: the Raises you call, `+5` to the TN each.
-- **四** (4) **Roll**: the tool rolls the dice for you.
-- **五** (5) **Result**: the kept dice, the total against the TN and the margin.
+- **一** (1) **Dice: Carnet | Real dice**: who rolls the dice, the Carnet or you (see below).
+- **二** (2) **Pool**: `5k3` = roll 5 dice, keep 3.
+- **三** (3) **Success**: your odds of success against the final TN.
+- **四** (4) **Extra Raises**: the Raises you call, `+5` to the TN each.
+- **五** (5) **Roll**: the tool rolls the dice for you.
+- **六** (6) **Result**: the kept dice, the total against the TN and the margin.
 
 The roller also gives **Min · Avg. · Max**, Free Raises, the flat bonus, the Void Point, the **emphasis** (it rerolls `1`s), attack maneuvers, and the **“roll by hand”** line: the reroll rules for **playing with your own dice** (“10s explode…”, bonus to add to the total). Raises are limited by your Void Ring.
 
-**The tool's dice or real dice?** By default, the tool rolls the dice: **Roll** button, result and history. To play with your own dice, press **Dice roller** in the header (the die icon on mobile) to hide it. The choice is remembered. With your own dice, when the score matters for what comes next (Initiative, attacks, Full Defense), enter your **Total** in **Your roll with real dice** then **Record result**: the Carnet shows your Initiative, adds Full Defense to your Armor TN and pre-fills damage (Increased Damage, Feint), as if it had rolled. The total is the one from the “roll by hand” line, bonus included.
+**The tool's dice or real dice?** By default, the tool rolls the dice: **Roll** button, result and history. The **Dice: Carnet | Real dice** toggle, at the top of the roller, chooses who rolls: **Real dice** hides the **Roll** button so you play with your own dice. The choice is remembered and applies to every roll. With your own dice, when the score matters for what comes next (Initiative, attacks, Full Defense), enter your **Total** in **Your roll with real dice** then **Record result**: the Carnet shows your Initiative, adds Full Defense to your Armor TN and pre-fills damage (Increased Damage, Feint), as if it had rolled. The total is the one from the “roll by hand” line, bonus included.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/en/sombre/06b-vrais-des.png">
-  <img src="img/guide/en/06b-vrais-des.png" alt="Hidden dice roller: total of an Attack · Katana recorded with real dice, four areas marked with a seal" width="304">
+  <img src="img/guide/en/06b-vrais-des.png" alt="Dice roller on real dice: total of an Attack · Katana recorded, four areas marked with a seal" width="304">
 </picture>
 
 - **一** (1) **Total**: the sum of your kept dice, bonus included.

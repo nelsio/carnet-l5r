@@ -6,7 +6,7 @@ Fait foi :
 - pour l'UX, le rendu et la version mobile : le prototype validé `reference/prototype.html` ;
 - pour l'architecture, les données et les règles : ce document et le dossier `spec/` qu'il indexe.
 
-**État actuel :** version **v2.34.0**, lot 62 : lanceur de dés masqué, total des vrais dés noté pour l'Initiative, les attaques et la Défense totale, avec les mêmes enchaînements qu'un lancer (annexe 62). Handoff des lots 60 à 62 terminé.
+**État actuel :** version **v2.35.0**, lot 63 : choix Dés : Carnet | Vrais dés en haut du lanceur, bouton Lanceur de dés retiré de l'en-tête (annexe 63). Handoff des lots 63 à 66 en cours : lot 64 (garder le dernier jet) à suivre.
 
 ---
 
@@ -70,6 +70,7 @@ Fait foi :
 | 60 | Bibliothèque : boutons de création contrastés ; pastille Règles L5R 4e retirée | 60 | v2.32.5 | [`60-retouches.md`](spec/annexes/60-retouches.md) |
 | 61 | Posture et Dépenser du Vide repliables | 61 | v2.33.0 | [`61-panneaux-repliables.md`](spec/annexes/61-panneaux-repliables.md) |
 | 62 | Noter un jet fait aux vrais dés | 62 | v2.34.0 | [`62-jets-notes.md`](spec/annexes/62-jets-notes.md) |
+| 63 | Bascule des dés dans le lanceur | 63 | v2.35.0 | [`63-bascule-des.md`](spec/annexes/63-bascule-des.md) |
 
 ## Lire pour un lot
 

@@ -103,10 +103,11 @@ test.describe("Préférences et armure après rechargement (file://)", () => {
       await page.locator("button.act").first().click();
       await expect(page.getByRole("button", { name: /^Lancer/ }), s).toBeVisible();
     }
-    await page.getByRole("button", { name: "Lanceur de dés : affiché" }).click();
+    await page.getByRole("group", { name: "Dés", exact: true }).getByRole("button", { name: "Vrais dés" }).click();
     await expect(page.getByRole("button", { name: /^Lancer/ })).toHaveCount(0);
     await page.waitForTimeout(200);
     await page.reload();
-    await expect(page.getByRole("button", { name: "Lanceur de dés : masqué" })).toBeVisible();
+    await page.getByRole("button", { name: VIEW.aid }).click();
+    await expect(page.getByRole("group", { name: "Dés", exact: true }).getByRole("button", { name: "Vrais dés" })).toHaveAttribute("aria-pressed", "true");
   });
 });

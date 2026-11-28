@@ -30,7 +30,6 @@ export const fr = {
     rank: (n: number) => `Rang\u00a0${n}`,
     readonly: "Consultation",
     library: "Bibliothèque",
-    diceRoller: (shown: boolean) => `Lanceur de dés : ${shown ? "affiché" : "masqué"}`,
     theme: (label: string) => `Thème : ${label}`,
     themes: { auto: "auto", light: "clair", dark: "sombre" },
     /** Bascule de langue : nom du groupe ; chaque langue s'annonce dans sa propre langue (annexe 58). */
@@ -391,6 +390,8 @@ export const fr = {
   /** Lanceur : réserve, options du jet, sorts, manœuvres, résultat. */
   roller: {
     chooseAction: "Choisis une action.",
+    /** Bascule Dés : Carnet | Vrais dés, en haut du lanceur (lot 63, annexe 63). */
+    diceSource: { label: "Dés", tool: "Carnet", real: "Vrais dés" },
     gmMayAllow: "Tu peux lancer quand même si le MJ l'accepte.",
     poolBonus: (n: number) => ` · ${n > 0 ? "+" : ""}${n} au total`,
     attackRaisesChip: (dice: string) => `+${dice} · augmentations de l'attaque`,

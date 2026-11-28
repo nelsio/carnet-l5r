@@ -6,17 +6,19 @@ import { VIEW } from "../helpers/views";
 
 const pageUrl = pathToFileURL(resolve("dist/carnet-l5r.html")).href;
 
-/** Modèle Bushi, lanceur masqué, escarmouche. */
+/** Modèle Bushi, escarmouche. */
 async function skirmish(page: Page) {
   await page.goto(pageUrl);
   await page.getByRole("button", { name: "Utiliser le modèle Bushi" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Kakita Haruto" })).toBeVisible();
-  await page.getByRole("button", { name: "Lanceur de dés : affiché" }).click();
   await page.getByRole("button", { name: VIEW.aid, exact: true }).click();
   await page.getByRole("button", { name: "Combat", exact: true }).click();
 }
 
 const sheet = (page: Page) => page.getByRole("dialog", { name: "Lanceur de dés" });
+/** Bascule « Dés : Carnet | Vrais dés » du lanceur ouvert (annexe 63.1). */
+const diceSwitch = (page: Page) => sheet(page).getByRole("group", { name: "Dés", exact: true });
+const realDice = (page: Page) => diceSwitch(page).getByRole("button", { name: "Vrais dés" }).click();
 
 async function note(page: Page, total: number) {
   await sheet(page).getByRole("spinbutton", { name: "Total obtenu aux dés" }).fill(String(total));
@@ -30,6 +32,13 @@ for (const width of [360, 390]) {
     test("champ et bouton sur une ligne, 44 px ; résultat visible dans la feuille du bas", async ({ page }) => {
       await skirmish(page);
       await page.getByRole("button", { name: /^Attaque · Katana/ }).click();
+      // D5 (annexe 63.3) : bascule visible dans la feuille du bas, cibles de 36 px au moins.
+      for (const name of ["Carnet", "Vrais dés"]) {
+        const box = (await diceSwitch(page).getByRole("button", { name }).boundingBox())!;
+        expect(box.height).toBeGreaterThanOrEqual(36);
+      }
+      await realDice(page);
+      await expect(diceSwitch(page).getByRole("button", { name: "Vrais dés" })).toHaveAttribute("aria-pressed", "true");
       const field = sheet(page).getByRole("spinbutton", { name: "Total obtenu aux dés" });
       const button = sheet(page).getByRole("button", { name: "Noter le résultat" });
       await field.scrollIntoViewIfNeeded();
@@ -49,6 +58,7 @@ for (const width of [360, 390]) {
 test("MR16 : Attaque → Dégâts aux vrais dés, dégâts pré-remplis", async ({ page }) => {
   await skirmish(page);
   await page.getByRole("button", { name: /^Attaque · Katana/ }).click();
+  await realDice(page);
   await sheet(page).getByRole("spinbutton", { name: "ND d'armure cible" }).fill("20");
   await sheet(page).getByRole("button", { name: "Ajouter Augmentation des dégâts" }).click();
   await expect(sheet(page).locator(".mr-use li")).toHaveText(["Réussite ou échec contre le ND final (25).", "Si l'attaque touche : +1g0 pré-remplis sur Dégâts · Katana."]);

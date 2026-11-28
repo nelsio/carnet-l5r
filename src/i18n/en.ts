@@ -24,7 +24,6 @@ export const en: Messages = {
     rank: (n: number) => `Rank\u00a0${n}`,
     readonly: "Read-only",
     library: "Library",
-    diceRoller: (shown: boolean) => `Dice roller: ${shown ? "shown" : "hidden"}`,
     theme: (label: string) => `Theme: ${label}`,
     themes: { auto: "auto", light: "light", dark: "dark" },
     language: { group: "Language", names: { fr: "Français", en: "English" } },
@@ -375,6 +374,7 @@ export const en: Messages = {
   },
   roller: {
     chooseAction: "Choose an action.",
+    diceSource: { label: "Dice", tool: "Carnet", real: "Real dice" },
     gmMayAllow: "You may roll anyway if the GM allows it.",
     poolBonus: (n: number) => ` · ${n > 0 ? "+" : ""}${n} to total`,
     attackRaisesChip: (dice: string) => `+${dice} · attack Raises`,

@@ -20,7 +20,6 @@ async function renderApp(character: Character = base(), { mode = "edit", diceRol
   await storage.library.put({ id: "kakita", character, mode, updatedAt: "2026-11-14T10:00:00.000Z" });
   render(<App storage={storage} rng={() => 5} />);
   await screen.findByRole("heading", { level: 1, name: new RegExp(character.name.slice(0, 5)) });
-  await screen.findByRole("button", { name: `Lanceur de dés : ${diceRoller ? "affiché" : "masqué"}` });
   return storage;
 }
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
@@ -266,7 +265,7 @@ describe("Interface (annexe 62.3)", () => {
     toCombat();
     click(/^Attaque · Katana/);
     note(31);
-    expect(roller().queryByLabelText("Dés")).toBeNull();
+    expect(roller().queryByLabelText("Dés", { selector: ".dice" })).toBeNull();
     expect(document.querySelector(".dice")).toBeNull();
   });
 });
@@ -278,7 +277,6 @@ describe("En anglais (annexe 62.5)", () => {
     await storage.library.put({ id: "kakita", character: base(), mode: "edit", updatedAt: "2026-11-14T10:00:00.000Z" });
     renderLocale(<App storage={storage} rng={() => 5} />, { locale: "en" });
     await screen.findByRole("heading", { level: 1, name: /Kakita/ });
-    await screen.findByRole("button", { name: /Dice roller: hidden/ });
     act(() => fireEvent.click(screen.getByRole("button", { name: "L5R Assistant" })));
     act(() => fireEvent.click(screen.getByRole("button", { name: "Combat" })));
     act(() => fireEvent.click(screen.getAllByRole("button", { name: /^Full Defense/ })[0]!));
