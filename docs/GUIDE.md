@@ -312,11 +312,11 @@ Pas d'initiative ; le panneau suit un tour de bataille :
 
 *« Les dés tombent où ils veulent ; le samouraï sait déjà ce qu'il risque. »*
 
-Choisir une action ouvre le **lanceur** (un panneau qui monte du bas sur mobile).
+Choisir une action ouvre le **lanceur** (un panneau qui monte du bas sur mobile). Sur ordinateur, il suit le défilement de la page : quelle que soit la carte choisie, il reste entier à l'écran.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/sombre/06-lanceur.png">
-  <img src="img/guide/06-lanceur.png" alt="Lanceur de dés après une Attaque · Katana réussie, réglages repris du dernier jet, sept zones marquées d'un sceau" width="304">
+  <img src="img/guide/06-lanceur.png" alt="Lanceur de dés après une Attaque · Katana réussie, réglages repris du dernier jet, pied de jet avec le bouton vers les dégâts, huit zones marquées d'un sceau" width="304">
 </picture>
 
 - **一** (1) **Dés : Carnet | Vrais dés** : qui lance les dés, le Carnet ou toi (voir plus bas).
@@ -325,13 +325,16 @@ Choisir une action ouvre le **lanceur** (un panneau qui monte du bas sur mobile)
 - **四** (4) **Réussite** : ta chance de réussite contre le ND final.
 - **五** (5) **Augm. libres** : les augmentations que tu annonces, `+5` au ND chacune.
 - **六** (6) **Lancer** : l'outil lance les dés pour toi.
-- **七** (7) **Résultat** : les dés gardés, le total contre le ND et la marge.
+- **七** (7) **Résultat** : le total contre le ND et la marge, puis les dés (gardés encadrés, explosés en couleur).
+- **八** (8) **Dégâts · Katana →** : enchaîne sur les dégâts, dés déjà ajoutés.
+
+**Le pied de jet.** En bas du lanceur, toujours visible : le ND final et **Lancer** ; le résultat s'affiche juste dessous. Après une attaque qui touche, **Dégâts · arme →** enchaîne avec les dés déjà ajoutés ; après les dégâts, **Fin du round** passe au round suivant, ou **Attaque →** relance une deuxième attaque si ton école en fait une action simple. Sur mobile, le panneau ne défile plus tout seul : le résultat apparaît dans le pied, et **Dégâts · arme →** passe aux dégâts sans fermer le panneau.
 
 Le lanceur donne aussi **Min · Moy. · Max**, les augmentations gratuites, le bonus fixe, le point de Vide, la **spécialisation** (elle relance les `1`), les manœuvres des attaques, et la ligne **« lancer à la main »** : les règles de relance pour **jouer avec tes propres dés** (« Les `10` explosent… », bonus à ajouter au total). Les augmentations sont limitées par ton Anneau de Vide.
 
 **D'un jet à l'autre.** Le Carnet garde les réglages du dernier jet de chaque action (augmentations, manœuvres, bonus, ND) : l'étiquette **dernier jet** le signale. Le ND d'armure de la cible est commun à toutes tes attaques. Les points de Vide ne sont jamais repris. **Réinitialiser** remet l'action à zéro, ND de la cible compris.
 
-**Dés de l'outil ou vrais dés ?** Par défaut, l'outil lance les dés : bouton **Lancer**, résultat et historique. La bascule **Dés : Carnet | Vrais dés**, en haut du lanceur, choisit qui lance : **Vrais dés** masque le bouton **Lancer** pour que tu joues avec tes dés. Le choix est mémorisé et vaut pour tous les jets. Avec tes dés, quand le score compte pour la suite (Initiative, attaques, Défense totale), saisis ton **Total** dans **Ton jet aux vrais dés** puis **Noter le résultat** : le Carnet affiche ton Initiative, ajoute la Défense totale à ton ND d'armure et pré-remplit les dégâts (Augmentation des dégâts, Feinte), comme s'il avait lancé. Le total est celui de la ligne « lancer à la main », bonus compris.
+**Dés de l'outil ou vrais dés ?** Par défaut, l'outil lance les dés : bouton **Lancer**, résultat et historique. La bascule **Dés : Carnet | Vrais dés**, en haut du lanceur, choisit qui lance : **Vrais dés** masque le bouton **Lancer** pour que tu joues avec tes dés. Le choix est mémorisé et vaut pour tous les jets. Avec tes dés, quand le score compte pour la suite (Initiative, attaques, Défense totale), saisis ton **Total** dans le pied du lanceur puis **Noter** (au-dessus, **Ton jet aux vrais dés** dit à quoi il servira) : le Carnet affiche ton Initiative, ajoute la Défense totale à ton ND d'armure et pré-remplit les dégâts (Augmentation des dégâts, Feinte), comme s'il avait lancé. Le total est celui de la ligne « lancer à la main », bonus compris.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/sombre/06b-vrais-des.png">
@@ -339,7 +342,7 @@ Le lanceur donne aussi **Min · Moy. · Max**, les augmentations gratuites, le b
 </picture>
 
 - **一** (1) **Total** : la somme de tes dés gardés, bonus compris.
-- **二** (2) **Noter le résultat** : le Carnet enchaîne comme après **Lancer** ; noter de nouveau corrige le total, sans rien dépenser de plus.
+- **二** (2) **Noter** : le Carnet enchaîne comme après **Lancer** ; noter de nouveau corrige le total, sans rien dépenser de plus.
 - **三** (3) **Ce qui sert à la suite** : ce que ce total va déclencher, et le point de Vide coché qui sera dépensé.
 - **四** (4) **Résultat** : réussite ou échec contre le ND, marqué « saisi à la main ».
 

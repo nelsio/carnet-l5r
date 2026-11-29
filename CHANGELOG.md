@@ -6,6 +6,21 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [2.37.0] - 2026-11-29
+
+### Ajouté
+- Après une attaque réussie, un bouton enchaîne directement sur les dégâts ; après les dégâts, Fin du round, ou une deuxième attaque si ton école en fait une action simple.
+
+### Modifié
+- Lanceur : ND final, Lancer et résultat restent en bas du lanceur, toujours à l'écran ; sur ordinateur le lanceur suit le défilement.
+- Mobile : la feuille du lanceur ne défile plus seule après un jet.
+
+### Technique
+- Tests : pied de jet, enchaînements, compteur d'attaques du round, lanceur collant (E2E bureau et mobile), contrastes du pied.
+
+### Documentation
+- Guide : pied de jet et enchaînements ; captures du lanceur mises à jour.
+
 ## [2.36.0] - 2026-11-29
 
 ### Modifié

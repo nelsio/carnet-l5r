@@ -36,6 +36,7 @@ export const initialUi: UiState = {
   voidChoice: "roll",
   voidSpentThisRound: false,
   initiative: null,
+  attacksThisRound: 0,
   selectedId: null,
   opts: DEFAULT_ROLL_OPTIONS,
   maneuvers: {},

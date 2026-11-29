@@ -88,6 +88,8 @@ async function open(viewport, theme) {
   });
   const page = await ctx.newPage();
   await page.goto(url);
+  // Lanceur du bureau entier sur la capture, pied à sa place : hauteur et pied suivent d'ordinaire la place visible (annexe 65.2).
+  if (viewport === "desktop") await page.addStyleTag({ content: ".panel.roller{max-height:none!important;overflow:visible!important}.rollbar,.aid-side{position:static!important}" });
   await page.evaluate(() => document.fonts.ready);
   return page;
 }
@@ -190,7 +192,7 @@ const SHOTS = [
     margin: 8,
   },
   {
-    // De la bascule des dés (annexe 63.4) à la ligne de résultat, sans « Derniers jets » (annexe 59.5).
+    // De la bascule des dés (annexe 63.4) au pied de jet : Lancer, résultat et enchaînement vers les dégâts (annexe 65.6).
     id: "06-lanceur", kanji: "賽", viewport: "desktop", display: 304, open: "Bushi",
     // Attaque · Katana avec 1 augmentation gratuite, Lancer, puis retour par les dégâts : réglages repris (annexe 64.6).
     steps: async (p) => {
@@ -210,13 +212,14 @@ const SHOTS = [
         [3, d.locator(".poolbig"), "tr"],
         [4, d.locator(".ch"), "tr"],
         [5, d.getByRole("spinbutton", { name: T.raisesExtra }), "tr"],
-        [6, d.locator(".rollbtn"), "tr"],
-        [7, d.locator(".verdict"), "tr"],
+        [6, d.locator(".rb-go"), "tr"],
+        [7, d.locator(".rb-out .verdict"), "bl"],
+        [8, d.locator(".nexts .nextbtn").first(), "tr"],
       ];
     },
     clip: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
-      return { x: [d], y: [d.locator(".rhead"), d.locator(".verdict"), d.locator(".verdict + *")] };
+      return { x: [d], y: [d.locator(".rhead"), d.locator(".rollbar")] };
     },
     margin: 16,
   },
@@ -240,12 +243,12 @@ const SHOTS = [
         [1, d.getByRole("spinbutton", { name: T.realTotal }), "tr"],
         [2, d.getByRole("button", { name: T.realNote }), "tr"],
         [3, d.locator(".mr-use"), "tr"],
-        [4, d.locator(".verdict"), "tr"],
+        [4, d.locator(".rb-out .verdict"), "bl"],
       ];
     },
     clip: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
-      return { x: [d], y: [d.locator(".tnline").last(), d.locator(".verdict"), d.locator(".verdict ~ .hint").last()] };
+      return { x: [d], y: [d.locator(".tnline").last(), d.locator(".rollbar")] };
     },
     margin: 8,
   },

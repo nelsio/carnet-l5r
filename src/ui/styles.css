@@ -380,7 +380,6 @@ div.man button{border:0;background:var(--surface);width:24px;height:24px;border-
   .sheet-head .grip{width:44px;height:5px;border-radius:3px;background:var(--line)}
   .sheet-head .close{position:absolute;right:-6px;top:2px;border:0;background:transparent;font-size:26px;line-height:1;padding:4px 10px;color:var(--muted)}
   .backdrop.open{display:block;position:fixed;inset:0;z-index:30;background:var(--scrim)}
-  .rollbtn{position:sticky;bottom:0;box-shadow:0 -10px 14px var(--surface-2)}
   .opts{grid-template-columns:1fr 1fr}
 }
 @keyframes sheetIn{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
@@ -1037,3 +1036,44 @@ a.mon .ext{margin-left:0}
 .resetbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .resetbtn:disabled{opacity:.45;cursor:default}
 @media (max-width:720px){.resetbtn{min-height:36px}}
+
+/* Lot 65 : pied de jet fixe en bas du lanceur, bureau et mobile (annexe 65.1) */
+.panel.roller:has(.rollbar){padding-bottom:0}
+.rollbar{position:sticky;bottom:0;z-index:2;margin:12px -16px 0;padding:10px 16px 12px;background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 10px 10px;box-shadow:0 -8px 14px color-mix(in oklab,var(--surface) 85%,transparent)}
+.rb-main{display:flex;align-items:center;gap:10px}
+.rb-tn{display:grid;line-height:1.1;flex:none;min-width:58px}
+.rb-tn .label{font-size:10px}
+.rb-tn b{font:700 22px/1.1 var(--f-mono)}
+.rb-tn small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.rb-opp{max-width:9em}
+.rb-opp small{white-space:normal;font-size:12.5px}
+.rb-go{flex:1;min-height:46px;font-size:15px}
+.rb-real{flex:1;margin:0}
+.rb-manual{flex:1;display:flex;gap:8px;align-items:center;min-width:0}
+.rb-manual .in{flex:1 1 70px;min-width:0;min-height:46px;font:700 18px var(--f-mono);text-align:center;background:var(--surface-2)}
+.rb-manual .btn{white-space:nowrap;min-height:46px}
+.rb-out{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.rb-out .verdict{font-size:20px;line-height:1.15}
+.rb-out .verdict .mono{font-size:15px;white-space:nowrap}
+.rb-out .verdict .vlabel{font:500 14px var(--f-body)}
+.rb-out .minidice{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px}
+.rb-out .minidice span{min-width:22px;padding:1px 4px;border-radius:4px;border:1px solid var(--line);font:700 11.5px/1.5 var(--f-mono);text-align:center;color:var(--muted)}
+.rb-out .minidice span.k{border-color:var(--ink);color:var(--ink)}
+.rb-out .minidice span.x{border-color:var(--ring-fire);color:var(--ring-fire)}
+.rb-out .note{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.rb-out .note .tag{margin:0}
+.nextbtn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.rb-out .nexts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+#aid-actions-title:focus{outline:none}
+/* Bureau : le lanceur suit le défilement, toujours entier à l'écran sous la barre d'état (annexe 65.2) */
+@media (min-width:861px){
+  .aid-side{position:sticky;top:calc(var(--status-h,64px) + 12px)}
+  .panel.roller{max-height:calc(100dvh - var(--status-h,64px) - 24px);overflow-y:auto;overscroll-behavior:contain}
+}
+/* Mobile : pied sur toute la largeur de la feuille, marge de sécurité en bas ; 3 derniers jets (annexe 65.3) */
+@media (max-width:720px){
+  .roller.open:has(.rollbar){padding-bottom:0}
+  .rollbar{margin:12px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:0;background:var(--surface-2);box-shadow:0 -8px 14px var(--surface-2)}
+  .hist div:nth-of-type(n+4){display:none}
+  .nextbtn{min-height:40px}
+}

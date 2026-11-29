@@ -50,7 +50,7 @@ export function reducer(state: AppState, action: AppAction): AppState {
       return {
         ...state, character: newDay(c),
         ui: {
-          ...ui, initiative: null, voidInitiative: 0, stacks: {}, voidArmor: false, voidSpentThisRound: false,
+          ...ui, initiative: null, voidInitiative: 0, attacksThisRound: 0, stacks: {}, voidArmor: false, voidSpentThisRound: false,
           fullDefenseBonus: 0, centerLastRound: false, centerBonusUsed: false, schoolArmor: {}, guard: false,
           focusGap: null, assessmentWon: false, pendingDamage: null, battle: initialBattle,
           stance: ui.stance === "fullDefense" ? "defense" : ui.stance,

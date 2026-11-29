@@ -91,6 +91,8 @@ export function rolled(state: AppState, c: Character, action: Extract<AppAction,
       // Réglages de ce jet gardés pour la prochaine fois (annexe 64.2) ; les dépenses n'en font pas partie.
       rollSetups: { ...ui.rollSetups, [a.id]: captureSetup(ui) },
       initiative: a.kind === "initiative" ? total : ui.initiative,
+      // Compteur d'attaques du round (annexe 65.1) : une nouvelle Initiative le remet à zéro, une correction ne compte pas.
+      attacksThisRound: a.kind === "initiative" ? 0 : a.attack && !correction ? ui.attacksThisRound + 1 : ui.attacksThisRound,
       // Une nouvelle Initiative ouvre une nouvelle escarmouche : le Vide d'Initiative retombe, sauf correction d'un total noté.
       voidInitiative: a.kind === "initiative" && !correction ? 0 : ui.voidInitiative,
       ...(a.fullDefense ? { stance: "fullDefense" as const, fullDefenseBonus: fullDefenseBonus(total) } : {}),

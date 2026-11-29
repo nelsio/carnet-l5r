@@ -6,7 +6,7 @@ Fait foi :
 - pour l'UX, le rendu et la version mobile : le prototype validé `reference/prototype.html` ;
 - pour l'architecture, les données et les règles : ce document et le dossier `spec/` qu'il indexe.
 
-**État actuel :** version **v2.36.0**, lot 64 : chaque action reprend les réglages de son dernier jet, ND cible commun aux attaques, bouton Réinitialiser (annexe 64). Handoff des lots 63 à 66 en cours : lot 65 (pied de jet fixe) à suivre.
+**État actuel :** version **v2.37.0**, lot 65 : pied de jet fixe en bas du lanceur (ND final, Lancer ou Total, résultat), lanceur collant sur bureau, enchaînement vers les dégâts et Fin du round, plus de défilement automatique (annexe 65). Handoff des lots 63 à 66 en cours : lot 66 (moins de choix à l'écran) à suivre.
 
 ---
 
@@ -72,6 +72,7 @@ Fait foi :
 | 62 | Noter un jet fait aux vrais dés | 62 | v2.34.0 | [`62-jets-notes.md`](spec/annexes/62-jets-notes.md) |
 | 63 | Bascule des dés dans le lanceur | 63 | v2.35.0 | [`63-bascule-des.md`](spec/annexes/63-bascule-des.md) |
 | 64 | Garder le dernier jet, Réinitialiser | 64 | v2.36.0 | [`64-dernier-jet.md`](spec/annexes/64-dernier-jet.md) |
+| 65 | Pied de jet fixe, sans défilement | 65 | v2.37.0 | [`65-pied-de-jet.md`](spec/annexes/65-pied-de-jet.md) |
 
 ## Lire pour un lot
 

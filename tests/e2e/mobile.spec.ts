@@ -151,7 +151,7 @@ test("M5 : après un lancer, le résultat est visible et le panneau reste ouvert
   await openAction(page, "Combat", /Attaque · Katana/, "Escarmouche");
   await rollButton(page).click();
   await expect(panel(page)).toHaveClass(/open/);
-  const dice = panel(page).locator(".dice");
+  const dice = panel(page).locator(".rb-out .minidice");
   await expect(dice).toBeVisible();
   await inViewport(page, dice);
 
