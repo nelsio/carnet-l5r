@@ -60,10 +60,6 @@ export function Header() {
       <div className="top-right">
         {/* Gardé à côté du sceau : plus visible, surtout sur mobile (annexe G.6, v2.13.1). */}
         {c && <HeaderButton icon={ICONS.library} label={t.header.library} onClick={() => void library.showLibrary()} />}
-        <HeaderButton
-          icon={ICONS.dice} label={t.header.diceRoller(ui.showDiceRoller)} pressed={ui.showDiceRoller}
-          onClick={() => dispatch({ type: "diceRoller", show: !ui.showDiceRoller })}
-        />
         <HeaderButton icon={ICONS.theme} label={t.header.theme(t.header.themes[ui.theme])} onClick={() => dispatch({ type: "theme", theme: NEXT_THEME[ui.theme] })} />
         <ResourcesMenu />
         {SHOW_WOUND_MULTIPLIER && (
@@ -99,14 +95,6 @@ export const APP_NAME = "Carnet de Rokugan";
 
 const ICONS = {
   library: <path d="M4 4h4v16H4zM10 4h4v16h-4zM16.2 5.2l3.8-1 3 15.6-3.8 1z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />,
-  dice: (
-    <>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="8.5" cy="8.5" r="1.6" fill="currentColor" />
-      <circle cx="12" cy="12" r="1.6" fill="currentColor" />
-      <circle cx="15.5" cy="15.5" r="1.6" fill="currentColor" />
-    </>
-  ),
   theme: (
     <>
       <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
@@ -160,9 +148,9 @@ function FitName({ name, children }: { name: string; children?: ReactNode }) {
 }
 
 /** Icône + texte sur bureau, icône seule sur mobile ; le texte reste le nom accessible (HANDOFF §6.2, §7). */
-function HeaderButton({ icon, label, pressed, onClick }: { icon: ReactNode; label: string; pressed?: boolean; onClick: () => void }) {
+function HeaderButton({ icon, label, onClick }: { icon: ReactNode; label: string; onClick: () => void }) {
   return (
-    <button type="button" className={`theme-btn${pressed ? " on" : ""}`} title={label} aria-pressed={pressed} onClick={onClick}>
+    <button type="button" className="theme-btn" title={label} onClick={onClick}>
       <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>
       <span className="txt">{label}</span>
     </button>

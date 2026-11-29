@@ -6,6 +6,17 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [2.35.0] - 2026-11-28
+
+### Modifié
+- Le choix Dés : Carnet ou Vrais dés est en haut du lanceur ; le bouton Lanceur de dés quitte l'en-tête.
+
+### Technique
+- Tests : la bascule du lanceur remplace le bouton d'en-tête ; prototype des lots 63 à 66 dans `reference/`.
+
+### Documentation
+- Guide : bascule des dés dans le lanceur ; captures de la fiche et des vrais dés mises à jour.
+
 ## [2.34.0] - 2026-11-14
 
 ### Ajouté

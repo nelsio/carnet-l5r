@@ -7,6 +7,7 @@ import { App } from "../../src/ui/App";
 import kakita from "../fixtures/kakita-v1.json";
 import { woundsField } from "../helpers/wounds";
 import { VIEW } from "../helpers/views";
+import { chooseDice } from "../helpers/dice";
 
 const base = () => structuredClone(kakita) as Character;
 
@@ -81,8 +82,8 @@ describe("Bataille de masse (E.8)", () => {
 
   it("vrais dés : saisie du total, encaisser le total des dés de blessures (Réduction 3)", async () => {
     await renderApp({ ...base(), armor: { name: "Armure légère", bonus: 5, reduction: 3 } });
-    fireEvent.click(screen.getByRole("button", { name: "Lanceur de dés : affiché" }));
     toBattle();
+    chooseDice("Vrais dés");
     expect(panel().queryByRole("button", { name: "Lancer 1d10" })).not.toBeInTheDocument();
     total("8");
     expect(panel().getByText("Lance 3d10 et additionne-les, puis encaisse le total.")).toBeInTheDocument();

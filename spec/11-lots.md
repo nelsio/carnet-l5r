@@ -68,7 +68,8 @@ Chaque lot fait l'objet d'une PR, livrée avec ses tests verts.
 55. **v2.32.5 — retouches** (**livrée**) : annexe 60, lot 60. Les trois boutons de création de la Bibliothèque en fond plein ; pastille Règles L5R 4e et son mémo retirés du pied de page.
 56. **v2.33.0 — panneaux repliables** (**livrée**, écarts en 61.8) : annexe 61, lot 61. Posture réduite au menu, aux modificateurs et au ND d'armure ; Dépenser du Vide replié ; chevron mémorisé, cases cochées en étiquettes dans l'en-tête.
 57. **v2.34.0 — jets notés aux vrais dés** (**livrée**, écarts en 62.8) : annexe 62, lot 62. Lanceur masqué : total saisi pour l'Initiative, les attaques et la Défense totale, mêmes enchaînements et dépenses qu'un lancer, correction dans le round ; historique affiché.
-58. **À définir** : journal d'achats en XP (K.6), kata (évalués le 26/10/2026, reportés), voies alternatives et écoles avancées (exclues en D-a), catalogue de sorts hors grimoire du portail (fichier personnel importable, pas dans le dépôt ; le grimoire du portail est lu à la demande depuis la v2.22.0, annexe N), compteurs « N fois par séance » (D-g).
+58. **v2.35.0 — bascule des dés dans le lanceur** (**livrée**, écarts en 63.5) : annexe 63, lot 63. Choix Dés : Carnet | Vrais dés en haut du lanceur ; bouton Lanceur de dés retiré de l'en-tête.
+59. **À définir** : journal d'achats en XP (K.6), kata (évalués le 26/10/2026, reportés), voies alternatives et écoles avancées (exclues en D-a), catalogue de sorts hors grimoire du portail (fichier personnel importable, pas dans le dépôt ; le grimoire du portail est lu à la demande depuis la v2.22.0, annexe N), compteurs « N fois par séance » (D-g).
 
 ### Historique des états
 

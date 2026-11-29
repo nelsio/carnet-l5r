@@ -52,7 +52,20 @@ export function Roller() {
     }
   }, [lastRoll, ui.sheetOpen]);
 
-  if (!a) return <p className="muted">{r.chooseAction}</p>;
+  const context = ui.situation === "combat" ? t.rules.combatSubs[ui.sub] : t.rules.situations[ui.situation];
+  // Contexte à gauche, bascule des dés à droite, présente même sans action choisie (lot 63, annexe 63.1).
+  const head = (
+    <div className="rhead">
+      <div className="label">{context}</div>
+      <div className="dicesw" role="group" aria-label={r.diceSource.label}>
+        <span className="label" aria-hidden="true">{r.diceSource.label}</span>
+        <button type="button" aria-pressed={ui.showDiceRoller} onClick={() => dispatch({ type: "diceRoller", show: true })}>{r.diceSource.tool}</button>
+        <button type="button" aria-pressed={!ui.showDiceRoller} onClick={() => dispatch({ type: "diceRoller", show: false })}>{r.diceSource.real}</button>
+      </div>
+    </div>
+  );
+
+  if (!a) return <>{head}<p className="muted">{r.chooseAction}</p></>;
 
   const { opts } = ui;
   const ctx = schoolContext({ ...contextOf(ui), emphasis: opts.emphasisName });
@@ -99,7 +112,6 @@ export function Roller() {
   const unlimited = !!pool.unlimitedRaises;
   const mastery = pool.explodeOn === 9 ? pool.notes.find((n) => n.key === "pool.explode") : undefined;
   const stats = pool.rolled > 0 ? poolStats(pool, { emphasis: opts.emphasis && emphasisOffered, flatBonus: opts.flat }) : null;
-  const context = ui.situation === "combat" ? t.rules.combatSubs[ui.sub] : t.rules.situations[ui.situation];
 
   const baseTn = typeof tn === "number" ? tn - TN_PER_RAISE * raises : undefined;
   // Bilan commun à « Lancer » et à « Noter le résultat » (annexe 62.4).
@@ -124,7 +136,7 @@ export function Roller() {
         <span className="grip" />
         <button type="button" className="close" aria-label={t.common.close} onClick={() => dispatch({ type: "closeSheet" })}>×</button>
       </div>
-      <div className="label">{context}</div>
+      {head}
       <h2 style={{ margin: "2px 0 8px" }}>{ct(a.label)}</h2>
       {restriction && (
         <div className="hint" data-testid="stance-restriction" style={{ color: "var(--danger)", marginTop: 0 }}>

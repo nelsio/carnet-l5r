@@ -60,7 +60,6 @@ header.top{border-bottom:3px solid var(--accent)}
 .mon::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent)}
 .top-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 10px;font-weight:700;font-size:13px;color:var(--muted)}
-.theme-btn.on{border-color:var(--accent);background:var(--accent-pale);color:var(--ink)}
 .theme-btn .ico{width:16px;height:16px;flex:none}
 /* Bascule FR | EN, à part des actions : coin haut droit de l'en-tête sur bureau (annexe 58). */
 header.top{position:relative}
@@ -1013,3 +1012,15 @@ a.mon .ext{margin-left:0}
 .tag.manual-tag{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-family:var(--f-body);font-size:11.5px;vertical-align:4px;margin-left:6px}
 .hist .mt{color:var(--muted);font-size:11px;margin-left:4px}
 @media (max-width:720px){.manualroll .field{flex:1 1 90px}.manualroll .btn{min-height:44px}.manualroll .field .in{min-height:44px}}
+
+/* Lot 63 : bascule Dés : Carnet | Vrais dés dans l'en-tête du lanceur (annexe 63), même dessin que la bascule de langue */
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dicesw{display:inline-flex;align-items:center;gap:6px}
+.dicesw .label{margin-right:2px}
+.dicesw button{border:1px solid var(--line);background:var(--surface);padding:4px 10px;min-height:28px;font:700 12.5px/1 var(--f-body);color:var(--muted);cursor:pointer}
+.dicesw button:first-of-type{border-radius:999px 0 0 999px}
+.dicesw button:last-of-type{border-radius:0 999px 999px 0;margin-left:-1px}
+.dicesw button[aria-pressed="true"]{background:var(--accent-pale);color:var(--ink);border-color:var(--accent);position:relative}
+.dicesw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;position:relative;z-index:1}
+/* Mobile : la croix de fermeture de la feuille (.sheet-head .close) déborde sur cette ligne, la bascule lui laisse sa place. */
+@media (max-width:720px){.rhead{padding-right:34px}.dicesw button{min-height:36px;padding:0 12px}}

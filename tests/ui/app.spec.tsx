@@ -8,6 +8,7 @@ import { chooseStance, currentStance, stanceSelect } from "../helpers/stance";
 import { openVoidPanel, voidPanel } from "../helpers/void";
 import { clickWounds, woundsField } from "../helpers/wounds";
 import { VIEW } from "../helpers/views";
+import { chooseDice, diceButton } from "../helpers/dice";
 
 const base = () => structuredClone(kakita) as Character;
 const always = (v: number) => () => v;
@@ -324,15 +325,15 @@ describe("Assistant L5R", () => {
     const { storage } = await renderApp();
     goToAid();
     click(/^Remarquer un détail/);
-    const toggle = screen.getByRole("button", { name: "Lanceur de dés : affiché" });
-    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(diceButton("Carnet")).toHaveAttribute("aria-pressed", "true");
     click("Lancer 3g2");
     expect(roller().getByText("Derniers jets")).toBeInTheDocument();
     click("Combat");
     click(/^Attaque · Katana/);
     expect(roller().getByRole("button", { name: "Lancer 5g3" })).toBeInTheDocument();
-    fireEvent.click(toggle);
-    expect(screen.getByRole("button", { name: "Lanceur de dés : masqué" })).toHaveAttribute("aria-pressed", "false");
+    chooseDice("Vrais dés");
+    expect(diceButton("Vrais dés")).toHaveAttribute("aria-pressed", "true");
+    expect(diceButton("Carnet")).toHaveAttribute("aria-pressed", "false");
     expect(roller().queryByRole("button", { name: /^Lancer/ })).toBeNull();
     // Lot 62 (annexe 62.3) : l'historique reste affiché lanceur masqué dès qu'il contient un jet.
     expect(roller().getByText("Derniers jets")).toBeInTheDocument();
@@ -346,12 +347,17 @@ describe("Assistant L5R", () => {
     await storage.library.put({ id: "kakita", character: base(), mode: "edit", updatedAt: "2026-10-18T10:00:00.000Z" });
     await storage.prefs.set({ showDiceRoller: false });
     const first = render(<App storage={storage} rng={always(5)} />);
-    fireEvent.click(await screen.findByRole("button", { name: "Lanceur de dés : affiché" }));
+    await screen.findByRole("heading", { level: 1, name: /Kakita/ });
+    goToAid();
+    expect(diceButton("Carnet")).toHaveAttribute("aria-pressed", "true");
+    chooseDice("Vrais dés");
     await vi.waitFor(async () => expect(await storage.prefs.get()).toMatchObject({ diceRoller: false }));
     expect("showDiceRoller" in (await storage.prefs.get())).toBe(false);
     first.unmount();
     render(<App storage={storage} rng={always(5)} />);
-    expect(await screen.findByRole("button", { name: "Lanceur de dés : masqué" })).toHaveAttribute("aria-pressed", "false");
+    await screen.findByRole("heading", { level: 1, name: /Kakita/ });
+    goToAid();
+    expect(diceButton("Vrais dés")).toHaveAttribute("aria-pressed", "true");
   });
 
   it("Q17 : attaque réussie avec 2 augmentations de dégâts → étiquette « +2g0 · augmentations de l'attaque », « Retirer » (J.9)", async () => {
