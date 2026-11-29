@@ -27,9 +27,9 @@ const LABELS = {
     library: "Bibliothèque", diceSwitch: "Dés", realDice: "Vrais dés", resources: "Ressources", view: "Vue",
     editRings: "Edit : Anneaux & Traits", rings: "Anneaux & Traits", agility: "Agilité", done: /^Terminer/,
     newDayMore: "Nouvelle journée…", newDay: "Nouvelle journée", situation: "Situation", aid: "Assistant L5R", stats: "Statistiques",
-    combatType: "Type de combat", skirmish: "Escarmouche", combat: "Combat", attack: /^Attaque · Katana/, damageRow: /^└ Dégâts · Katana/, memento: /^Mémento de combat/,
+    combatType: "Type de combat", skirmish: "Escarmouche", combat: "Combat", attack: /^Attaque · Katana/, damageRow: /^└ Dégâts · Katana/, damage: /^Dégâts · Katana/, memento: /^Mémento de combat/,
     stance: "Posture", newRound: "Nouveau round", initiative: /^Initiative/,
-    roll: /^Lancer/, rollerDialog: "Lanceur de dés", raisesExtra: "Augm. libres",
+    roll: /^Lancer/, rollerDialog: "Lanceur de dés", raisesExtra: "Augm. libres", freeRaises: /^Augm\. gratuites/,
     addDamage: "Ajouter Augmentation des dégâts", realTotal: "Total obtenu aux dés", realNote: "Noter le résultat",
     slots: "Emplacements de sorts restants", magic: "Magie", cast: /^Lancer · Frappe de jade/, spellDamage: /^Dégâts · Frappe de jade/,
     scrolls: "Rouleaux & invocations", grimoire: "Grimoire (nouvel onglet)", spellLink: /^Frappe de jade dans le grimoire/,
@@ -43,9 +43,9 @@ const LABELS = {
     library: "Library", diceSwitch: "Dice", realDice: "Real dice", resources: "Resources", view: "View",
     editRings: "Edit: Rings & Traits", rings: "Rings & Traits", agility: "Agility", done: /^Done/,
     newDayMore: "New day…", newDay: "New day", situation: "Situation", aid: "L5R Assistant", stats: "Statistics",
-    combatType: "Combat type", skirmish: "Skirmish", combat: "Combat", attack: /^Attack · Katana/, damageRow: /^└ Damage · Katana/, memento: /^Mémento de combat/,
+    combatType: "Combat type", skirmish: "Skirmish", combat: "Combat", attack: /^Attack · Katana/, damageRow: /^└ Damage · Katana/, damage: /^Damage · Katana/, memento: /^Mémento de combat/,
     stance: "Stance", newRound: "New round", initiative: /^Initiative/,
-    roll: /^Roll/, rollerDialog: "Dice roller", raisesExtra: "Extra Raises",
+    roll: /^Roll/, rollerDialog: "Dice roller", raisesExtra: "Extra Raises", freeRaises: /^Free Raises/,
     addDamage: "Add Increased Damage", realTotal: "Total rolled", realNote: "Record result",
     slots: "Spell slots left", magic: "Magic", cast: /^Cast · Jade Strike/, spellDamage: /^Damage · Jade Strike/,
     scrolls: "Scrolls & invocations", grimoire: "Grimoire (new tab)", spellLink: /^Jade Strike in the grimoire/,
@@ -192,20 +192,26 @@ const SHOTS = [
   {
     // De la bascule des dés (annexe 63.4) à la ligne de résultat, sans « Derniers jets » (annexe 59.5).
     id: "06-lanceur", kanji: "賽", viewport: "desktop", display: 304, open: "Bushi",
+    // Attaque · Katana avec 1 augmentation gratuite, Lancer, puis retour par les dégâts : réglages repris (annexe 64.6).
     steps: async (p) => {
       await skirmish(p);
       await p.getByRole("button", { name: T.attack }).click(); await settle(p);
+      const d = p.getByRole("dialog", { name: T.rollerDialog });
+      await d.getByRole("spinbutton", { name: T.freeRaises }).fill("1");
       await p.getByRole("button", { name: T.roll }).last().click();
+      await p.getByRole("button", { name: T.damage }).first().click(); await settle(p);
+      await p.getByRole("button", { name: T.attack }).click(); await settle(p);
     },
     marks: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
       return [
-        [1, d.getByRole("group", { name: T.diceSwitch, exact: true }), "bl"],
-        [2, d.locator(".poolbig"), "tr"],
-        [3, d.locator(".ch"), "tr"],
-        [4, d.getByRole("spinbutton", { name: T.raisesExtra }), "tr"],
-        [5, d.locator(".rollbtn"), "tr"],
-        [6, d.locator(".verdict"), "tr"],
+        [1, d.getByRole("group", { name: T.diceSwitch, exact: true }), "tl"],
+        [2, d.locator(".rkeep"), "bl"],
+        [3, d.locator(".poolbig"), "tr"],
+        [4, d.locator(".ch"), "tr"],
+        [5, d.getByRole("spinbutton", { name: T.raisesExtra }), "tr"],
+        [6, d.locator(".rollbtn"), "tr"],
+        [7, d.locator(".verdict"), "tr"],
       ];
     },
     clip: (p) => {

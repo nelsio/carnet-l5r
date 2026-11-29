@@ -391,6 +391,12 @@ export const fr = {
   roller: {
     chooseAction: "Choisis une action.",
     /** Bascule Dés : Carnet | Vrais dés, en haut du lanceur (lot 63, annexe 63). */
+    keep: {
+      tag: "dernier jet",
+      title: "Réglages repris du dernier jet de cette action",
+      reset: "Réinitialiser",
+      resetLabel: (action: string) => `Réinitialiser les réglages de ${action}`,
+    },
     diceSource: { label: "Dés", tool: "Carnet", real: "Vrais dés" },
     gmMayAllow: "Tu peux lancer quand même si le MJ l'accepte.",
     poolBonus: (n: number) => ` · ${n > 0 ? "+" : ""}${n} au total`,

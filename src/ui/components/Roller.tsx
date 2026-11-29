@@ -17,8 +17,10 @@ import {
 } from "../rolls";
 import { currentActions, selectedAction, useCharacter, useStore, type RollRecord } from "../store";
 import { spendRollCosts } from "../store/roll";
+import { keptShown, resetAvailable } from "../store/setup";
 import { RichSelect, RingOption } from "./RichSelect";
 import { NumberField } from "./fields";
+import { ResetIcon } from "./icons";
 
 /** Notes d'arme affichées sous la réserve : force de l'arc, Désarmement. */
 const WEAPON_NOTES = new Set<CoreText["key"]>(["pool.bowCapped", "pool.bowMastery", "pool.disarm"]);
@@ -43,6 +45,7 @@ export function Roller() {
   const { ui } = state;
   const a = selectedAction(c, ui);
   const resultRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const lastRoll = ui.lastRoll;
 
   // Après un lancer, le résultat est amené à l'écran dans le panneau mobile (HANDOFF §7).
@@ -137,7 +140,21 @@ export function Roller() {
         <button type="button" className="close" aria-label={t.common.close} onClick={() => dispatch({ type: "closeSheet" })}>×</button>
       </div>
       {head}
-      <h2 style={{ margin: "2px 0 8px" }}>{ct(a.label)}</h2>
+      {/* Nom de l'action, « dernier jet » et Réinitialiser (lot 64, annexe 64.3). */}
+      <div className="rtitle">
+        <h2 ref={titleRef} tabIndex={-1}>{ct(a.label)}</h2>
+        <span className="rkeep">
+          {keptShown(c, ui, a) && <span className="tag" title={r.keep.title}>{r.keep.tag}</span>}
+          <button
+            type="button" className="resetbtn" disabled={!resetAvailable(c, ui, a)} aria-label={r.keep.resetLabel(ct(a.label))}
+            onClick={() => {
+              dispatch({ type: "resetRoll" });
+              // Le bouton se désactive : le focus passe au titre.
+              titleRef.current?.focus();
+            }}
+          ><ResetIcon />{r.keep.reset}</button>
+        </span>
+      </div>
       {restriction && (
         <div className="hint" data-testid="stance-restriction" style={{ color: "var(--danger)", marginTop: 0 }}>
           {ct(restriction)} {r.gmMayAllow}

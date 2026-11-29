@@ -318,17 +318,20 @@ Choosing an action opens the **roller** (a panel that slides up from the bottom 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/en/sombre/06-lanceur.png">
-  <img src="img/guide/en/06-lanceur.png" alt="Dice roller after a successful Attack · Katana, six areas marked with a seal" width="304">
+  <img src="img/guide/en/06-lanceur.png" alt="Dice roller after a successful Attack · Katana, settings taken from the last roll, seven areas marked with a seal" width="304">
 </picture>
 
 - **一** (1) **Dice: Carnet | Real dice**: who rolls the dice, the Carnet or you (see below).
-- **二** (2) **Pool**: `5k3` = roll 5 dice, keep 3.
-- **三** (3) **Success**: your odds of success against the final TN.
-- **四** (4) **Extra Raises**: the Raises you call, `+5` to the TN each.
-- **五** (5) **Roll**: the tool rolls the dice for you.
-- **六** (6) **Result**: the kept dice, the total against the TN and the margin.
+- **二** (2) **last roll · Reset**: settings taken from this action's last roll, and the button that clears them (see below).
+- **三** (3) **Pool**: `5k3` = roll 5 dice, keep 3.
+- **四** (4) **Success**: your odds of success against the final TN.
+- **五** (5) **Extra Raises**: the Raises you call, `+5` to the TN each.
+- **六** (6) **Roll**: the tool rolls the dice for you.
+- **七** (7) **Result**: the kept dice, the total against the TN and the margin.
 
 The roller also gives **Min · Avg. · Max**, Free Raises, the flat bonus, the Void Point, the **emphasis** (it rerolls `1`s), attack maneuvers, and the **“roll by hand”** line: the reroll rules for **playing with your own dice** (“10s explode…”, bonus to add to the total). Raises are limited by your Void Ring.
+
+**From one roll to the next.** The Carnet keeps the settings of each action's last roll (Raises, maneuvers, bonuses, TN): the **last roll** tag shows it. The target's Armor TN is shared by all your attacks. Void Points are never carried over. **Reset** clears the action, target TN included.
 
 **The tool's dice or real dice?** By default, the tool rolls the dice: **Roll** button, result and history. The **Dice: Carnet | Real dice** toggle, at the top of the roller, chooses who rolls: **Real dice** hides the **Roll** button so you play with your own dice. The choice is remembered and applies to every roll. With your own dice, when the score matters for what comes next (Initiative, attacks, Full Defense), enter your **Total** in **Your roll with real dice** then **Record result**: the Carnet shows your Initiative, adds Full Defense to your Armor TN and pre-fills damage (Increased Damage, Feint), as if it had rolled. The total is the one from the “roll by hand” line, bonus included.
 

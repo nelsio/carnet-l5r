@@ -6,7 +6,7 @@ Fait foi :
 - pour l'UX, le rendu et la version mobile : le prototype validé `reference/prototype.html` ;
 - pour l'architecture, les données et les règles : ce document et le dossier `spec/` qu'il indexe.
 
-**État actuel :** version **v2.35.0**, lot 63 : choix Dés : Carnet | Vrais dés en haut du lanceur, bouton Lanceur de dés retiré de l'en-tête (annexe 63). Handoff des lots 63 à 66 en cours : lot 64 (garder le dernier jet) à suivre.
+**État actuel :** version **v2.36.0**, lot 64 : chaque action reprend les réglages de son dernier jet, ND cible commun aux attaques, bouton Réinitialiser (annexe 64). Handoff des lots 63 à 66 en cours : lot 65 (pied de jet fixe) à suivre.
 
 ---
 
@@ -71,6 +71,7 @@ Fait foi :
 | 61 | Posture et Dépenser du Vide repliables | 61 | v2.33.0 | [`61-panneaux-repliables.md`](spec/annexes/61-panneaux-repliables.md) |
 | 62 | Noter un jet fait aux vrais dés | 62 | v2.34.0 | [`62-jets-notes.md`](spec/annexes/62-jets-notes.md) |
 | 63 | Bascule des dés dans le lanceur | 63 | v2.35.0 | [`63-bascule-des.md`](spec/annexes/63-bascule-des.md) |
+| 64 | Garder le dernier jet, Réinitialiser | 64 | v2.36.0 | [`64-dernier-jet.md`](spec/annexes/64-dernier-jet.md) |
 
 ## Lire pour un lot
 

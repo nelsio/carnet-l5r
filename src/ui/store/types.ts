@@ -18,6 +18,20 @@ export type VoidChoice = "roll" | "armor" | "skill" | "ability" | "initiative" |
 
 export type Path = readonly (string | number)[];
 
+/** Options du lanceur gardées d'un jet à l'autre pour une action (annexe 64.1). */
+export type SetupOption =
+  | "tn" | "raises" | "free" | "flat" | "emphasis" | "emphasisName" | "calledZone" | "quadruped"
+  | "meleeTarget" | "freeToTn" | "castRaises" | "spellElement" | "spellOptions";
+
+/** Réglages gardés d'une action : options, manœuvres, bonus de jet et techniques cochés (annexe 64.1). */
+export interface RollSetup {
+  opts: Pick<RollOptions, SetupOption>;
+  maneuvers: Record<string, number>;
+  modifierToggles: Record<string, boolean>;
+  techToggles: Record<string, boolean>;
+  techInputs: Record<string, number>;
+}
+
 export interface RollRecord {
   actionId: string;
   label: CoreText;
@@ -113,6 +127,10 @@ export interface UiState {
   techToggles: Record<string, boolean>;
   /** Valeurs saisies pour les techniques à champ. */
   techInputs: Record<string, number>;
+  /** Réglages du dernier jet (ou du dernier passage) de chaque action, pour la session (annexe 64.1). */
+  rollSetups: Record<string, RollSetup>;
+  /** Réglages non par défaut repris au choix de l'action : étiquette « dernier jet » tant qu'ils n'ont pas changé (64.3). */
+  keptSetup: RollSetup | null;
   /** Cases de ND d'armure des techniques (décochées à chaque nouveau round). */
   schoolArmor: Record<string, boolean>;
   /** Compteurs des techniques cumulables (gardés jusqu'à la remise à zéro). */
@@ -198,6 +216,7 @@ export type AppAction =
   | { type: "sub"; sub: CombatSub }
   | { type: "stance"; stance: Stance }
   | { type: "select"; id: string }
+  | { type: "resetRoll" }
   | { type: "closeSheet" }
   | { type: "toggleWounds" }
   | { type: "option"; patch: Partial<RollOptions> }

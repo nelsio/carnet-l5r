@@ -54,7 +54,7 @@ test("E17 : Hiruma 2, compteur « Touches » à 2 : ND d'armure +10, perdu en As
   await expect(armor).toHaveText("10");
 });
 
-test("E18 : Kakita 2 en Centre : étiquette Kakita R1, case « Initiative plus basse » décochée puis remise à zéro", async ({ page }) => {
+test("E18 : Kakita 2 en Centre : étiquette Kakita R1, case « Initiative plus basse » décochée, gardée puis réinitialisée", async ({ page }) => {
   await importKakita(page);
   await chooseSchool(page, "École de bushi Kakita", "2");
   await skirmish(page);
@@ -69,6 +69,9 @@ test("E18 : Kakita 2 en Centre : étiquette Kakita R1, case « Initiative plus b
   await expect(roller.getByTestId("pool")).toHaveText("8g4");
   await page.getByRole("button", { name: "Lancer quand même : Dégâts · Katana" }).click();
   await page.getByRole("button", { name: "Lancer quand même : Attaque · Katana" }).click();
+  // Lot 64 (annexe 64.1) : la case est reprise, Réinitialiser la décoche.
+  await expect(roller.getByRole("checkbox", { name: /Cible à l'Initiative plus basse/ })).toBeChecked();
+  await roller.getByRole("button", { name: "Réinitialiser les réglages de Attaque · Katana" }).click();
   await expect(roller.getByRole("checkbox", { name: /Cible à l'Initiative plus basse/ })).not.toBeChecked();
 });
 
