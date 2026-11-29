@@ -277,16 +277,16 @@ describe("Liens du Carnet selon la langue (annexe 59.3)", () => {
     expect(footerLinks()[0]).toHaveAttribute("href", CARNET_LINKS.guide);
   });
 
-  it("G8 : lanceur d'attaque : « Extra Raises » et « Free Raises » distincts, aucun nom en double", async () => {
+  it("G8 : lanceur d'attaque : « Free Raises » sans « Extra Raises » (annexe 66.1), aucun nom en double", async () => {
     await openKakita("en");
     act(() => fireEvent.click(screen.getByRole("button", { name: "L5R Assistant" })));
     act(() => fireEvent.click(screen.getByRole("button", { name: "Combat" })));
     act(() => fireEvent.click(screen.getByRole("button", { name: "Skirmish" })));
     act(() => fireEvent.click(screen.getByText("Attack · Katana")));
     const roller = within(screen.getByRole("dialog", { name: "Dice roller" }));
-    expect(roller.getByRole("spinbutton", { name: "Extra Raises" })).toBeInTheDocument();
+    expect(roller.queryByRole("spinbutton", { name: "Extra Raises" })).toBeNull();
     expect(roller.getByRole("spinbutton", { name: /^Free Raises/ })).toBeInTheDocument();
-    const names = roller.getAllByRole("spinbutton").map((x) => x.closest("label")?.querySelector(".label")?.textContent);
+    const names = roller.getAllByRole("spinbutton").map((x) => x.closest(".field")?.querySelector(".label")?.textContent);
     expect(new Set(names).size).toBe(names.length);
   });
 });

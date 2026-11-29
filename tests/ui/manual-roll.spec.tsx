@@ -10,6 +10,7 @@ import { renderApp as renderLocale } from "../helpers/render";
 import { chooseStance } from "../helpers/stance";
 import { spendVoid } from "../helpers/void";
 import { VIEW } from "../helpers/views";
+import { openMore } from "../helpers/more";
 
 const base = (patch: Partial<Character> = {}) => ({ ...(structuredClone(kakita) as Character), ...patch });
 
@@ -116,6 +117,7 @@ describe("Attaques (annexe 62.2)", () => {
     note(50);
     expect(roller().getByTestId("feint-note")).toHaveTextContent("+5");
     click(/^Dégâts · Katana/);
+    openMore();
     expect(roller().getByRole("spinbutton", { name: "Bonus fixe" })).toHaveValue(5);
   });
 
@@ -137,7 +139,8 @@ describe("Attaques (annexe 62.2)", () => {
     toCombat();
     click(/^Attaque · Katana/);
     targetTn(20);
-    fireEvent.change(roller().getByRole("spinbutton", { name: "Augm. libres" }), { target: { value: "1" } });
+    // Sur une attaque, les augmentations s'annoncent par les manœuvres (annexe 66.1).
+    fireEvent.click(roller().getByRole("button", { name: "Ajouter Augmentation des dégâts" }));
     expect(uses()).toContain("Un échec qui atteint le ND de base (20) reste une réussite sans les augmentations.");
     note(22);
     expect(roller().getByTestId("base-success")).toHaveTextContent("ND de base 20");

@@ -316,21 +316,24 @@ Choisir une action ouvre le **lanceur** (un panneau qui monte du bas sur mobile)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/sombre/06-lanceur.png">
-  <img src="img/guide/06-lanceur.png" alt="Lanceur de dés après une Attaque · Katana réussie, réglages repris du dernier jet, pied de jet avec le bouton vers les dégâts, huit zones marquées d'un sceau" width="304">
+  <img src="img/guide/06-lanceur.png" alt="Lanceur de dés après une Attaque · Katana réussie, réglages repris du dernier jet, pied de jet avec le bouton vers les dégâts, neuf zones marquées d'un sceau" width="304">
 </picture>
 
 - **一** (1) **Dés : Carnet | Vrais dés** : qui lance les dés, le Carnet ou toi (voir plus bas).
 - **二** (2) **dernier jet · Réinitialiser** : réglages repris du dernier jet de cette action, et le bouton qui les efface (voir plus bas).
 - **三** (3) **Réserve** : `5g3` = 5 dés lancés, 3 gardés.
 - **四** (4) **Réussite** : ta chance de réussite contre le ND final.
-- **五** (5) **Augm. libres** : les augmentations que tu annonces, `+5` au ND chacune.
+- **五** (5) **Augm. gratuites** : à côté du ND de la cible, celles que t'offrent tes techniques ; elles paient d'abord tes manœuvres, sans monter le ND.
 - **六** (6) **Lancer** : l'outil lance les dés pour toi.
 - **七** (7) **Résultat** : le total contre le ND et la marge, puis les dés (gardés encadrés, explosés en couleur).
 - **八** (8) **Dégâts · Katana →** : enchaîne sur les dégâts, dés déjà ajoutés.
+- **九** (9) **Plus d'options** : les réglages rares, repliés (voir plus bas).
 
 **Le pied de jet.** En bas du lanceur, toujours visible : le ND final et **Lancer** ; le résultat s'affiche juste dessous. Après une attaque qui touche, **Dégâts · arme →** enchaîne avec les dés déjà ajoutés ; après les dégâts, **Fin du round** passe au round suivant, ou **Attaque →** relance une deuxième attaque si ton école en fait une action simple. Sur mobile, le panneau ne défile plus tout seul : le résultat apparaît dans le pied, et **Dégâts · arme →** passe aux dégâts sans fermer le panneau.
 
-Le lanceur donne aussi **Min · Moy. · Max**, les augmentations gratuites, le bonus fixe, le point de Vide, la **spécialisation** (elle relance les `1`), les manœuvres des attaques, et la ligne **« lancer à la main »** : les règles de relance pour **jouer avec tes propres dés** (« Les `10` explosent… », bonus à ajouter au total). Les augmentations sont limitées par ton Anneau de Vide.
+**Moins de choix à l'écran.** Sur une attaque, tu annonces tes augmentations par les manœuvres ; à côté du ND de la cible, **Augm. gratuites** compte celles que t'offrent tes techniques. Sur une compétence, **Augmentations** reste à côté du ND. Les réglages rares (bonus fixe, spécialisation, bonus de jet) sont sous **Plus d'options** ; une valeur active reste affichée en étiquette quand c'est replié, et le Carnet se souvient si tu l'as ouvert. Les **−/+** changent le ND de 5 et les augmentations de 1 ; tu peux aussi saisir la valeur.
+
+Le lanceur donne aussi **Min · Moy. · Max**, le point de Vide, et, sous **Plus d'options**, la **spécialisation** (elle relance les `1`), le détail du ND final et la ligne **« lancer à la main »** : les règles de relance pour **jouer avec tes propres dés** (« Les `10` explosent… », bonus à ajouter au total). Les augmentations sont limitées par ton Anneau de Vide.
 
 **D'un jet à l'autre.** Le Carnet garde les réglages du dernier jet de chaque action (augmentations, manœuvres, bonus, ND) : l'étiquette **dernier jet** le signale. Le ND d'armure de la cible est commun à toutes tes attaques. Les points de Vide ne sont jamais repris. **Réinitialiser** remet l'action à zéro, ND de la cible compris.
 

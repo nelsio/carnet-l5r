@@ -18,6 +18,7 @@ export const initialUi: UiState = {
   compactActions: false,
   stanceOptions: false,
   voidPanel: false,
+  rollerMore: false,
   info: {},
   armorEdit: false,
   view: "sheet",

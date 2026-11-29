@@ -6,6 +6,19 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [2.38.0] - 2026-11-29
+
+### Modifié
+- Lanceur : sur une attaque, Augm. gratuites remplace Augm. libres (les annonces passent par les manœuvres) ; réglages rares sous Plus d'options (mémorisé) ; compteurs −/+ pour le ND et les augmentations.
+- Attaque : les augmentations gratuites paient d'abord les manœuvres annoncées, sans monter le ND.
+
+### Technique
+- Composant `Stepper` (compteur −/+) ; préférence `rollerMore`.
+- Tests : Plus d'options (repli, étiquettes, préférence), compteurs, attaque sans Augm. libres, hauteur du lanceur replié (E2E bureau et 360 px).
+
+### Documentation
+- Guide : Augm. gratuites, Plus d'options et compteurs ; captures du lanceur et du README mises à jour.
+
 ## [2.37.0] - 2026-11-29
 
 ### Ajouté

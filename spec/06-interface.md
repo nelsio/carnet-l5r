@@ -49,19 +49,17 @@
   - première ligne : le contexte (« Escarmouche », « Enquête »…) à gauche, la bascule **Dés : Carnet | Vrais dés** à droite (groupe « Dés », bouton actif `aria-pressed`), aussi quand aucune action n'est choisie (annexe 63.1) ;
   - ligne du titre : nom de l'action à gauche ; à droite, l'étiquette **dernier jet** quand les réglages du dernier jet de cette action ont été repris, et le bouton **Réinitialiser** (désactivé aux valeurs par défaut). Chaque action garde pour la session les réglages de son dernier jet (augmentations, manœuvres, bonus, spécialisation, ND) ; le ND d'armure cible est commun aux attaques ; les dépenses de Vide ne sont jamais reprises (annexe 64) ;
   - réserve en grand, et juste dessous la ligne **Min · Moy. · Max** (« Max 30+ » si la réserve explose) et la **chance de réussite** contre le ND final quand il y en a un. Elle se recalcule à chaque option (augmentations, Vide, spécialisation, bonus fixe) ;
-  - juste sous la réserve, une ligne **« lancer à la main »** (avant Min · Moy. · Max) qui donne les règles de relance pour jouer avec de vrais dés (pas de phrase « Lance N dés, garde K » : le XgY suffit) :
+  - une ligne **« lancer à la main »**, sous **Plus d'options** depuis le lot 66, qui donne les règles de relance pour jouer avec de vrais dés (pas de phrase « Lance N dés, garde K » : le XgY suffit) :
     - la règle d'explosion applicable : « Les **10** explosent : relance le dé et additionne, tant qu'il retombe sur 10. », ou « Les **9 et 10** explosent… » en cas de maîtrise, ou « Aucun dé n'explose (compétence non maîtrisée). » ;
     - « Spécialisation : relance une fois chaque **1**. » si une spécialisation est choisie (liste des spécialisations de la compétence, ou case si elle n'en a pas, annexe D-c) ;
     - « Ajoute **+N** au total » si bonus fixe ou règle des dix dés (« dont règle des dix dés ») ;
     - elle se met à jour avec chaque option (Vide, dés ±, posture, maîtrise) ;
-  - ND de base selon l'action ;
-  - augmentations libres et gratuites ;
-  - dés ± et bonus fixe ;
-  - **disposition des options** en grille de 2 colonnes **sans case vide** : quand une action n'a ni ND ni augmentations (dégâts, initiative), « Dés lancés ± » et « Bonus fixe » partagent la même ligne. Une cellule vide n'est insérée que pour aligner un ND sans augmentations (jet sans compétence) ;
-  - cases Vide, Spécialisation (cochée automatiquement si elle correspond) et Vide-compétence ;
+  - options visibles, en grille de 2 colonnes sans case vide (annexe 66.1) : ND (d'armure cible, rang adverse ou dégâts subis en **compteur −/+**, pas de 5 pour un ND et de 1 sinon ; échelle « 15 · Moyen » en menu pour les compétences) et, à côté, **Augmentations** sur une compétence ou un sort, **Augm. gratuites** sur une attaque. Une attaque n'a plus d'augmentations libres : on les annonce par les manœuvres, et les augmentations gratuites (saisies et offertes par les techniques) paient d'abord le coût des manœuvres annoncées, sans monter le ND ; sur les autres jets, elles s'ajoutent après coup (B10) ;
+  - compteurs −/+ (annexe 66.3) : bouton −, champ saisissable, bouton + ; groupe nommé par le libellé, boutons « {libellé} −5 » / « +5 » ; − désactivé au minimum (0, sauf le bonus fixe), + au maximum ;
+  - cases Vide et Vide-compétence, bonus de Centre proposé, Évaluation gagnée et écart de Concentration en duel, techniques à cocher ;
+  - **Plus d'options** (annexe 66.2), replié par défaut, préférence mémorisée (`rollerMore`) : augmentations gratuites hors attaque, bonus fixe, spécialisation (cochée automatiquement si elle correspond), bonus de jet, cible au corps à corps, gratuites → ND, ligne « lancer à la main », ND final détaillé, explication des manœuvres choisies. Replié, chaque valeur active reste en étiquette dans l'en-tête (« Bonus fixe +5 », « Spécialisation Katana », nom du bonus coché…) ;
   - manœuvres, sur les attaques ;
   - nombre d'augmentations annoncées / maximum ;
-  - ND final détaillé ;
   - **pied de jet** collé en bas du lanceur, toujours à l'écran (annexe 65) : ND final et **Lancer** (aux vrais dés : champ Total et **Noter** sur les jets dont le total sert à la suite, sinon une phrase) ; dessous, après le jet, le verdict compact, les dés en petit (gardés mis en évidence, explosions marquées, tirages d'un dé explosé en info-bulle) et une ligne de notes ;
   - enchaînements dans le pied : après une attaque réussie, **Dégâts · arme →** avec les dés pré-remplis ; après une attaque ratée ou les dégâts, en escarmouche, **Attaque · arme →** si l'attaque est une action simple et qu'une seule a été jouée ce round, puis **Fin du round** (= Nouveau round ; message dans le pied sur bureau, feuille fermée et toast sur mobile) ;
   - dans le corps, sous les options : augmentations à appliquer, manœuvres réussies, Feinte, Désarmement, marge ;

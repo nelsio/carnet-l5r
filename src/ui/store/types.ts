@@ -12,7 +12,7 @@ export type BlockId = "rings" | "identity" | "skills" | "weapons" | "armor" | "t
 /** Panneaux de l'Assistant L5R dotés d'un bouton « i » (HANDOFF §6.2). */
 export type InfoPanel = "move" | "reminders" | "battle";
 /** Panneau repliable par son chevron (annexe 61.2). */
-export type FoldPanel = "stanceOptions" | "voidPanel";
+export type FoldPanel = "stanceOptions" | "voidPanel" | "rollerMore";
 /** Option du panneau « Dépenser du Vide » (annexe J.6) ; Initiative et Échanger en escarmouche seulement. */
 export type VoidChoice = "roll" | "armor" | "skill" | "ability" | "initiative" | "swap";
 
@@ -73,6 +73,8 @@ export interface UiState {
   stanceOptions: boolean;
   /** Préférence : panneau « Dépenser du Vide » ouvert (annexe 61.4). */
   voidPanel: boolean;
+  /** Préférence : zone « Plus d'options » du lanceur ouverte (annexe 66.2). */
+  rollerMore: boolean;
   /** Détails dépliés par le « i » de chaque panneau (non persisté). */
   info: Partial<Record<InfoPanel, boolean>>;
   /** Éditeur d'armure ouvert sous les tuiles de la barre d'état. */

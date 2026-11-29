@@ -318,21 +318,24 @@ Choosing an action opens the **roller** (a panel that slides up from the bottom 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/en/sombre/06-lanceur.png">
-  <img src="img/guide/en/06-lanceur.png" alt="Dice roller after a successful Attack · Katana, settings taken from the last roll, roll bar with the button to the damage, eight areas marked with a seal" width="304">
+  <img src="img/guide/en/06-lanceur.png" alt="Dice roller after a successful Attack · Katana, settings taken from the last roll, roll bar with the button to the damage, nine areas marked with a seal" width="304">
 </picture>
 
 - **一** (1) **Dice: Carnet | Real dice**: who rolls the dice, the Carnet or you (see below).
 - **二** (2) **last roll · Reset**: settings taken from this action's last roll, and the button that clears them (see below).
 - **三** (3) **Pool**: `5k3` = roll 5 dice, keep 3.
 - **四** (4) **Success**: your odds of success against the final TN.
-- **五** (5) **Extra Raises**: the Raises you call, `+5` to the TN each.
+- **五** (5) **Free Raises**: next to the target's TN, the ones your techniques give you; they pay for your maneuvers first, without raising the TN.
 - **六** (6) **Roll**: the tool rolls the dice for you.
 - **七** (7) **Result**: the total against the TN and the margin, then the dice (kept ones outlined, exploded in color).
 - **八** (8) **Damage · Katana →**: moves on to the damage, dice already added.
+- **九** (9) **More options**: the rarer settings, folded away (see below).
 
 **The roll bar.** At the bottom of the roller, always visible: the final TN and **Roll**; the result shows right below. After an attack that hits, **Damage · weapon →** carries on with the dice already added; after the damage, **End of round** moves to the next round, or **Attack →** makes a second attack if your school makes it a Simple Action. On mobile, the panel no longer scrolls by itself: the result appears in the bar, and **Damage · weapon →** moves to the damage without closing the panel.
 
-The roller also gives **Min · Avg. · Max**, Free Raises, the flat bonus, the Void Point, the **emphasis** (it rerolls `1`s), attack maneuvers, and the **“roll by hand”** line: the reroll rules for **playing with your own dice** (“10s explode…”, bonus to add to the total). Raises are limited by your Void Ring.
+**Fewer choices on screen.** On an attack, you call your Raises through maneuvers; next to the target's TN, **Free Raises** counts the ones your techniques give you. On a skill, **Raises** stays next to the TN. The rarer settings (flat bonus, emphasis, roll bonuses) are under **More options**; an active value stays shown as a tag when folded, and the Carnet remembers whether you opened it. The **−/+** buttons change the TN by 5 and Raises by 1; you can also type the value.
+
+The roller also gives **Min · Avg. · Max**, the Void Point, and, under **More options**, the **emphasis** (it rerolls `1`s), the breakdown of the final TN and the **“roll by hand”** line: the reroll rules for **playing with your own dice** (“10s explode…”, bonus to add to the total). Raises are limited by your Void Ring.
 
 **From one roll to the next.** The Carnet keeps the settings of each action's last roll (Raises, maneuvers, bonuses, TN): the **last roll** tag shows it. The target's Armor TN is shared by all your attacks. Void Points are never carried over. **Reset** clears the action, target TN included.
 

@@ -8,6 +8,7 @@ import { chooseStance, currentStance, stanceSelect } from "../helpers/stance";
 import { openVoidPanel, voidPanel } from "../helpers/void";
 import { clickWounds, woundsField } from "../helpers/wounds";
 import { VIEW } from "../helpers/views";
+import { openMore } from "../helpers/more";
 import { chooseDice, diceButton } from "../helpers/dice";
 
 const base = () => structuredClone(kakita) as Character;
@@ -276,9 +277,10 @@ describe("Assistant L5R", () => {
     goToAid();
     click("Combat");
     click(/^Dégâts · Katana/);
-    // Q16 : plus de champ « Dés lancés ± » ; « Bonus fixe » seul sur sa ligne (J.9).
+    // Q16 : plus de champ « Dés lancés ± » ; « Bonus fixe » seul sur sa ligne (J.9), sous Plus d'options (annexe 66.2).
+    openMore();
     const fields = [...roller().getByText("Bonus fixe").closest(".opts")!.children];
-    expect(fields.map((f) => f.textContent)).toEqual(["Bonus fixe"]);
+    expect(fields.map((f) => f.querySelector(".label")?.textContent)).toEqual(["Bonus fixe"]);
     expect(roller().queryByText("Dés lancés ±")).toBeNull();
     expect(roller().getByTestId("manual")).toHaveTextContent("Les 10 explosent : relance le dé et additionne, tant qu'il retombe sur 10.");
     expect(roller().queryByText(/^Lance /)).toBeNull();
@@ -293,13 +295,15 @@ describe("Assistant L5R", () => {
     goToAid();
     click("Combat");
     click(/^Dégâts · Katana/);
+    openMore();
     expect(roller().getByTestId("manual")).toHaveTextContent("Les 9 et 10 explosent : relance le dé et additionne, tant qu'il retombe sur 9 ou 10.");
     click("Escarmouche");
     click(/^Lutte/);
     expect(roller().getByTestId("manual")).toHaveTextContent("Aucun dé n'explose (compétence non maîtrisée).");
-    // ND sans augmentations : ND et Bonus fixe côte à côte, sans case vide (J.9).
-    const cells = [...roller().getByText("Bonus fixe").closest(".opts")!.children];
-    expect(cells.map((f) => f.textContent)).toEqual(["ND d'armure cible", "Bonus fixe"]);
+    // ND sans augmentations : ND seul au-dessus, Bonus fixe sous Plus d'options, sans case vide (J.9, annexe 66.2).
+    const label = (f: Element) => f.querySelector(".label")?.textContent;
+    expect([...roller().getByText("ND d'armure cible").closest(".opts")!.children].map(label)).toEqual(["ND d'armure cible"]);
+    expect([...roller().getByText("Bonus fixe").closest(".opts")!.children].map(label)).toEqual(["Bonus fixe"]);
   });
 
   it("E14 : la tuile ND armure ouvre l'éditeur d'armure ; bonus et réduction mis à jour", async () => {
@@ -393,6 +397,7 @@ describe("Assistant L5R", () => {
     await renderApp();
     goToAid();
     click(/^Remarquer un détail/);
+    openMore();
     expect(roller().getByRole("combobox", { name: /Spécialisation/ })).toHaveValue("Remarquer");
     expect(screen.getByTestId("manual")).toHaveTextContent("relance une fois chaque 1");
     click(/^Fouiller un lieu/);
@@ -404,6 +409,7 @@ describe("Assistant L5R", () => {
     await renderApp();
     goToAid();
     click(/^Obtenir des informations en cour/);
+    openMore();
     expect(roller().getByRole("checkbox", { name: /Spécialisation/ })).not.toBeChecked();
   });
 

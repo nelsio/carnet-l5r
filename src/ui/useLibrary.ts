@@ -81,6 +81,7 @@ export function useLibrary(
       dispatch({ type: "compactActions", value: prefs.compactActions ?? false });
       dispatch({ type: "panel", panel: "stanceOptions", open: prefs.stanceOptions ?? false });
       dispatch({ type: "panel", panel: "voidPanel", open: prefs.voidPanel ?? false });
+      dispatch({ type: "panel", panel: "rollerMore", open: prefs.rollerMore ?? false });
       setEntries(list);
       const last = list.find((e) => e.id === prefs.lastOpenedId) ?? list[0];
       if (last) await openEntry(last);
@@ -92,11 +93,11 @@ export function useLibrary(
     };
   }, [storage, dispatch, openEntry]);
 
-  // Thème, lanceur de dés, multiplicateur de blessures, vue compacte et panneaux repliés (annexe 61.5) mémorisés dans les préférences.
-  const { theme, showDiceRoller, woundMultiplier, compactActions, stanceOptions, voidPanel } = state.ui;
+  // Thème, lanceur de dés, multiplicateur de blessures, vue compacte et panneaux repliés (annexes 61.5 et 66.2) mémorisés dans les préférences.
+  const { theme, showDiceRoller, woundMultiplier, compactActions, stanceOptions, voidPanel, rollerMore } = state.ui;
   useEffect(() => {
-    if (ready) void storage.prefs.set({ theme, diceRoller: showDiceRoller, showDiceRoller: undefined, woundMultiplier, compactActions, stanceOptions, voidPanel });
-  }, [ready, theme, showDiceRoller, woundMultiplier, compactActions, stanceOptions, voidPanel, storage]);
+    if (ready) void storage.prefs.set({ theme, diceRoller: showDiceRoller, showDiceRoller: undefined, woundMultiplier, compactActions, stanceOptions, voidPanel, rollerMore });
+  }, [ready, theme, showDiceRoller, woundMultiplier, compactActions, stanceOptions, voidPanel, rollerMore, storage]);
 
   /** Bilan de l'écriture du fichier lié. */
   const applyReport = useCallback((report: SaveReport) => {

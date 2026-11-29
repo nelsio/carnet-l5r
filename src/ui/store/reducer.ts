@@ -9,9 +9,9 @@ import { resetSetup } from "./setup";
 import { select, uiReducer } from "./ui-reducer";
 
 /** État d'interface conservé d'une fiche à l'autre : préférences et détails dépliés. */
-const kept = (ui: UiState): Pick<UiState, "theme" | "showDiceRoller" | "woundMultiplier" | "compactActions" | "stanceOptions" | "voidPanel" | "info"> => ({
+const kept = (ui: UiState): Pick<UiState, "theme" | "showDiceRoller" | "woundMultiplier" | "compactActions" | "stanceOptions" | "voidPanel" | "rollerMore" | "info"> => ({
   theme: ui.theme, showDiceRoller: ui.showDiceRoller, woundMultiplier: ui.woundMultiplier,
-  compactActions: ui.compactActions, stanceOptions: ui.stanceOptions, voidPanel: ui.voidPanel, info: ui.info,
+  compactActions: ui.compactActions, stanceOptions: ui.stanceOptions, voidPanel: ui.voidPanel, rollerMore: ui.rollerMore, info: ui.info,
 });
 
 /** Actions qui modifient la fiche : refusées en consultation. */

@@ -9,6 +9,7 @@ import perso from "../../reference/perso-test-shugenja.json";
 import kakita from "../fixtures/kakita-v1.json";
 import { renderApp as renderLocale } from "../helpers/render";
 import { VIEW } from "../helpers/views";
+import { openMore } from "../helpers/more";
 
 const base = () => structuredClone(kakita) as Character;
 
@@ -164,6 +165,7 @@ describe("Réglages gardés par action (annexe 64.1)", () => {
     click("Déplacement");
     card(/^Courir, grimper, sauter/);
     fireEvent.change(roller().getByRole("combobox", { name: "ND de base" }), { target: { value: "20" } });
+    openMore();
     fireEvent.change(roller().getByRole("combobox", { name: /^Spécialisation/ }), { target: { value: "Escalade" } });
     click(/^Lancer \d+g\d+$/);
     click("Combat");

@@ -406,7 +406,20 @@ export const en: Messages = {
     explodesOn9: "Explodes on 9",
     unskilled: "Unskilled: no explosion, no Raises.",
     raises: "Raises",
-    raisesFree: "Extra Raises",
+    more: {
+      title: "More options",
+      label: (attack: boolean) => `More options: ${attack ? "" : "Free Raises, "}flat bonus, Emphasis`,
+      tags: {
+        free: (n: number) => `Free Raises ${n}`,
+        flat: (n: number) => `Flat bonus ${n > 0 ? "+" : "−"}${Math.abs(n)}`,
+        emphasis: (name: string) => (name ? `Emphasis ${name}` : "Emphasis"),
+        freeToTn: "Free → TN",
+      },
+    },
+    stepper: {
+      minus: (label: string, step: number) => `${label} −${step}`,
+      plus: (label: string, step: number) => `${label} +${step}`,
+    },
     freeRaises: (bonus: number) => `Free Raises${bonus ? ` (+${bonus} bonus)` : ""}`,
     flat: "Flat bonus",
     voidKatana: (dice: string) => `Void: +${dice} damage (katana)`,

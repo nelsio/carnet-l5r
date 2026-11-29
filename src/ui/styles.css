@@ -1077,3 +1077,24 @@ a.mon .ext{margin-left:0}
   .hist div:nth-of-type(n+4){display:none}
   .nextbtn{min-height:40px}
 }
+
+/* Lot 66 : compteurs −/+ du ND et des augmentations (annexe 66.3) */
+.step{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:stretch;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden}
+.step button{border:0;background:var(--surface);font:700 17px/1 var(--f-body);color:var(--ink);padding:0;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:default}
+.step input{border:0;background:transparent;text-align:center;font:700 16px var(--f-mono);color:var(--ink);min-width:0;padding:6px 0;-moz-appearance:textfield;appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.step input:focus{outline:none}
+.step:focus-within{border-color:var(--accent)}
+/* Lot 66 : « Plus d'options » repliable, valeurs non nulles en étiquettes dans l'en-tête (annexe 66.2) */
+.more{margin:10px 0 0;border-top:1px dashed var(--line);padding-top:8px}
+.more-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.more-head .tag{margin:0}
+.more-head .fold{margin-left:auto}
+.more-body{display:grid;gap:8px;margin-top:8px}
+.more-body[hidden]{display:none}
+.more-body .opts{margin:0}
+@media (max-width:720px){
+  .step{grid-template-columns:44px minmax(0,1fr) 44px}
+  .step input{font-size:17px;min-height:42px}
+}
