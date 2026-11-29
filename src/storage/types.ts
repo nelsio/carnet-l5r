@@ -43,6 +43,8 @@ export interface Prefs {
   stanceOptions?: boolean;
   /** Panneau « Dépenser du Vide » ouvert ; absente = replié (annexe 61.5). */
   voidPanel?: boolean;
+  /** Zone « Plus d'options » du lanceur ouverte ; absente = repliée (annexe 66.2). */
+  rollerMore?: boolean;
   lastOpenedId?: string;
   persistRequested?: boolean;
 }

@@ -29,7 +29,7 @@ const LABELS = {
     newDayMore: "Nouvelle journée…", newDay: "Nouvelle journée", situation: "Situation", aid: "Assistant L5R", stats: "Statistiques",
     combatType: "Type de combat", skirmish: "Escarmouche", combat: "Combat", attack: /^Attaque · Katana/, damageRow: /^└ Dégâts · Katana/, damage: /^Dégâts · Katana/, memento: /^Mémento de combat/,
     stance: "Posture", newRound: "Nouveau round", initiative: /^Initiative/,
-    roll: /^Lancer/, rollerDialog: "Lanceur de dés", raisesExtra: "Augm. libres", freeRaises: /^Augm\. gratuites/,
+    roll: /^Lancer/, rollerDialog: "Lanceur de dés", more: /^Plus d'options/, freeRaises: /^Augm\. gratuites/,
     addDamage: "Ajouter Augmentation des dégâts", realTotal: "Total obtenu aux dés", realNote: "Noter le résultat",
     slots: "Emplacements de sorts restants", magic: "Magie", cast: /^Lancer · Frappe de jade/, spellDamage: /^Dégâts · Frappe de jade/,
     scrolls: "Rouleaux & invocations", grimoire: "Grimoire (nouvel onglet)", spellLink: /^Frappe de jade dans le grimoire/,
@@ -45,7 +45,7 @@ const LABELS = {
     newDayMore: "New day…", newDay: "New day", situation: "Situation", aid: "L5R Assistant", stats: "Statistics",
     combatType: "Combat type", skirmish: "Skirmish", combat: "Combat", attack: /^Attack · Katana/, damageRow: /^└ Damage · Katana/, damage: /^Damage · Katana/, memento: /^Mémento de combat/,
     stance: "Stance", newRound: "New round", initiative: /^Initiative/,
-    roll: /^Roll/, rollerDialog: "Dice roller", raisesExtra: "Extra Raises", freeRaises: /^Free Raises/,
+    roll: /^Roll/, rollerDialog: "Dice roller", more: /^More options/, freeRaises: /^Free Raises/,
     addDamage: "Add Increased Damage", realTotal: "Total rolled", realNote: "Record result",
     slots: "Spell slots left", magic: "Magic", cast: /^Cast · Jade Strike/, spellDamage: /^Damage · Jade Strike/,
     scrolls: "Scrolls & invocations", grimoire: "Grimoire (new tab)", spellLink: /^Jade Strike in the grimoire/,
@@ -192,7 +192,7 @@ const SHOTS = [
     margin: 8,
   },
   {
-    // De la bascule des dés (annexe 63.4) au pied de jet : Lancer, résultat et enchaînement vers les dégâts (annexe 65.6).
+    // De la bascule des dés (annexe 63.4) au pied de jet : Lancer, résultat et enchaînement vers les dégâts (annexe 65.6) ; Augm. gratuites et Plus d'options (annexe 66.6).
     id: "06-lanceur", kanji: "賽", viewport: "desktop", display: 304, open: "Bushi",
     // Attaque · Katana avec 1 augmentation gratuite, Lancer, puis retour par les dégâts : réglages repris (annexe 64.6).
     steps: async (p) => {
@@ -211,10 +211,11 @@ const SHOTS = [
         [2, d.locator(".rkeep"), "bl"],
         [3, d.locator(".poolbig"), "tr"],
         [4, d.locator(".ch"), "tr"],
-        [5, d.getByRole("spinbutton", { name: T.raisesExtra }), "tr"],
+        [5, d.getByRole("group", { name: T.freeRaises }), "tr"],
         [6, d.locator(".rb-go"), "tr"],
         [7, d.locator(".rb-out .verdict"), "bl"],
         [8, d.locator(".nexts .nextbtn").first(), "tr"],
+        [9, d.getByRole("button", { name: T.more }), "tl"],
       ];
     },
     clip: (p) => {
@@ -248,7 +249,8 @@ const SHOTS = [
     },
     clip: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
-      return { x: [d], y: [d.locator(".tnline").last(), d.locator(".rollbar")] };
+      // Le ND final détaillé est sous « Plus d'options » (annexe 66.2) : la capture part de « Ton jet aux vrais dés ».
+      return { x: [d], y: [d.locator(".manualroll"), d.locator(".rollbar")] };
     },
     margin: 8,
   },

@@ -8,6 +8,7 @@ import kakita from "../fixtures/kakita-v1.json";
 import { chooseStance } from "../helpers/stance";
 import { chooseVoid, voidPanel } from "../helpers/void";
 import { VIEW } from "../helpers/views";
+import { openMore } from "../helpers/more";
 
 const base = () => structuredClone(kakita) as Character;
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
@@ -129,7 +130,9 @@ describe("Techniques d'école : détails de l'interface", () => {
     await mount({ schoolId: "akodo-bushi", insightRank: 5 }, () => 7);
     skirmish();
     click(/^Attaque · Katana/);
-    fireEvent.change(roller().getByRole("spinbutton", { name: "Augm. libres" }), { target: { value: "2" } });
+    // Sur une attaque, les augmentations s'annoncent par les manœuvres (annexe 66.1).
+    fireEvent.click(roller().getByRole("button", { name: "Ajouter Augmentation des dégâts" }));
+    fireEvent.click(roller().getByRole("button", { name: "Ajouter Augmentation des dégâts" }));
     click(/^Lancer/);
     expect(roller().getByText(/^Échec/)).toBeInTheDocument();
     expect(roller().getByTestId("base-success")).toHaveTextContent("Réussite sans les augmentations");
@@ -191,6 +194,7 @@ describe("Techniques des courtisans et de Shosuro : parcours E20 à E23", () => 
     await mount({ schoolId: "ide-emissaire", insightRank: 1, ...courtSkills() });
     court();
     click(/^Être cru/);
+    openMore();
     const emphasis = roller().getByRole("combobox", { name: /Spécialisation/ });
     expect(emphasis).toHaveValue("");
     expect(roller().queryByTestId("tech-chips")).toBeNull();
@@ -241,7 +245,7 @@ describe("Techniques des courtisans et de Shosuro : parcours E20 à E23", () => 
     click(/^Attaque · Katana/);
     fireEvent.click(roller().getByRole("checkbox", { name: /Cible qui ne te voit pas/ }));
     expect(roller().getByText("Augmentations non limitées par ton Vide.")).toBeInTheDocument();
-    fireEvent.change(roller().getByRole("spinbutton", { name: "Augm. libres" }), { target: { value: "4" } });
+    for (let i = 0; i < 4; i++) fireEvent.click(roller().getByRole("button", { name: "Ajouter Augmentation des dégâts" }));
     expect(roller().queryByText(/dépasse ton Vide/)).toBeNull();
   });
 });

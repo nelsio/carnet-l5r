@@ -424,7 +424,22 @@ export const fr = {
     explodesOn9: "Explose sur 9",
     unskilled: "Sans compétence : pas d'explosion, pas d'augmentation.",
     raises: "Augmentations",
-    raisesFree: "Augm. libres",
+    /** « Plus d'options » repliable : réglages rares, valeurs actives en étiquettes (lot 66, annexe 66.2). */
+    more: {
+      title: "Plus d'options",
+      label: (attack: boolean) => `Plus d'options : ${attack ? "" : "augmentations gratuites, "}bonus fixe, spécialisation`,
+      tags: {
+        free: (n: number) => `Augm. gratuites ${n}`,
+        flat: (n: number) => `Bonus fixe ${n > 0 ? "+" : "−"}${Math.abs(n)}`,
+        emphasis: (name: string) => (name ? `Spécialisation ${name}` : "Spécialisation"),
+        freeToTn: "Gratuites → ND",
+      },
+    },
+    /** Compteurs −/+ du ND et des augmentations (lot 66, annexe 66.3). */
+    stepper: {
+      minus: (label: string, step: number) => `${label} −${step}`,
+      plus: (label: string, step: number) => `${label} +${step}`,
+    },
     freeRaises: (bonus: number) => `Augm. gratuites${bonus ? ` (+${bonus} bonus)` : ""}`,
     flat: "Bonus fixe",
     voidKatana: (dice: string) => `Vide : +${dice} aux dégâts (katana)`,

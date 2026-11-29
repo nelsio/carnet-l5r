@@ -73,7 +73,7 @@ Ces cas complètent la spec fournie. L'agent les écrit dans `tests/core.modifie
 | E10 | Lanceur : ajouter une augmentation | Le ND final monte de 5 et la chance de réussite baisse |
 | E11 | Kenjutsu passé à 7 (dés forcés : 9, 4…) | Les dégâts du katana affichent la note de maîtrise ; le 9 est relancé et le dé affiche « 13 » avec « 9+4 » ; la compétence de l'arme est trouvée même écrite « kenjutsu » ou avec des espaces |
 | E12 | Boutons « i » de Déplacement et Rappels d'école (Posture retirée au lot 19, remplacée par D3, I.3.7 ; Vide retiré au lot 20, remplacé par Q10, J.6) | Descriptions masquées par défaut ; un clic sur le « i » d'un panneau déplie toutes ses descriptions, un second les replie ; aucun effet sur la posture, le Vide ni l'autre panneau |
-| E13 | Lanceur sur Dégâts · Katana | « Bonus fixe » seul sur sa ligne, sans case vide (« Dés lancés ± » retiré, J.9) ; ligne « Les 10 explosent… » sans phrase « Lance… » ; avec Kenjutsu 7, « Les 9 et 10 explosent… » |
+| E13 | Lanceur sur Dégâts · Katana | « Bonus fixe » seul sur sa ligne, sous Plus d'options depuis le lot 66 (annexe 66.2), sans case vide (« Dés lancés ± » retiré, J.9) ; ligne « Les 10 explosent… » sans phrase « Lance… » ; avec Kenjutsu 7, « Les 9 et 10 explosent… » |
 | E14 | Appui sur la tuile ND armure | L'éditeur d'armure s'ouvre ; bonus 5 avec Réflexes 2 → tuile ND 20 ; réduction 3 → tuile Réduction 3 ; valeurs conservées au rechargement |
 | E15 | Option « Lanceur de dés » | Par défaut « affiché » (J.7) : le bouton « Lancer » apparaît partout ; « masqué » : aucun bouton « Lancer » ni historique dans les lanceurs ; le choix survit au rechargement |
 

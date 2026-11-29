@@ -9,6 +9,7 @@ import { chooseStance, currentStance, openStanceOptions, stanceOption } from "..
 import { openWounds, woundsField } from "../helpers/wounds";
 import { spendVoid } from "../helpers/void";
 import { VIEW } from "../helpers/views";
+import { openMore } from "../helpers/more";
 
 const base = () => structuredClone(kakita) as Character;
 const always = (v: number) => () => v;
@@ -122,6 +123,7 @@ describe("Vide, Feinte, Garde, encaissement (F3 à F6)", () => {
     // 27 contre 15 : excédent 12 → +6, plafonné à 5.
     expect(roller().getByTestId("feint-note")).toHaveTextContent("+5");
     click(/^Dégâts · Katana/);
+    openMore();
     expect(roller().getByRole("spinbutton", { name: "Bonus fixe" })).toHaveValue(5);
   });
 
@@ -187,6 +189,7 @@ describe("Jets et duel (F7 à F12)", () => {
     click(/^Tir · Yumi/);
     fireEvent.change(roller().getByRole("spinbutton", { name: "ND d'armure cible" }), { target: { value: "20" } });
     fireEvent.change(roller().getByRole("spinbutton", { name: /Augm\. gratuites/ }), { target: { value: "2" } });
+    openMore();
     fireEvent.click(roller().getByRole("checkbox", { name: /baisser le ND/ }));
     expect(screen.getByTestId("final-tn")).toHaveTextContent("10");
     fireEvent.click(roller().getByRole("checkbox", { name: /Cible au corps à corps/ }));

@@ -8,6 +8,7 @@ import kakita from "../fixtures/kakita-v1.json";
 import { woundsField } from "../helpers/wounds";
 import { openStanceOptions } from "../helpers/stance";
 import { VIEW } from "../helpers/views";
+import { openMore } from "../helpers/more";
 
 const base = () => structuredClone(kakita) as Character;
 const mod = (patch: Partial<Modifier>): Modifier => ({
@@ -76,6 +77,7 @@ describe("Lanceur", () => {
     click("Combat");
     click(/^Attaque · Katana/);
     expect(screen.getByTestId("pool")).toHaveTextContent("6g3");
+    openMore();
     const grueBox = roller().getByRole("checkbox", { name: /Voie de la Grue/ });
     const chanceBox = roller().getByRole("checkbox", { name: /Bien-né/ });
     expect(grueBox).toBeChecked();
@@ -137,6 +139,7 @@ describe("Lanceur", () => {
     click(VIEW.aid);
     click("Combat");
     click(/^Attaque · Katana/);
+    openMore();
     fireEvent.click(roller().getByRole("checkbox", { name: /Bien-né/ }));
     expect(screen.getByTestId("pool")).toHaveTextContent("7g4");
   });

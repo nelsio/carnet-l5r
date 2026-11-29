@@ -224,13 +224,31 @@ export function baseTN(a: ActionDef, opts: RollOptions): number | null | "oppose
 /** Augmentations annoncées : libres + manœuvres (coûts des techniques, augmentations gratuites réservées déduites). */
 export function calledRaises(
   c: Character, a: ActionDef, opts: RollOptions, selection: Readonly<Record<string, number>>,
-  effects: readonly ActiveEffect[] = [], selected?: ReadonlySet<string>,
+  effects: readonly ActiveEffect[] = [], selected?: ReadonlySet<string>, free = 0,
 ): number {
   if (a.kind === "spell") return opts.raises + opts.castRaises;
   if (!a.attack) return opts.raises;
-  return opts.raises + maneuverRaises(selection, effectiveManeuvers(c), {
-    character: c, free: maneuverFreeRaises(effects, selected), costs: maneuverCosts(opts),
-  });
+  const m = maneuverPart(c, opts, selection, effects, selected);
+  return opts.raises + m - Math.min(Math.max(0, free), m);
+}
+
+/** Augmentations des manœuvres annoncées, moins celles que les techniques réservent à une manœuvre. */
+function maneuverPart(
+  c: Character, opts: RollOptions, selection: Readonly<Record<string, number>>, effects: readonly ActiveEffect[], selected?: ReadonlySet<string>,
+): number {
+  return maneuverRaises(selection, effectiveManeuvers(c), { character: c, free: maneuverFreeRaises(effects, selected), costs: maneuverCosts(opts) });
+}
+
+/**
+ * Attaque : augmentations gratuites (`free` : saisies et offertes par les techniques) qui paient les manœuvres annoncées,
+ * sans monter le ND (annexe 66.1). Les autres jets gardent la règle B10 : les gratuites s'ajoutent après coup.
+ */
+export function freeCover(
+  c: Character, a: ActionDef, opts: RollOptions, selection: Readonly<Record<string, number>>,
+  effects: readonly ActiveEffect[] = [], selected?: ReadonlySet<string>, free = 0,
+): number {
+  if (!a.attack || a.kind === "spell") return 0;
+  return Math.min(Math.max(0, free), maneuverPart(c, opts, selection, effects, selected));
 }
 
 /** Contexte du ND final : techniques cochées, compteurs et posture. */
@@ -247,6 +265,8 @@ export interface TnContext {
   armorTn?: number;
   /** Augmentations gratuites converties en baisse du ND (F8). */
   freeToTn?: number;
+  /** Augmentations gratuites disponibles : sur une attaque, elles paient d'abord les manœuvres (annexe 66.1). */
+  free?: number;
 }
 
 /** ND de la cible : ND d'armure saisi, modifié par les techniques (Yoritomo R2) pour les attaques. */
@@ -266,7 +286,7 @@ export function finalTN(
 ): number | null | "opposed" {
   return targetNumber({
     base: targetBaseTN(c, a, opts, t.stacks),
-    calledRaises: calledRaises(c, a, opts, selection, t.effects, t.selected),
+    calledRaises: calledRaises(c, a, opts, selection, t.effects, t.selected, t.free),
     woundPenalty: rollWoundPenalty(c, t),
     modifier: modifierTN(active) + (t.techTn ?? 0) + (t.weaponTn ?? 0) + (t.armorTn ?? 0) - TN_PER_RAISE * (t.freeToTn ?? 0),
   });

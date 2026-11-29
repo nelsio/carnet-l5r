@@ -6,7 +6,7 @@ Fait foi :
 - pour l'UX, le rendu et la version mobile : le prototype validé `reference/prototype.html` ;
 - pour l'architecture, les données et les règles : ce document et le dossier `spec/` qu'il indexe.
 
-**État actuel :** version **v2.37.0**, lot 65 : pied de jet fixe en bas du lanceur (ND final, Lancer ou Total, résultat), lanceur collant sur bureau, enchaînement vers les dégâts et Fin du round, plus de défilement automatique (annexe 65). Handoff des lots 63 à 66 en cours : lot 66 (moins de choix à l'écran) à suivre.
+**État actuel :** version **v2.38.0**, lot 66 : moins de choix à l'écran dans le lanceur. Sur une attaque, **Augm. gratuites** remplace « Augm. libres » et paie les manœuvres ; réglages rares sous **Plus d'options**, replié et mémorisé, valeurs actives en étiquettes ; compteurs −/+ pour le ND et les augmentations (annexe 66). Handoff des lots 63 à 66 terminé.
 
 ---
 
@@ -73,6 +73,7 @@ Fait foi :
 | 63 | Bascule des dés dans le lanceur | 63 | v2.35.0 | [`63-bascule-des.md`](spec/annexes/63-bascule-des.md) |
 | 64 | Garder le dernier jet, Réinitialiser | 64 | v2.36.0 | [`64-dernier-jet.md`](spec/annexes/64-dernier-jet.md) |
 | 65 | Pied de jet fixe, sans défilement | 65 | v2.37.0 | [`65-pied-de-jet.md`](spec/annexes/65-pied-de-jet.md) |
+| 66 | Moins de choix à l'écran : Plus d'options, compteurs −/+, Augm. gratuites sur les attaques | 66 | v2.38.0 | [`66-moins-de-choix.md`](spec/annexes/66-moins-de-choix.md) |
 
 ## Lire pour un lot
 

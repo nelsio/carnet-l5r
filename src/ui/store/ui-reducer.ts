@@ -21,6 +21,8 @@ export function select(c: Character, ui: UiState, a: ActionDef, open: boolean): 
     extraRolled: 0, disarm: false, centerBonus: false, opponentTotal: null, ...SPELL_ROLL_RESET,
     ...setup.opts,
   };
+  // Attaque : les annonces passent par les manœuvres, plus d'« Augm. libres », même gardées d'un ancien état (annexe 66.1).
+  if (a.attack) opts.raises = 0;
   let pendingDamage = ui.pendingDamage;
   if (a.kind === "damage" && pendingDamage && pendingDamage.parent === a.parent) {
     // Désarmement : 2g1 sans la Force ni augmentation de dégâts (C6).

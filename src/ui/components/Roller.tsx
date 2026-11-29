@@ -12,7 +12,7 @@ import { useCoreText, useLocale, useT, type Locale, type Messages } from "../../
 import { useCatalog } from "../../i18n/catalog";
 import { actionSkillLabel, DICE_LETTER, formatPool, maneuverText, pct } from "../format";
 import {
-  activeModifiers, calledRaises, contextOf, DEFAULT_ROLL_OPTIONS, effectiveManeuvers, finalTN, isActive, isUnskilled, maneuverCosts, manualRollUses, poolFor, rollWoundPenalty,
+  activeModifiers, calledRaises, contextOf, freeCover, DEFAULT_ROLL_OPTIONS, effectiveManeuvers, finalTN, isActive, isUnskilled, maneuverCosts, manualRollUses, poolFor, rollWoundPenalty,
   selectedKeys, targetBaseTN, toPoolAction, uiRollStance, type ManualUse, type RollOptions,
 } from "../rolls";
 import { currentActions, selectedAction, useCharacter, useStore, type RollRecord } from "../store";
@@ -20,7 +20,8 @@ import { spendRollCosts } from "../store/roll";
 import { keptShown, resetAvailable } from "../store/setup";
 import { RichSelect, RingOption } from "./RichSelect";
 import { NumberField } from "./fields";
-import { ResetIcon } from "./icons";
+import { Chevron, ResetIcon } from "./icons";
+import { Stepper } from "./Stepper";
 
 /** Notes d'arme affichées sous la réserve : force de l'arc, Désarmement. */
 const WEAPON_NOTES = new Set<CoreText["key"]>(["pool.bowCapped", "pool.bowMastery", "pool.disarm"]);
@@ -81,10 +82,15 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
   const effects = [...(pool.applied ?? []), ...(pool.optional ?? [])];
   const bonusFree = pool.canRaise ? (pool.freeRaises ?? 0) : 0;
   const totalFree = opts.free + bonusFree;
-  // Augmentations gratuites converties en baisse du ND (F8).
-  const tnOffered = pool.canRaise && totalFree > 0 && (a.tn === "target" || a.tn === "assessment" || typeof a.tn === "number");
-  const freeToTn = opts.freeToTn && tnOffered ? totalFree : 0;
-  const tnContext = { effects, selected, stacks: ui.stacks, ctx, techTn: pool.techTn, weaponTn: pool.weaponTn, armorTn: pool.armorTn, freeToTn };
+  // Attaque : les gratuites paient d'abord les manœuvres annoncées (annexe 66.1) ; le reste s'applique après coup.
+  const covered = pool.canRaise ? freeCover(c, a, opts, ui.maneuvers, effects, selected, totalFree) : 0;
+  const leftFree = totalFree - covered;
+  // Augmentations gratuites restantes converties en baisse du ND (F8).
+  const tnOffered = pool.canRaise && leftFree > 0 && (a.tn === "target" || a.tn === "assessment" || typeof a.tn === "number");
+  const freeToTn = opts.freeToTn && tnOffered ? leftFree : 0;
+  const tnContext = {
+    effects, selected, stacks: ui.stacks, ctx, techTn: pool.techTn, weaponTn: pool.weaponTn, armorTn: pool.armorTn, freeToTn, free: pool.canRaise ? totalFree : 0,
+  };
   const bonuses = applicableModifiers(c, toPoolAction(a), stance);
   const bonusTN = modifierTN(active) + (pool.techTn ?? 0);
   const restriction = ui.situation === "combat" ? stanceRestriction(pa, { stance: ui.stance, mounted: ui.mounted, sub: ui.sub }) : null;
@@ -95,7 +101,7 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
   const penalty = rollWoundPenalty(c, tnContext);
   const base = targetBaseTN(c, a, opts, ui.stacks);
   const tn = finalTN(c, a, opts, ui.maneuvers, active, tnContext);
-  const raises = pool.canRaise ? calledRaises(c, a, opts, ui.maneuvers, effects, selected) : 0;
+  const raises = pool.canRaise ? calledRaises(c, a, opts, ui.maneuvers, effects, selected, totalFree) : 0;
   const vm = voidMultiplier(c);
   const perVoid = voidPointBonus(c, pa, ctx);
   // Dégâts : un seul point de Vide, au katana seulement (C2).
@@ -117,7 +123,7 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
   const record = (result: RollResult, manual = false) => {
     const baseSuccess = baseTn !== undefined && typeof tn === "number"
       && verdict(c, toPoolAction(a), ctx, result.total, tn, baseTn) === "baseSuccess";
-    dispatch({ type: "rolled", result, tn, raises, free: freeToTn ? 0 : totalFree, baseTn, baseSuccess, ...(manual ? { manual } : {}) });
+    dispatch({ type: "rolled", result, tn, raises, free: freeToTn ? 0 : leftFree, baseTn, baseSuccess, ...(manual ? { manual } : {}) });
   };
   const roll = () => record(rollDice(pool, { emphasis: opts.emphasis && emphasisOffered, flatBonus: opts.flat }, rng));
   const note = (total: number) => record({ dice: [], total }, true);
@@ -129,6 +135,17 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
     voidSpent: (spendRollCosts(state, c, a).character?.voidPoints ?? c.voidPoints) < c.voidPoints,
   });
   const here = lastRoll && lastRoll.actionId === a.id ? lastRoll : null;
+  // Augm. gratuites : visibles sur une attaque (la Frappe du duel et ses gratuites de Concentration comprises), sinon sous Plus d'options (annexe 66.2).
+  const freeShown = !!a.attack;
+  const moreOpen = ui.rollerMore;
+  const moreTags = [
+    pool.canRaise && !freeShown && opts.free > 0 && r.more.tags.free(opts.free),
+    opts.flat !== 0 && r.more.tags.flat(opts.flat),
+    emphasisOffered && opts.emphasis && r.more.tags.emphasis(opts.emphasisName),
+    ...bonuses.filter((m) => isActive(m, ui.modifierToggles)).map((m) => m.name),
+    ranged && opts.meleeTarget && r.meleeTarget,
+    tnOffered && opts.freeToTn && r.more.tags.freeToTn,
+  ].filter((x): x is string => typeof x === "string" && x !== "");
 
   return (
     <>
@@ -178,7 +195,6 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
           ))}
         </div>
       )}
-      <ManualLine pool={pool} emphasis={opts.emphasis && emphasisOffered} flat={opts.flat} free={bonusFree} />
       {stats && (
         <div className="statline">
           <span>{r.min} <b>{stats.min}</b></span>
@@ -197,23 +213,9 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
 
       <div className="opts">
         <TnField action={a} opts={opts} set={set} />
-        {/* Grille sans case vide (annexe J.9) : ND et Bonus fixe côte à côte quand il n'y a pas d'augmentations. */}
-        {pool.canRaise && (
-          <label className="field">
-            <span className="label">{a.attack ? r.raisesFree : r.raises}</span>
-            <NumberField className="in mono" min={0} value={opts.raises} onChange={(n) => set({ raises: n })} />
-          </label>
-        )}
-        {pool.canRaise && (
-          <label className="field">
-            <span className="label">{r.freeRaises(bonusFree)}</span>
-            <NumberField className="in mono" min={0} value={opts.free} onChange={(n) => set({ free: n })} />
-          </label>
-        )}
-        <label className="field">
-          <span className="label">{r.flat}</span>
-          <NumberField className="in mono" value={opts.flat} onChange={(n) => set({ flat: n })} />
-        </label>
+        {/* Attaque : Augm. gratuites à côté du ND cible, les annonces passent par les manœuvres (annexe 66.1). */}
+        {pool.canRaise && !a.attack && <Stepper label={r.raises} min={0} value={opts.raises} onChange={(n) => set({ raises: n })} />}
+        {pool.canRaise && freeShown && <Stepper label={r.freeRaises(bonusFree)} min={0} value={opts.free} onChange={(n) => set({ free: n })} />}
       </div>
 
       {/* Sort : après le ND et les augmentations (annexe F.5). */}
@@ -244,37 +246,10 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
             {" "}{r.voidSkill(a.skill ?? "")}
           </label>
         )}
-        {emphasisOffered && emphases.length > 0 && (
-          <label className="field">
-            <span className="label">{r.emphasisSelect}</span>
-            <RichSelect variant="ligne" value={opts.emphasisName} onChange={(v) => set({ emphasisName: v, emphasis: v !== "" })}>
-              <option value="">{r.none}</option>
-              {emphases.map((e) => <option key={e} value={e}>{e}</option>)}
-            </RichSelect>
-          </label>
-        )}
-        {emphasisOffered && !emphases.length && (
-          <label className="chk">
-            <input type="checkbox" checked={opts.emphasis} onChange={(e) => set({ emphasis: e.target.checked })} />
-            {" "}{r.emphasisCheck} {a.emphasisHint && <span className="muted">({a.emphasisHint})</span>}
-          </label>
-        )}
         {centerOffered && (
           <label className="chk">
             <input type="checkbox" checked={opts.centerBonus} onChange={(e) => set({ centerBonus: e.target.checked })} />
             {" "}{r.centerBonus} <span className="muted">{r.centerBonusDetail(formatPool(CENTER_BONUS.rolled, CENTER_BONUS.kept, locale), c.voidRing)}</span>
-          </label>
-        )}
-        {ranged && (
-          <label className="chk">
-            <input type="checkbox" checked={opts.meleeTarget} onChange={(e) => set({ meleeTarget: e.target.checked })} />
-            {" "}{r.meleeTarget} <span className="muted">{r.meleePenalty(MELEE_TARGET_PENALTY)}</span>
-          </label>
-        )}
-        {tnOffered && (
-          <label className="chk">
-            <input type="checkbox" checked={opts.freeToTn} onChange={(e) => set({ freeToTn: e.target.checked })} />
-            {" "}{r.freeToTn} <span className="muted">{r.freeToTnDetail(TN_PER_RAISE * totalFree)}</span>
           </label>
         )}
         {duel && a.id === "assess" && (
@@ -285,21 +260,6 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
         )}
         {duel && a.id === "focus" && <FocusGap />}
       </div>
-
-      {bonuses.length > 0 && (
-        <div className="grid bonuses" style={{ gap: 6, marginBottom: 12 }}>
-          <div className="label">{r.bonuses} <span style={{ textTransform: "none", letterSpacing: 0, fontWeight: 500 }}>{r.bonusesDetail}</span></div>
-          {bonuses.map((m) => (
-            <label key={m.id} className="chk">
-              <input
-                type="checkbox" checked={isActive(m, ui.modifierToggles)}
-                onChange={(e) => dispatch({ type: "toggleModifier", id: m.id, on: e.target.checked })}
-              />
-              {" "}{m.name} <span className="muted">· {ct(describeModifier(m))}{m.mode === "optional" ? r.situational : ""}</span>
-            </label>
-          ))}
-        </div>
-      )}
 
       {(pool.optional?.length ?? 0) > 0 && <TechniqueOptions effects={pool.optional ?? []} />}
 
@@ -320,15 +280,6 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
           <span className="mono"><b>{raises}</b>{unlimited ? "" : r.raisesMax(c.voidRing)}{!unlimited && raises > c.voidRing ? r.overVoid : ""}</span>
         </div>
       )}
-      {typeof tn === "number" && typeof base === "number" && (
-        <div className="tnline">
-          <span>{r.finalTn}</span>
-          <span className="mono">
-            <b style={{ fontSize: 18 }} data-testid="final-tn">{tn}</b>{" "}
-            <span className="muted">{r.tnBreakdown({ base, raises: TN_PER_RAISE * raises, penalty, bonus: bonusTN, bow: weaponTn, armor: pool.armorTn ?? 0 })}</span>
-          </span>
-        </div>
-      )}
       {tn === "opposed" && (
         <div className="tnline" style={{ marginTop: 10 }}>
           <span>{raises > 0 ? <>{r.beatBy} <b data-testid="opposed-margin">{opposedMargin(raises)}</b></> : r.beatTotal}</span>
@@ -346,6 +297,77 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
       {ws.penalty === null && <div className="hint" style={{ color: "var(--danger)" }}>{r.outOfCombat}</div>}
       {a.id === MEDITATE_ACTION_ID && <MeditationSuccess />}
       {a.kind === "spell" && !ui.showDiceRoller && <SpellCastLine action={a} manual />}
+
+      {/* Réglages rares repliés, valeurs actives en étiquettes (lot 66, annexe 66.2). */}
+      <div className="more" data-testid="roller-more">
+        <div className="more-head">
+          <span className="label">{r.more.title}</span>
+          {moreTags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+          <button
+            type="button" className="fold" aria-expanded={moreOpen} aria-controls="roll-more" aria-label={r.more.label(!!a.attack)}
+            onClick={() => dispatch({ type: "panel", panel: "rollerMore", open: !moreOpen })}
+          ><Chevron /></button>
+        </div>
+        <div className="more-body" id="roll-more" hidden={!moreOpen}>
+          <div className="opts">
+            {pool.canRaise && !freeShown && <Stepper label={r.freeRaises(bonusFree)} min={0} value={opts.free} onChange={(n) => set({ free: n })} />}
+            <Stepper label={r.flat} value={opts.flat} onChange={(n) => set({ flat: n })} />
+          </div>
+            {emphasisOffered && emphases.length > 0 && (
+              <label className="field">
+                <span className="label">{r.emphasisSelect}</span>
+                <RichSelect variant="ligne" value={opts.emphasisName} onChange={(v) => set({ emphasisName: v, emphasis: v !== "" })}>
+                  <option value="">{r.none}</option>
+                  {emphases.map((e) => <option key={e} value={e}>{e}</option>)}
+                </RichSelect>
+              </label>
+            )}
+            {emphasisOffered && !emphases.length && (
+              <label className="chk">
+                <input type="checkbox" checked={opts.emphasis} onChange={(e) => set({ emphasis: e.target.checked })} />
+                {" "}{r.emphasisCheck} {a.emphasisHint && <span className="muted">({a.emphasisHint})</span>}
+              </label>
+            )}
+            {ranged && (
+              <label className="chk">
+                <input type="checkbox" checked={opts.meleeTarget} onChange={(e) => set({ meleeTarget: e.target.checked })} />
+                {" "}{r.meleeTarget} <span className="muted">{r.meleePenalty(MELEE_TARGET_PENALTY)}</span>
+              </label>
+            )}
+            {tnOffered && (
+              <label className="chk">
+                <input type="checkbox" checked={opts.freeToTn} onChange={(e) => set({ freeToTn: e.target.checked })} />
+                {" "}{r.freeToTn} <span className="muted">{r.freeToTnDetail(TN_PER_RAISE * leftFree)}</span>
+              </label>
+            )}
+          {bonuses.length > 0 && (
+            <div className="grid bonuses" style={{ gap: 6 }}>
+              <div className="label">{r.bonuses} <span style={{ textTransform: "none", letterSpacing: 0, fontWeight: 500 }}>{r.bonusesDetail}</span></div>
+              {bonuses.map((m) => (
+                <label key={m.id} className="chk">
+                  <input
+                    type="checkbox" checked={isActive(m, ui.modifierToggles)}
+                    onChange={(e) => dispatch({ type: "toggleModifier", id: m.id, on: e.target.checked })}
+                  />
+                  {" "}{m.name} <span className="muted">· {ct(describeModifier(m))}{m.mode === "optional" ? r.situational : ""}</span>
+                </label>
+              ))}
+            </div>
+          )}
+
+          <ManualLine pool={pool} emphasis={opts.emphasis && emphasisOffered} flat={opts.flat} free={bonusFree} />
+          {typeof tn === "number" && typeof base === "number" && (
+            <div className="tnline">
+              <span>{r.finalTn}</span>
+              <span className="mono">
+                <b style={{ fontSize: 18 }} data-testid="final-tn">{tn}</b>{" "}
+                <span className="muted">{r.tnBreakdown({ base, raises: TN_PER_RAISE * raises, penalty, bonus: bonusTN, bow: weaponTn, armor: pool.armorTn ?? 0 })}</span>
+              </span>
+            </div>
+          )}
+          {a.attack && pool.canRaise && <ManeuverNotes />}
+        </div>
+      </div>
 
       {/* Détail du résultat qui ne tient pas dans le pied (annexe 65.1). */}
       {here && <RollDetails roll={here} />}
@@ -643,17 +665,9 @@ function TnField({ action: a, opts, set }: { action: ActionDef; opts: RollOption
   switch (a.tn) {
     case null: return null;
     case "target":
-      return (
-        <label className="field"><span className="label">{r.targetTn}</span>
-          <NumberField className="in mono" min={0} value={opts.targetTN} onChange={(n) => set({ targetTN: n })} />
-        </label>
-      );
+      return <Stepper label={r.targetTn} step={5} min={0} value={opts.targetTN} onChange={(n) => set({ targetTN: n })} />;
     case "assessment":
-      return (
-        <label className="field"><span className="label">{r.opponentRank}</span>
-          <NumberField className="in mono" min={1} max={10} value={opts.opponentRank} onChange={(n) => set({ opponentRank: n })} />
-        </label>
-      );
+      return <Stepper label={r.opponentRank} min={1} max={10} value={opts.opponentRank} onChange={(n) => set({ opponentRank: n })} />;
     case "opposed":
       return (
         <div className="field"><span className="label">{r.tn}</span><span className="muted" style={{ fontSize: 13, paddingTop: 6 }}>{r.opposed}</span></div>
@@ -662,9 +676,7 @@ function TnField({ action: a, opts, set }: { action: ActionDef; opts: RollOption
       // Rester concentré : ND 10, ou 5 + dégâts subis (F.2).
       if (a.id === CONCENTRATE_ACTION_ID) {
         return (
-          <label className="field"><span className="label">{r.damageTakenTn(concentrationTn(opts.damageTaken))}</span>
-            <NumberField className="in mono" min={0} value={opts.damageTaken ?? 0} onChange={(n) => set({ damageTaken: n || null })} />
-          </label>
+          <Stepper label={r.damageTakenTn(concentrationTn(opts.damageTaken))} min={0} value={opts.damageTaken ?? 0} onChange={(n) => set({ damageTaken: n || null })} />
         );
       }
       // Sort : ND fixé par la maîtrise (F.2).
@@ -772,13 +784,26 @@ function ManeuverPicker({ effects }: { effects: readonly ActiveEffect[] }) {
           {r.reserved(ct(describeEffect(e, c)), e.source)}
         </div>
       ))}
+    </>
+  );
+}
+
+/** Explication des manœuvres choisies et note des augmentations de dégâts, sous Plus d'options (annexe 66.2). */
+function ManeuverNotes() {
+  const { state } = useStore();
+  const c = useCharacter();
+  const r = useT().roller;
+  const sel = state.ui.maneuvers;
+  const list = effectiveManeuvers(c);
+  return (
+    <>
       {(sel[DAMAGE_MANEUVER_ID] ?? 0) > 0 && (
-        <div className="hint" data-testid="damage-raises-note" style={{ marginTop: 4 }}>
+        <div className="hint" data-testid="damage-raises-note" style={{ margin: 0 }}>
           {r.damageRaisesNote}
         </div>
       )}
       {list.filter((m) => sel[m.id]).map((m) => (
-        <div key={m.id} className="hint" style={{ marginTop: 4 }}>• <b>{m.name}</b> : {m.effect}</div>
+        <div key={m.id} className="hint" style={{ margin: 0 }}>• <b>{m.name}</b> : {m.effect}</div>
       ))}
     </>
   );

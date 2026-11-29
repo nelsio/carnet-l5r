@@ -155,6 +155,8 @@ test("M5 : après un lancer, le résultat est visible et le panneau reste ouvert
   await expect(dice).toBeVisible();
   await inViewport(page, dice);
 
+  // Replié, le lanceur tient sans défiler (annexe 66.5) : « Plus d'options » ouvert pour avoir de quoi défiler.
+  await panel(page).getByRole("button", { name: /^Plus d'options/ }).click();
   const scrollTop = () => panel(page).evaluate((el) => el.scrollTop);
   await panel(page).evaluate((el) => { el.scrollTop = el.scrollHeight; });
   const before = await scrollTop();

@@ -126,6 +126,8 @@ test("E21 : Ide 1, Sincérité : Duperie puis Honnêteté, étiquettes Ide R1 et
   await court(page);
   await page.getByRole("button", { name: /^Être cru/ }).click();
   const roller = page.getByRole("dialog", { name: "Lanceur de dés" });
+  // Spécialisation sous « Plus d'options » (annexe 66.2).
+  await roller.getByRole("button", { name: /^Plus d'options/ }).click();
   const emphasis = roller.getByRole("combobox", { name: /Spécialisation/ });
   await emphasis.selectOption("Duperie");
   await expect(roller.getByTestId("tech-chips")).toContainText("ND +5 · Ide R1");
