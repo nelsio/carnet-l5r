@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   applicableModifiers, armorRollTn, bowStrength, DAMAGE_MANEUVER_ID, describeEffect, focusOutcome, opposedMargin, opposedVerdict, stanceRestriction, woundEffectNote, describeModifier, effectOn, findSkill, fullDefenseBonus, maneuverCost, maneuverFreeRaises, modifierTN,
-  formatDR, isRanged, isSocialSkill, meditationVoidPoints, poolStats, rollDice, schoolContext, schoolReminders, verdict, voidMultiplier,
+  formatDR, isRanged, isSimpleAttack, isSocialSkill, meditationVoidPoints, poolStats, rollDice, schoolContext, schoolReminders, verdict, voidMultiplier,
   castTime, castTimeLabel, concentrationTn, schoolOf, schoolRankOf, slotFor, spellCast, spellOptions, spellRaises, spellRestriction, SPELL_RINGS, spellSlotNeed, spellSlots,
   voidPointBonus, voidSpendBonus, voidSpendOption, woundState, type Spell, type SpellAction, type SpellRing, type SpellSlotKey,
   type ActionDef, type ActiveEffect, type Character, type CoreText, type Pool, type RollResult,
@@ -12,7 +12,7 @@ import { useCoreText, useLocale, useT, type Locale, type Messages } from "../../
 import { useCatalog } from "../../i18n/catalog";
 import { actionSkillLabel, DICE_LETTER, formatPool, maneuverText, pct } from "../format";
 import {
-  activeModifiers, calledRaises, contextOf, effectiveManeuvers, finalTN, isActive, isUnskilled, maneuverCosts, manualRollUses, poolFor, rollWoundPenalty,
+  activeModifiers, calledRaises, contextOf, DEFAULT_ROLL_OPTIONS, effectiveManeuvers, finalTN, isActive, isUnskilled, maneuverCosts, manualRollUses, poolFor, rollWoundPenalty,
   selectedKeys, targetBaseTN, toPoolAction, uiRollStance, type ManualUse, type RollOptions,
 } from "../rolls";
 import { currentActions, selectedAction, useCharacter, useStore, type RollRecord } from "../store";
@@ -34,7 +34,11 @@ const maneuverLabel = (x: RollRecord["maneuvers"][number], rules: Messages["rule
 /** Point de rupture mobile (HANDOFF §7), identique à styles.css. */
 const MOBILE_QUERY = "(max-width: 720px)";
 
-export function Roller() {
+/** Titre « Actions » de la liste, qui reçoit le focus après « Fin du round » (annexe 65.1). */
+export const ACTIONS_TITLE_ID = "aid-actions-title";
+
+/** `onToast` : message bref affiché hors du lanceur (feuille mobile fermée par « Fin du round »). */
+export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
   const { state, dispatch, rng } = useStore();
   const t = useT();
   const r = t.roller;
@@ -44,16 +48,8 @@ export function Roller() {
   const c = useCharacter();
   const { ui } = state;
   const a = selectedAction(c, ui);
-  const resultRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const lastRoll = ui.lastRoll;
-
-  // Après un lancer, le résultat est amené à l'écran dans le panneau mobile (HANDOFF §7).
-  useEffect(() => {
-    if (lastRoll && ui.sheetOpen && window.matchMedia?.(MOBILE_QUERY).matches) {
-      resultRef.current?.scrollIntoView({ block: "center" });
-    }
-  }, [lastRoll, ui.sheetOpen]);
 
   const context = ui.situation === "combat" ? t.rules.combatSubs[ui.sub] : t.rules.situations[ui.situation];
   // Contexte à gauche, bascule des dés à droite, présente même sans action choisie (lot 63, annexe 63.1).
@@ -132,6 +128,7 @@ export function Roller() {
     damage: currentActions(c, ui).find((x) => x.parent === a.id)?.label,
     voidSpent: (spendRollCosts(state, c, a).character?.voidPoints ?? c.voidPoints) < c.voidPoints,
   });
+  const here = lastRoll && lastRoll.actionId === a.id ? lastRoll : null;
 
   return (
     <>
@@ -350,21 +347,13 @@ export function Roller() {
       {a.id === MEDITATE_ACTION_ID && <MeditationSuccess />}
       {a.kind === "spell" && !ui.showDiceRoller && <SpellCastLine action={a} manual />}
 
-      {ui.showDiceRoller && (
-        <button type="button" className="btn primary rollbtn" style={{ width: "100%", marginTop: 12, padding: 12 }} onClick={roll}>
-          {r.roll(formatPool(pool.rolled, pool.kept, locale))}
-        </button>
-      )}
-      {manualUses.length > 0 && <ManualRoll uses={manualUses} onNote={note} />}
-      {/* Hors du bloc du lanceur : le résultat d'un total noté défile aussi jusqu'à l'écran (annexe 62.3). */}
-      <div ref={resultRef} aria-live="polite">
-        {lastRoll && lastRoll.actionId === a.id && <RollOutcome roll={lastRoll} />}
-        {ui.showDiceRoller && lastRoll && lastRoll.actionId === a.id && a.kind === "spell" && <SpellCastLine action={a} />}
-      </div>
+      {/* Détail du résultat qui ne tient pas dans le pied (annexe 65.1). */}
+      {here && <RollDetails roll={here} />}
+      {ui.showDiceRoller && here && a.kind === "spell" && <SpellCastLine action={a} />}
       {ui.history.length > 0 && (
         <div className="hist">
           <span className="label">{r.history}</span>
-          {ui.history.map((h, i) => (
+          {ui.history.slice(0, HISTORY_SHOWN).map((h, i) => (
             <div key={i}>
               <span>{ct(h.label)}</span>
               <span className="mono">
@@ -375,6 +364,11 @@ export function Roller() {
           ))}
         </div>
       )}
+      {manualUses.length > 0 && <ManualUses uses={manualUses} />}
+      <RollBar
+        key={a.id} action={a} tn={tn} pool={formatPool(pool.rolled, pool.kept, locale)}
+        manual={manualUses.length > 0} onRoll={roll} onNote={note} onToast={onToast}
+      />
     </>
   );
 }
@@ -790,63 +784,182 @@ function ManeuverPicker({ effects }: { effects: readonly ActiveEffect[] }) {
   );
 }
 
-function RollOutcome({ roll: r }: { roll: RollRecord }) {
-  const { locale } = useLocale();
+/** Lignes de « Derniers jets » affichées (3 sur mobile par styles.css, annexe 65.1). */
+const HISTORY_SHOWN = 5;
+
+/** Attaque réussie, Akodo R5 compris (ND de base atteint : l'attaque touche sans ses augmentations). */
+const hits = (r: RollRecord) => typeof r.tn === "number" && (r.result.total >= r.tn || !!r.baseSuccess);
+
+/** Détail d'un jet resté dans le corps du lanceur, sous les options : augmentations, Feinte, Désarmement, marge. */
+function RollDetails({ roll: r }: { roll: RollRecord }) {
   const t = useT().roller;
   const rules = useT().rules;
+  if (typeof r.tn !== "number") return null;
   const { total } = r.result;
-  const hasTN = typeof r.tn === "number";
-  const ok = hasTN && total >= (r.tn as number);
-  const margin = hasTN ? total - (r.tn as number) : 0;
-  const manualTag = r.manual && <span className="tag manual-tag">{t.manualRoll.tag}</span>;
+  const ok = total >= r.tn;
+  const margin = total - r.tn;
   return (
     <>
-      {r.result.dice.length > 0 && <div className="dice" aria-label={t.dice}>
-        {r.result.dice.map((d, i) => (
-          <span
-            key={i}
-            className={["die", d.kept ? "kept" : "", d.faces.length > 1 ? "ex" : ""].filter(Boolean).join(" ")}
-            title={t.dieTitle(d.faces.join(" + "), !!d.rerolledOne)}
-          >{d.total}{d.faces.length > 1 && <small>{d.faces.join("+")}</small>}</span>
-        ))}
-      </div>}
-      {hasTN ? (
-        <>
-          <div className={`verdict ${ok ? "ok" : "ko"}`}>
-            {ok ? t.success : t.failure} <span className="mono" style={{ fontSize: 16 }}>{total} / {r.tn} ({margin >= 0 ? "+" : ""}{margin})</span>{manualTag}
-          </div>
-          {r.baseSuccess && (
-            <div className="hint" data-testid="base-success" style={{ color: "var(--accent-ink)" }}>
-              {t.baseSuccess(r.baseTn ?? 0)}
-            </div>
-          )}
-          {ok && (r.raises > 0 || r.free > 0) && (
-            <div className="hint">{t.raisesToApply(r.raises + r.free, r.free)}</div>
-          )}
-          {r.maneuvers.length > 0 && <div className="hint">{t.maneuversResult(ok, r.maneuvers.map((x) => maneuverLabel(x, rules)).join(", "))}</div>}
-          {r.damageDice > 0 && !r.disarm && <div className="hint">{t.prefilled(`+${formatPool(r.damageDice, 0, locale)}`)}</div>}
-          {r.feint ? <div className="hint" data-testid="feint-note">{t.feint(r.feint)}</div> : null}
-          {r.disarm && <div className="hint" data-testid="disarm-note">{t.disarm}</div>}
-          {ok && !r.raises && margin >= TN_PER_RAISE && r.kind !== "damage" && (
-            <div className="hint">{t.margin(margin, Math.floor(margin / TN_PER_RAISE))}</div>
-          )}
-        </>
-      ) : (
-        <div className="verdict">
-          {total}{" "}
-          <span className="muted" style={{ fontSize: 15, fontFamily: "var(--f-body)" }}>
-            {r.tn === "opposed" ? (r.opponent === undefined ? t.toCompare : t.against(r.opponent)) : r.kind === "damage" ? t.woundsDealt : r.kind === "initiative" ? t.initiative : ""}
-          </span>{manualTag}
-        </div>
+      {ok && (r.raises > 0 || r.free > 0) && <div className="hint">{t.raisesToApply(r.raises + r.free, r.free)}</div>}
+      {/* Manœuvres réussies dans le corps ; perdues, dans le pied. */}
+      {ok && r.maneuvers.length > 0 && <div className="hint">{t.maneuversResult(true, r.maneuvers.map((x) => maneuverLabel(x, rules)).join(", "))}</div>}
+      {r.feint ? <div className="hint" data-testid="feint-note">{t.feint(r.feint)}</div> : null}
+      {r.disarm && <div className="hint" data-testid="disarm-note">{t.disarm}</div>}
+      {ok && !r.raises && margin >= TN_PER_RAISE && r.kind !== "damage" && (
+        <div className="hint">{t.margin(margin, Math.floor(margin / TN_PER_RAISE))}</div>
       )}
-      {r.tn === "opposed" && r.opponent !== undefined && (
-        <div className={`verdict ${opposedVerdict(total, r.opponent, r.raises) === "win" ? "ok" : opposedVerdict(total, r.opponent, r.raises) === "lose" ? "ko" : ""}`} data-testid="opposed-verdict">
-          {t.opposedVerdict[opposedVerdict(total, r.opponent, r.raises)]}
-          {r.raises > 0 && <span className="muted" style={{ fontSize: 14 }}> {t.neededMargin(opposedMargin(r.raises))}</span>}
-        </div>
-      )}
-      {r.fullDefense && <div className="hint">{t.fullDefense(fullDefenseBonus(total))}</div>}
     </>
+  );
+}
+
+/** Verdict compact du pied : réussite ou échec et marge, total adverse, ou total seul (annexe 65.1). */
+function BarVerdict({ roll: r }: { roll: RollRecord }) {
+  const t = useT().roller;
+  const { total } = r.result;
+  if (typeof r.tn === "number") {
+    const ok = total >= r.tn;
+    const margin = total - r.tn;
+    return (
+      <span className={`verdict ${ok ? "ok" : "ko"}`}>
+        {ok ? t.success : t.failure} <span className="mono">{total} / {r.tn} ({margin >= 0 ? "+" : ""}{margin})</span>
+      </span>
+    );
+  }
+  if (r.tn === "opposed" && r.opponent !== undefined) {
+    const v = opposedVerdict(total, r.opponent, r.raises);
+    return (
+      <span className={`verdict${v === "win" ? " ok" : v === "lose" ? " ko" : ""}`} data-testid="opposed-verdict">
+        {t.opposedVerdict[v]} <span className="mono">{total} / {r.opponent}</span>
+      </span>
+    );
+  }
+  return (
+    <span className="verdict">
+      <span className="mono">{total}</span>{" "}
+      <span className="muted vlabel">{r.tn === "opposed" ? t.toCompare : r.kind === "damage" ? t.woundsDealt : r.kind === "initiative" ? t.initiative : ""}</span>
+    </span>
+  );
+}
+
+/** Notes du pied : saisi à la main, Akodo R5, manœuvres, dés pré-remplis, marge à battre, Défense totale. */
+function BarNotes({ roll: r }: { roll: RollRecord }) {
+  const t = useT().roller;
+  const rules = useT().rules;
+  const { locale } = useLocale();
+  const ok = typeof r.tn === "number" && r.result.total >= r.tn;
+  const notes = [
+    r.manual && <span key="m" className="tag manual-tag">{t.manualRoll.tag}</span>,
+    r.baseSuccess && <span key="b" data-testid="base-success" style={{ color: "var(--accent-ink)" }}>{t.baseSuccess(r.baseTn ?? 0)}</span>,
+    !ok && r.maneuvers.length > 0 && <span key="mv">{t.maneuversResult(false, r.maneuvers.map((x) => maneuverLabel(x, rules)).join(", "))}</span>,
+    r.damageDice > 0 && !r.disarm && <span key="d">{t.prefilled(`+${formatPool(r.damageDice, 0, locale)}`)}</span>,
+    r.tn === "opposed" && r.opponent !== undefined && r.raises > 0 && <span key="o">{t.neededMargin(opposedMargin(r.raises))}</span>,
+    r.fullDefense && <span key="f">{t.fullDefense(fullDefenseBonus(r.result.total))}</span>,
+  ].filter(Boolean);
+  return notes.length > 0 ? <div className="note">{notes.flatMap((n, i) => (i ? [" ", n] : [n]))}</div> : null;
+}
+
+interface RollBarProps {
+  action: ActionDef;
+  tn: number | null | "opposed";
+  pool: string;
+  /** Jet dont le total sert à la suite (annexe 62.2) : champ Total et Noter aux vrais dés. */
+  manual: boolean;
+  onRoll: () => void;
+  onNote: (total: number) => void;
+  onToast?: (text: string) => void;
+}
+
+/**
+ * Pied de jet collé en bas du lanceur (annexe 65.1) : ND final, Lancer ou Total, puis le verdict, les dés en petit
+ * et les enchaînements (dégâts de l'attaque réussie, deuxième attaque en action simple, Fin du round).
+ */
+function RollBar({ action: a, tn, pool, manual, onRoll, onNote, onToast }: RollBarProps) {
+  const { state, dispatch } = useStore();
+  const c = useCharacter();
+  const { locale } = useLocale();
+  const ct = useCoreText();
+  const t = useT().roller;
+  const b = t.bar;
+  const { ui } = state;
+  const last = ui.lastRoll?.actionId === a.id ? ui.lastRoll : null;
+  // « Fin du round » sur bureau : message à la place du verdict, jusqu'au jet suivant.
+  const [roundDone, setRoundDone] = useState<RollResult | null>(null);
+  const done = !!last && roundDone === last.result;
+
+  const actions = currentActions(c, ui);
+  const attack = a.attack ? a : a.kind === "damage" && a.parent ? actions.find((x) => x.id === a.parent) : undefined;
+  const damage = a.attack ? actions.find((x) => x.kind === "damage" && x.parent === a.id) : undefined;
+  const chain = !!last && !!damage && hits(last);
+  const skirmish = ui.situation === "combat" && ui.sub === "skirmish";
+  const after = !!last && !!attack && !chain && skirmish;
+  const again = after && !!attack && isSimpleAttack(c, toPoolAction(attack), contextOf(ui)) && ui.attacksThisRound < 2;
+  let damagePool = "";
+  if (chain && damage) {
+    const pend = ui.pendingDamage?.parent === a.id ? ui.pendingDamage : null;
+    const p = poolFor(c, damage, { ...DEFAULT_ROLL_OPTIONS, extraRolled: pend && !pend.disarm ? pend.dice : 0, disarm: !!pend?.disarm }, uiRollStance(ui), undefined, {
+      mounted: ui.mounted, centerLastRound: ui.centerLastRound,
+    });
+    damagePool = formatPool(p.rolled, p.kept, locale);
+  }
+  const endRound = () => {
+    if (!last) return;
+    dispatch({ type: "newRound" });
+    if (window.matchMedia?.(MOBILE_QUERY).matches) {
+      dispatch({ type: "closeSheet" });
+      onToast?.(b.roundToast);
+    } else {
+      setRoundDone(last.result);
+    }
+    document.getElementById(ACTIONS_TITLE_ID)?.focus();
+  };
+
+  return (
+    <div className="rollbar" data-testid="rollbar">
+      <div className="rb-main">
+        {typeof tn === "number" && (
+          <div className="rb-tn"><span className="label">{b.tn}</span><b data-testid="bar-tn">{tn}</b></div>
+        )}
+        {tn === "opposed" && <div className="rb-tn rb-opp"><small>{t.beatTotal}</small></div>}
+        {ui.showDiceRoller
+          ? <button type="button" className="btn primary rb-go" onClick={onRoll}>{t.roll(pool)}</button>
+          : manual
+            ? <ManualField onNote={onNote} />
+            : <div className="hint rb-real">{b.realOnly(pool)}</div>}
+      </div>
+      <div aria-live="polite">
+        {done && <div className="rb-out"><span className="note">{b.roundDone}</span></div>}
+        {last && !done && (
+          <div className="rb-out">
+            <BarVerdict roll={last} />
+            {(chain || after) && (
+              <span className="nexts">
+                {chain && damage && (
+                  <button type="button" className="btn accent sm nextbtn" aria-label={b.nextLabel(ct(damage.label))} onClick={() => dispatch({ type: "select", id: damage.id })}>
+                    {b.next(ct(damage.label), damagePool)}
+                  </button>
+                )}
+                {again && attack && (
+                  <button type="button" className="btn accent sm nextbtn" aria-label={b.againLabel(ct(attack.label))} onClick={() => dispatch({ type: "select", id: attack.id })}>
+                    {b.again(ct(attack.label))}
+                  </button>
+                )}
+                {after && <button type="button" className="btn sm nextbtn" onClick={endRound}>{b.endRound}</button>}
+              </span>
+            )}
+            {last.result.dice.length > 0 && (
+              <div className="minidice">
+                {last.result.dice.map((d, i) => (
+                  <span key={i} className={[d.kept ? "k" : "", d.faces.length > 1 ? "x" : ""].filter(Boolean).join(" ")} title={t.dieTitle(d.faces.join(" + "), !!d.rerolledOne)}>
+                    {d.total}
+                  </span>
+                ))}
+              </div>
+            )}
+            <BarNotes roll={last} />
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -861,14 +974,28 @@ function manualUseText(u: ManualUse, t: Messages["roller"]["manualRoll"]["uses"]
   }
 }
 
-/**
- * Lanceur masqué : total d'un jet fait aux vrais dés, pour les jets dont le score sert à la suite (annexe 62.3).
- * Entrée dans le champ vaut un clic ; après validation, champ vidé et focus rendu au champ.
- */
-function ManualRoll({ uses, onNote }: { uses: readonly ManualUse[]; onNote: (total: number) => void }) {
+/** Lanceur masqué : ce que le total noté dans le pied servira à la suite (annexe 62.3), juste au-dessus du pied. */
+function ManualUses({ uses }: { uses: readonly ManualUse[] }) {
   const m = useT().roller.manualRoll;
   const ct = useCoreText();
   const { locale } = useLocale();
+  return (
+    <div className="manualroll" role="group" aria-labelledby="mr-title" data-testid="manual-roll">
+      <span className="label" id="mr-title">{m.title}</span>
+      <ul className="hint mr-use" id="mr-use">
+        {uses.map((u) => <li key={u.code}>{manualUseText(u, m.uses, ct, locale)}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * Total d'un jet fait aux vrais dés, dans le pied (annexe 65.1) : Entrée vaut un clic ; après validation, champ vidé
+ * et focus rendu au champ (annexe 62.3).
+ */
+function ManualField({ onNote }: { onNote: (total: number) => void }) {
+  const t = useT().roller;
+  const m = t.manualRoll;
   const [draft, setDraft] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const submit = () => {
@@ -878,24 +1005,14 @@ function ManualRoll({ uses, onNote }: { uses: readonly ManualUse[]; onNote: (tot
     input.current?.focus();
   };
   return (
-    <div className="manualroll" role="group" aria-labelledby="mr-title" data-testid="manual-roll">
-      <span className="label" id="mr-title">{m.title}</span>
-      <div className="mr-row">
-        <label className="field">
-          <span className="label">{m.total}</span>
-          <input
-            ref={input} className="in mono" type="number" inputMode="numeric" min={0} step={1} placeholder="—"
-            aria-label={m.totalLabel} aria-describedby="mr-use" value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } }}
-          />
-        </label>
-        <button type="button" className="btn accent" disabled={draft === ""} onClick={submit}>{m.note}</button>
-      </div>
-      <ul className="hint mr-use" id="mr-use">
-        {uses.map((u) => <li key={u.code}>{manualUseText(u, m.uses, ct, locale)}</li>)}
-      </ul>
+    <div className="rb-manual">
+      <input
+        ref={input} className="in mono" type="number" inputMode="numeric" min={0} step={1} placeholder={m.total}
+        aria-label={m.totalLabel} aria-describedby="mr-use" value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } }}
+      />
+      <button type="button" className="btn accent" aria-label={m.note} disabled={draft === ""} onClick={submit}>{t.bar.note}</button>
     </div>
   );
 }
-

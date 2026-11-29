@@ -36,7 +36,9 @@ function note(total: number) {
   fireEvent.change(field(), { target: { value: String(total) } });
   fireEvent.click(roller().getByRole("button", { name: "Noter le résultat" }));
 }
-const verdictLine = () => document.querySelector(".verdict");
+const verdictLine = () => document.querySelector(".rb-out .verdict");
+/** Ligne de notes du pied de jet (annexe 65.1) : « saisi à la main », dés pré-remplis… */
+const barNote = () => document.querySelector(".rb-out .note");
 const voidStatus = () => screen.getByText(/^Points de Vide \d+\/\d+$/);
 const targetTn = (n: number) => fireEvent.change(roller().getByRole("spinbutton", { name: "ND d'armure cible" }), { target: { value: String(n) } });
 
@@ -82,8 +84,8 @@ describe("Attaques (annexe 62.2)", () => {
     click("Ajouter Augmentation des dégâts");
     expect(uses()).toEqual(["Réussite ou échec contre le ND final (25).", "Si l'attaque touche : +1g0 pré-remplis sur Dégâts · Katana."]);
     note(31);
-    expect(verdictLine()).toHaveTextContent("Réussite 31 / 25 (+6)saisi à la main");
-    expect(roller().getByText("+1g0 pré-rempli sur le prochain jet de dégâts.")).toBeInTheDocument();
+    expect(verdictLine()).toHaveTextContent("Réussite 31 / 25 (+6)");
+    expect(barNote()).toHaveTextContent("saisi à la main +1g0 pré-rempli sur le prochain jet de dégâts.");
     click(/^Dégâts · Katana/);
     expect(roller().getByTestId("pool")).toHaveTextContent("6g2");
     expect(roller().getByTestId("attack-raises")).toHaveTextContent("+1g0 · augmentations de l'attaque");
@@ -282,8 +284,11 @@ describe("En anglais (annexe 62.5)", () => {
     act(() => fireEvent.click(screen.getAllByRole("button", { name: /^Full Defense/ })[0]!));
     const group = screen.getByRole("group", { name: "Your roll with real dice" });
     expect(group).toHaveTextContent("Half the total (rounded up) is added to your Armor TN this round, in Full Defense stance.");
-    fireEvent.change(within(group).getByRole("spinbutton", { name: "Total rolled" }), { target: { value: "23" } });
-    act(() => fireEvent.click(within(group).getByRole("button", { name: "Record result" })));
+    // Champ et bouton dans le pied de jet, la liste reste dans le bloc (annexe 65.1).
+    const bar = within(screen.getByTestId("rollbar"));
+    fireEvent.change(bar.getByRole("spinbutton", { name: "Total rolled" }), { target: { value: "23" } });
+    expect(bar.getByRole("button", { name: "Record result" })).toHaveTextContent(/^Record$/);
+    act(() => fireEvent.click(bar.getByRole("button", { name: "Record result" })));
     expect(screen.getByText("entered by hand")).toHaveClass("manual-tag");
   });
 });

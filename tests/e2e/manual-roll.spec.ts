@@ -49,8 +49,8 @@ for (const width of [360, 390]) {
       expect(f.height).toBeGreaterThanOrEqual(44);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await note(page, 31);
-      await expect(sheet(page).locator(".verdict")).toBeInViewport();
-      await expect(sheet(page).locator(".verdict")).toContainText("saisi à la main");
+      await expect(sheet(page).locator(".rb-out .verdict")).toBeInViewport();
+      await expect(sheet(page).locator(".rb-out .note")).toContainText("saisi à la main");
     });
   });
 }
@@ -64,7 +64,7 @@ test("MR16 : Attaque → Dégâts aux vrais dés, dégâts pré-remplis", async 
   await expect(sheet(page).locator(".mr-use li")).toHaveText(["Réussite ou échec contre le ND final (25).", "Si l'attaque touche : +1g0 pré-remplis sur Dégâts · Katana."]);
   await note(page, 31);
   await expect(sheet(page).locator(".verdict")).toContainText("Réussite 31 / 25 (+6)");
-  await expect(sheet(page).locator(".dice")).toHaveCount(0);
+  await expect(sheet(page).locator(".minidice")).toHaveCount(0);
   await page.getByRole("button", { name: /^Dégâts · Katana/ }).click();
   await expect(sheet(page).getByTestId("pool")).toHaveText("6g2");
   await expect(sheet(page).getByRole("group", { name: "Ton jet aux vrais dés" })).toHaveCount(0);

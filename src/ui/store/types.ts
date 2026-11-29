@@ -103,6 +103,8 @@ export interface UiState {
   /** Un point de Vide a déjà été dépensé ce round (avertissement). */
   voidSpentThisRound: boolean;
   initiative: number | null;
+  /** Attaques jouées ce round (lancées ou notées, hors correction) : deuxième attaque proposée à 1 seulement (annexe 65.1). */
+  attacksThisRound: number;
   selectedId: string | null;
   opts: RollOptions;
   maneuvers: Record<string, number>;

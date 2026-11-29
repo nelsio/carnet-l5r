@@ -137,6 +137,12 @@ describe("Contrastes (annexe I.1.11)", () => {
       expect(contrast(token("--muted", t, c), token("--surface", t, c)), `${t} muted / surface`).toBeGreaterThanOrEqual(4.5);
     }
   });
+  it.each(THEMES)("E8 : %s : pied de jet (surface sur bureau, surface-2 sur mobile) : encre, texte secondaire, verdicts ≥ 4,5:1 ; dé explosé ≥ 3:1 (annexe 65.5)", (t) => {
+    for (const bg of ["--surface", "--surface-2"]) {
+      for (const fg of ["--ink", "--muted", "--ok", "--danger"]) expect(contrast(token(fg, t), token(bg, t)), `${fg} / ${bg}`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(token("--ring-fire", t), token(bg, t)), `ring-fire / ${bg}`).toBeGreaterThanOrEqual(3);
+    }
+  });
   it.each(THEMES)("P12 : %s : chevron replié des panneaux Posture et Vide (muted sur fond) ≥ 3:1, élément graphique (annexe 61.6)", (t) => {
     expect(contrast(token("--muted", t), token("--bg", t))).toBeGreaterThanOrEqual(3);
   });

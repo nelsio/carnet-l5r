@@ -62,9 +62,11 @@
   - manœuvres, sur les attaques ;
   - nombre d'augmentations annoncées / maximum ;
   - ND final détaillé ;
-  - dés obtenus (gardés mis en évidence, explosions marquées) ; un dé qui a explosé affiche **sous son total le détail des tirages** (« 13 » avec « 9+4 » en petit), visible sans survol, donc aussi sur mobile ;
-  - verdict, marge, augmentations possibles ;
-  - historique des 6 derniers jets.
+  - **pied de jet** collé en bas du lanceur, toujours à l'écran (annexe 65) : ND final et **Lancer** (aux vrais dés : champ Total et **Noter** sur les jets dont le total sert à la suite, sinon une phrase) ; dessous, après le jet, le verdict compact, les dés en petit (gardés mis en évidence, explosions marquées, tirages d'un dé explosé en info-bulle) et une ligne de notes ;
+  - enchaînements dans le pied : après une attaque réussie, **Dégâts · arme →** avec les dés pré-remplis ; après une attaque ratée ou les dégâts, en escarmouche, **Attaque · arme →** si l'attaque est une action simple et qu'une seule a été jouée ce round, puis **Fin du round** (= Nouveau round ; message dans le pied sur bureau, feuille fermée et toast sur mobile) ;
+  - dans le corps, sous les options : augmentations à appliquer, manœuvres réussies, Feinte, Désarmement, marge ;
+  - historique des derniers jets : 5 lignes sur bureau, 3 sur mobile ;
+  - sur bureau, le lanceur suit le défilement de la page sous la barre d'état et défile en interne ; changer d'action le remet en haut (annexe 65.2).
 - **Statistiques** (troisième vue, à côté de Fiche et Aide de jeu : dans l'en-tête sur bureau, dans la barre du bas sur mobile ; écran pleine largeur, sans lanceur) : tableau de tous les jets du personnage. Colonnes : Jet, Réserve, Min, Moy., Max, puis chance de réussite contre ND 10, 15, 20, 25, 30 et 40.
   - Lignes : Initiative ; pour chaque arme, l'attaque puis les dégâts en sous-ligne (└) ; puis les compétences triées par nom.
   - Les jets sans ND (dégâts, initiative) affichent « sans ND » à la place des pourcentages.

@@ -105,7 +105,7 @@ export function uiReducer(state: AppState, action: AppAction): AppState {
     case "newRound":
       // Centre mémorisé pour le round suivant (Kakita R1) ; les cases d'armure se décochent, les compteurs restent.
       return withUi({
-        voidArmor: false, voidSpentThisRound: false, fullDefenseBonus: 0,
+        voidArmor: false, voidSpentThisRound: false, fullDefenseBonus: 0, attacksThisRound: 0,
         centerLastRound: ui.stance === "center", centerBonusUsed: false, schoolArmor: {},
         stance: ui.stance === "fullDefense" ? "defense" : ui.stance,
         // Bataille : nouveau tour, nouveaux jets ; l'engagement, le commandement et le Tacticien restent.

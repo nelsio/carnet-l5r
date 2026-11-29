@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   armorEffects, catalogArmor, isShugenja, movement, totalReduction, voidMultiplier, woundsFromDamage, resolveValue, schoolArmorBonus, schoolReduction,
   setSpellSlotsUsed, SPELL_SLOT_KEYS, spellSlots, woundPenaltyAt, woundState, type SpellSlotKey,
@@ -28,6 +28,19 @@ export function StatusBar() {
   const readonly = state.mode === "readonly";
   const maxWounds = ws.thresholds[ws.thresholds.length - 1];
   const [damageOpen, setDamageOpen] = useState(false);
+  const bar = useRef<HTMLDivElement>(null);
+  // Hauteur de la barre en `--status-h` : le lanceur collant du bureau se place dessous (annexe 65.2).
+  useEffect(() => {
+    const el = bar.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() => root.style.setProperty("--status-h", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--status-h");
+    };
+  }, []);
   // Pénalités effectives de chaque niveau, même calcul que la tuile Pénalité (annexe E.9 S5).
   const levels = WOUND_LEVELS.map((_, i) => {
     const penalty = woundPenaltyAt(c, i, contextOf(ui));
@@ -41,7 +54,7 @@ export function StatusBar() {
   });
 
   return (
-    <div className={`status${ui.woundsExpanded ? " exp" : ""}`}>
+    <div ref={bar} className={`status${ui.woundsExpanded ? " exp" : ""}`}>
       {/* Dans la barre collante : un conflit reste visible où que l'on soit dans la fiche. */}
       <LinkBanner />
       <div className="status-in">

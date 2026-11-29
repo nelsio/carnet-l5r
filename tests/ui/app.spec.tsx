@@ -216,8 +216,9 @@ describe("Assistant L5R", () => {
     expect(roller().getByTitle("Explose sur 9")).toHaveTextContent("9+");
     click("Lancer 6g2");
     const die = roller().getByTitle("9 + 4");
-    expect(die).toHaveTextContent(/^13/);
-    expect(within(die).getByText("9+4")).toBeInTheDocument();
+    // Pied de jet (annexe 65.1) : dés en petit, explosé marqué « x », faces au survol.
+    expect(die).toHaveTextContent(/^13$/);
+    expect(die).toHaveClass("x");
   });
 
   it("E12 : le « i » de Déplacement déplie ses descriptions, sans rien sélectionner (le panneau Vide n'a plus de « i », J.6)", async () => {

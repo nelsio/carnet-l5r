@@ -70,7 +70,8 @@ Chaque lot fait l'objet d'une PR, livrée avec ses tests verts.
 57. **v2.34.0 — jets notés aux vrais dés** (**livrée**, écarts en 62.8) : annexe 62, lot 62. Lanceur masqué : total saisi pour l'Initiative, les attaques et la Défense totale, mêmes enchaînements et dépenses qu'un lancer, correction dans le round ; historique affiché.
 58. **v2.35.0 — bascule des dés dans le lanceur** (**livrée**, écarts en 63.5) : annexe 63, lot 63. Choix Dés : Carnet | Vrais dés en haut du lanceur ; bouton Lanceur de dés retiré de l'en-tête.
 59. **v2.36.0 — garder le dernier jet** (**livrée**, écarts en 64.7) : annexe 64, lot 64. Chaque action reprend les réglages de son dernier jet ; ND cible commun aux attaques ; bouton Réinitialiser.
-60. **À définir** : journal d'achats en XP (K.6), kata (évalués le 26/10/2026, reportés), voies alternatives et écoles avancées (exclues en D-a), catalogue de sorts hors grimoire du portail (fichier personnel importable, pas dans le dépôt ; le grimoire du portail est lu à la demande depuis la v2.22.0, annexe N), compteurs « N fois par séance » (D-g).
+60. **v2.37.0 — pied de jet fixe** (**livrée**, écarts en 65.7) : annexe 65, lot 65. ND final, Lancer ou Total et résultat en bas du lanceur, toujours à l'écran ; lanceur collant sur bureau ; enchaînement vers les dégâts, deuxième attaque en action simple, Fin du round ; plus de défilement automatique.
+61. **À définir** : journal d'achats en XP (K.6), kata (évalués le 26/10/2026, reportés), voies alternatives et écoles avancées (exclues en D-a), catalogue de sorts hors grimoire du portail (fichier personnel importable, pas dans le dépôt ; le grimoire du portail est lu à la demande depuis la v2.22.0, annexe N), compteurs « N fois par séance » (D-g).
 
 ### Historique des états
 

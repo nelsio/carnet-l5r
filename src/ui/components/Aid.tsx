@@ -1,4 +1,4 @@
-import { Fragment, useEffect } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   armorEffects, armyStatus, battleOutcome, battleRollBonus, battleRollTotal, describeEffect, describeModifier, rollBattleDice, stanceEffects, fullAttackAllowed, guardRule, initiativeScore, isSimpleAttack, stanceRestriction, modifiersOf, movement, movementBonus, movementWater, resolveValue,
   isShugenja, rings, schoolOf, schoolReminders, spellRestriction, stackCount, stackEffects, stackMax, terrainWaiver, voidMultiplier,
@@ -18,12 +18,20 @@ import { currentActions, useCharacter, useStore, type AidSituation, type BattleS
 import { ExtIcon } from "./ExternalLink";
 import { Chevron } from "./icons";
 import { EffectTags, RichSelect } from "./RichSelect";
-import { Roller } from "./Roller";
+import { ACTIONS_TITLE_ID, Roller } from "./Roller";
 import { TakeDamage } from "./StatusBar";
 
 /** Situations de l'Assistant L5R : « Magie » pour un shugenja seulement (annexe F.5). */
 const aidSituations = (shugenja: boolean): readonly { id: AidSituation }[] =>
   SITUATIONS.filter((s) => s.id !== "magic" || shugenja);
+
+/** Lanceur collant du bureau (annexe 65.2) : au-dessus du point de rupture de styles.css, marge basse, hauteur minimale. */
+const DESKTOP_QUERY = "(min-width: 861px)";
+const ROLLER_GAP = 12;
+const ROLLER_MIN_HEIGHT = 240;
+
+/** Durée du toast « Round suivant » (annexe 65.1). */
+const TOAST_MS = 1800;
 
 /** Titre d'un groupe d'actions : groupe nommé (« Repos »), sinon l'élément d'un sort (annexe 53.1). */
 function useGroupLabel(): (group: string) => string {
@@ -38,6 +46,48 @@ export function Aid() {
   const groupLabel = useGroupLabel();
   const c = useCharacter();
   const { ui } = state;
+  const panel = useRef<HTMLDivElement>(null);
+  const [toast, setToast] = useState<string | null>(null);
+
+  // Changer d'action remet le défilement interne du lanceur en haut, bureau et feuille mobile (annexe 65.2, 65.3).
+  useEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0;
+  }, [ui.selectedId]);
+
+  // Bureau : le lanceur tient dans la place visible sous son haut, pied compris, que la page ait défilé ou non (annexe 65.2).
+  useEffect(() => {
+    const el = panel.current;
+    if (!el || !window.matchMedia) return;
+    const desktop = window.matchMedia(DESKTOP_QUERY);
+    let frame = 0;
+    const fit = () => {
+      frame = 0;
+      if (!desktop.matches) {
+        el.style.removeProperty("max-height");
+        return;
+      }
+      const top = Math.max(0, el.getBoundingClientRect().top);
+      el.style.maxHeight = `${Math.max(ROLLER_MIN_HEIGHT, window.innerHeight - top - ROLLER_GAP)}px`;
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(fit);
+    };
+    fit();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, [ui.situation, ui.sub]);
+
+  // Toast « Round suivant » (annexe 65.1) : 1,8 s.
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(null), TOAST_MS);
+    return () => clearTimeout(id);
+  }, [toast]);
 
   // Mobile : Échap ferme le panneau, la page ne défile pas derrière (HANDOFF §6.3, §7).
   useEffect(() => {
@@ -88,7 +138,7 @@ export function Aid() {
           {(combat || ui.situation === "court") && <RemindersPanel />}
           <div className="listhead">
             <span className="panel-title">
-              <span className="label">{tx.actions}</span><ActionsInfoButton />
+              <span className="label" id={ACTIONS_TITLE_ID} tabIndex={-1}>{tx.actions}</span><ActionsInfoButton />
               {ui.compactActions && <span className="ibhint">{tx.compactHint}</span>}
             </span>
           </div>
@@ -115,11 +165,12 @@ export function Aid() {
             </aside>
           )}
           <div className={`backdrop${ui.sheetOpen ? " open" : ""}`} onClick={() => dispatch({ type: "closeSheet" })} />
-          <div className={`panel roller${ui.sheetOpen ? " open" : ""}`} role="dialog" aria-label={tx.roller}>
-            <Roller />
+          <div ref={panel} className={`panel roller${ui.sheetOpen ? " open" : ""}`} role="dialog" aria-label={tx.roller}>
+            <Roller onToast={setToast} />
           </div>
         </div>
       </div>
+      {toast && <div className="toast show" role="status">{toast}</div>}
     </>
   );
 }

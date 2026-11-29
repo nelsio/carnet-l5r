@@ -192,7 +192,7 @@ describe("Fiche en consultation", () => {
     click(/^Remarquer un détail/);
     fireEvent.click(screen.getByRole("checkbox", { name: /Dépenser 1 point de Vide \(\+1g1\)/ }));
     click("Lancer 4g3");
-    expect(screen.getByLabelText("Dés", { selector: ".dice" })).toBeInTheDocument();
+    expect(document.querySelector(".rb-out .minidice")).toBeInTheDocument();
     expect(screen.getByText("Points de Vide 2/2")).toBeInTheDocument();
     click("Combat");
     spendVoid("armor");

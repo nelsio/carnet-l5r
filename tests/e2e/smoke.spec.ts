@@ -17,7 +17,7 @@ test("le build unique s'ouvre en file:// sans aucune requête réseau, polices c
   await page.getByRole("button", { name: VIEW.aid }).click();
   await page.getByRole("button", { name: "Combat", exact: true }).click();
   await page.getByRole("button", { name: /^Lancer/ }).click();
-  await expect(page.locator(".die").first()).toBeVisible();
+  await expect(page.locator(".rb-out .minidice span").first()).toBeVisible();
 
   // Chaque police se charge depuis le fichier lui-même (data:), sans réseau.
   const fonts = await page.evaluate(async () => {
