@@ -1,20 +1,25 @@
-import { emphasisMatches, focusOutcome, fullAttackAllowed, matchingEmphasis, type ActionDef, type Character } from "@carnet/core";
+import { focusOutcome, fullAttackAllowed, type ActionDef, type Character } from "@carnet/core";
 import { WOUND_MULTIPLIERS } from "../../rules/l5r4e";
 import { isRollable, SPELL_ROLL_RESET, type RollOptions } from "../rolls";
 import { currentActions } from "./selectors";
+import { captureSetup, defaultSetup, rememberSetup, restoreSetup, sameSetup } from "./setup";
 import type { AppAction, AppState, UiState, VoidChoice } from "./types";
 
 const SKIRMISH_VOID: ReadonlySet<VoidChoice> = new Set(["initiative", "swap"]);
 
-/** Sélectionne une action et prépare le lanceur (ND, spécialisation, dégâts en attente). */
+/**
+ * Sélectionne une action et prépare le lanceur : l'action quittée garde ses réglages, la nouvelle reprend ceux de son
+ * dernier jet (annexe 64.2), puis les dégâts en attente et la Concentration priment.
+ */
 export function select(c: Character, ui: UiState, a: ActionDef, open: boolean): UiState {
+  const rollSetups = rememberSetup(ui);
+  const base = defaultSetup(c, ui, a);
+  const saved = rollSetups[a.id];
+  const setup = saved ? restoreSetup(c, a, saved, base) : base;
   const opts: RollOptions = {
     ...ui.opts,
-    raises: 0, free: 0, flat: 0, extraRolled: 0, calledZone: "limb", quadruped: false, disarm: false,
-    centerBonus: false, meleeTarget: false, freeToTn: false, opponentTotal: null, ...SPELL_ROLL_RESET,
-    tn: typeof a.tn === "number" ? a.tn : ui.opts.tn,
-    emphasis: a.kind === "skill" && emphasisMatches(c, a.skill ?? "", a.emphasisHint),
-    emphasisName: (a.kind === "skill" && matchingEmphasis(c, a.skill ?? "", a.emphasisHint)) || "",
+    extraRolled: 0, disarm: false, centerBonus: false, opponentTotal: null, ...SPELL_ROLL_RESET,
+    ...setup.opts,
   };
   let pendingDamage = ui.pendingDamage;
   if (a.kind === "damage" && pendingDamage && pendingDamage.parent === a.parent) {
@@ -25,17 +30,20 @@ export function select(c: Character, ui: UiState, a: ActionDef, open: boolean): 
     if (pendingDamage.flat) opts.flat = pendingDamage.flat;
     pendingDamage = null;
   }
-  // Duel : les augmentations gratuites de la Concentration passent sur la Frappe (F10).
+  // Duel : les augmentations gratuites de la Concentration passent sur la Frappe (F10), même après un dernier jet.
   if (a.id === "strike" && ui.focusGap !== null) opts.free = focusOutcome(c, ui.focusGap).freeRaises;
-  return {
-    ...ui, selectedId: a.id, opts: { ...opts, voidSpend: false }, maneuvers: {}, modifierToggles: {}, techToggles: {}, techInputs: {},
-    pendingDamage, sheetOpen: open || ui.sheetOpen, spellCast: null,
+  const next: UiState = {
+    ...ui, selectedId: a.id, opts: { ...opts, voidSpend: false },
+    maneuvers: setup.maneuvers, modifierToggles: setup.modifierToggles, techToggles: setup.techToggles, techInputs: setup.techInputs,
+    pendingDamage, sheetOpen: open || ui.sheetOpen, spellCast: null, rollSetups, keptSetup: null,
   };
+  const now = captureSetup(next);
+  return { ...next, keptSetup: saved && !sameSetup(c, a, now, base) ? now : null };
 }
 
-/** Après un changement de situation : première action jouable sélectionnée, lanceur fermé. */
+/** Après un changement de situation : réglages de l'action quittée gardés, première action jouable sélectionnée, lanceur fermé. */
 function selectFirst(c: Character | null, ui: UiState): UiState {
-  const reset = { ...ui, selectedId: null, lastRoll: null, sheetOpen: false };
+  const reset = { ...ui, rollSetups: rememberSetup(ui), selectedId: null, lastRoll: null, sheetOpen: false };
   if (!c) return reset;
   const first = currentActions(c, reset).find(isRollable);
   return first ? select(c, reset, first, false) : reset;

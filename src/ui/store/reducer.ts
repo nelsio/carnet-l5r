@@ -5,6 +5,7 @@ import { afterRoll, castSpell, rolled, spendRollCosts, spendVoid } from "./roll"
 import { currentActions, selectedAction } from "./selectors";
 import { initialBattle, initialState, initialUi, NEW_CHARACTER_BLOCK } from "./state";
 import type { AppAction, AppState, UiState } from "./types";
+import { resetSetup } from "./setup";
 import { select, uiReducer } from "./ui-reducer";
 
 /** État d'interface conservé d'une fiche à l'autre : préférences et détails dépliés. */
@@ -117,6 +118,10 @@ export function reducer(state: AppState, action: AppAction): AppState {
     }
     case "rolled":
       return rolled(state, c, action);
+    case "resetRoll": {
+      const a = selectedAction(c, ui);
+      return a ? { ...state, ui: resetSetup(c, ui, a) } : state;
+    }
     default:
       return uiReducer(state, action);
   }

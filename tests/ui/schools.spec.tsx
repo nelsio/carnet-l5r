@@ -71,7 +71,7 @@ describe("Techniques d'école : parcours E16 à E19", () => {
     expect(screen.getByTestId("armor-tn")).toHaveTextContent("20");
   });
 
-  it("E18 : Kakita 2, attaque en Centre → étiquette Kakita R1 ; case « Initiative plus basse » décochée, remise à zéro", async () => {
+  it("E18 : Kakita 2, attaque en Centre → étiquette Kakita R1 ; case « Initiative plus basse » décochée, gardée puis réinitialisée", async () => {
     await mount({ schoolId: "kakita-bushi", insightRank: 2 });
     skirmish();
     chooseStance("Centre");
@@ -86,6 +86,9 @@ describe("Techniques d'école : parcours E16 à E19", () => {
     expect(roller().getByTestId("pool")).toHaveTextContent("8g4");
     click("Lancer quand même : Dégâts · Katana");
     click("Lancer quand même : Attaque · Katana");
+    // Depuis le lot 64 (annexe 64.1), l'attaque reprend la case cochée ; Réinitialiser la décoche.
+    expect(roller().getByRole("checkbox", { name: /Cible à l'Initiative plus basse/ })).toBeChecked();
+    click("Réinitialiser les réglages de Attaque · Katana");
     expect(roller().getByRole("checkbox", { name: /Cible à l'Initiative plus basse/ })).not.toBeChecked();
   });
 

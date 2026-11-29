@@ -5,6 +5,7 @@ import {
 import { FEINT_MANEUVER_ID } from "../../rules/l5r4e";
 import { effectiveManeuvers, isUnskilled, toPoolAction } from "../rolls";
 import { selectedAction } from "./selectors";
+import { captureSetup } from "./setup";
 import { HISTORY_SIZE } from "./state";
 import type { AppAction, AppState, RollRecord, UiState } from "./types";
 
@@ -87,6 +88,8 @@ export function rolled(state: AppState, c: Character, action: Extract<AppAction,
     ui: {
       ...ui,
       ...afterRoll(ui),
+      // Réglages de ce jet gardés pour la prochaine fois (annexe 64.2) ; les dépenses n'en font pas partie.
+      rollSetups: { ...ui.rollSetups, [a.id]: captureSetup(ui) },
       initiative: a.kind === "initiative" ? total : ui.initiative,
       // Une nouvelle Initiative ouvre une nouvelle escarmouche : le Vide d'Initiative retombe, sauf correction d'un total noté.
       voidInitiative: a.kind === "initiative" && !correction ? 0 : ui.voidInitiative,

@@ -6,6 +6,17 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [2.36.0] - 2026-11-29
+
+### Modifié
+- Lanceur : chaque action reprend les réglages de son dernier jet ; bouton Réinitialiser.
+
+### Technique
+- Tests : réglages gardés par action, ND cible commun, Réinitialiser.
+
+### Documentation
+- Guide : paragraphe « D'un jet à l'autre » ; capture du lanceur mise à jour.
+
 ## [2.35.0] - 2026-11-28
 
 ### Modifié

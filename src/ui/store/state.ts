@@ -52,6 +52,8 @@ export const initialUi: UiState = {
   centerLastRound: false,
   techToggles: {},
   techInputs: {},
+  rollSetups: {},
+  keptSetup: null,
   schoolArmor: {},
   stacks: {},
   vocabulary: { hidden: false, undo: null },

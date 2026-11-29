@@ -374,6 +374,12 @@ export const en: Messages = {
   },
   roller: {
     chooseAction: "Choose an action.",
+    keep: {
+      tag: "last roll",
+      title: "Settings from this action's last roll",
+      reset: "Reset",
+      resetLabel: (action: string) => `Reset the settings of ${action}`,
+    },
     diceSource: { label: "Dice", tool: "Carnet", real: "Real dice" },
     gmMayAllow: "You may roll anyway if the GM allows it.",
     poolBonus: (n: number) => ` · ${n > 0 ? "+" : ""}${n} to total`,
