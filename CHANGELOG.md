@@ -6,6 +6,18 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [2.38.1] - 2026-12-16
+
+### Modifié
+- La bascule FR | EN prend le dessin des onglets. Le choix des dés devient un bouton Dés du Carnet, allumé quand le Carnet lance les dés.
+
+### Technique
+- Icône de dé à six faces ; icône globe retirée.
+- Tests : bouton Dés du Carnet (état, info-bulle, une ligne avec le contexte à 360 et 390 px), repère de la bascule de langue, contrastes sur le rail creusé.
+
+### Documentation
+- Guide : bouton Dés du Carnet ; captures du lanceur, de l'en-tête et du README mises à jour.
+
 ## [2.38.0] - 2026-11-29
 
 ### Modifié

@@ -20,7 +20,7 @@ import { spendRollCosts } from "../store/roll";
 import { keptShown, resetAvailable } from "../store/setup";
 import { RichSelect, RingOption } from "./RichSelect";
 import { NumberField } from "./fields";
-import { Chevron, ResetIcon } from "./icons";
+import { Chevron, D6Icon, ResetIcon } from "./icons";
 import { Stepper } from "./Stepper";
 
 /** Notes d'arme affichées sous la réserve : force de l'arc, Désarmement. */
@@ -53,15 +53,18 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
   const lastRoll = ui.lastRoll;
 
   const context = ui.situation === "combat" ? t.rules.combatSubs[ui.sub] : t.rules.situations[ui.situation];
-  // Contexte à gauche, bascule des dés à droite, présente même sans action choisie (lot 63, annexe 63.1).
+  // Contexte à gauche, bouton « Dés du Carnet » à droite, présent même sans action choisie (lot 63, annexe 63.1).
+  // Allumé : le Carnet lance ; éteint : vrais dés. Le libellé ne change pas, seul le dessin suit l'état (annexe 67.2).
   const head = (
     <div className="rhead">
       <div className="label">{context}</div>
-      <div className="dicesw" role="group" aria-label={r.diceSource.label}>
-        <span className="label" aria-hidden="true">{r.diceSource.label}</span>
-        <button type="button" aria-pressed={ui.showDiceRoller} onClick={() => dispatch({ type: "diceRoller", show: true })}>{r.diceSource.tool}</button>
-        <button type="button" aria-pressed={!ui.showDiceRoller} onClick={() => dispatch({ type: "diceRoller", show: false })}>{r.diceSource.real}</button>
-      </div>
+      <button type="button" className="dicebtn" aria-pressed={ui.showDiceRoller}
+        title={ui.showDiceRoller ? r.diceSource.onHint : r.diceSource.offHint}
+        onClick={() => dispatch({ type: "diceRoller", show: !ui.showDiceRoller })}>
+        <D6Icon />
+        <span>{r.diceSource.label}</span>
+        <span className="knob" aria-hidden="true" />
+      </button>
     </div>
   );
 

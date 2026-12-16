@@ -24,7 +24,7 @@ const LABELS = {
     photo: "Depuis une photo…", forge: /Ouvrir la Forge/, blank: "Nouvelle fiche vierge", importJson: "Importer un JSON", importJsonMore: "Importer un JSON…",
     useTemplate: (type) => `Utiliser le modèle ${type}`, templates: "Modèles de personnage",
     copyPrompt: "Copier le prompt", aiReply: "Réponse de l'IA", check: "Vérifier",
-    library: "Bibliothèque", diceSwitch: "Dés", realDice: "Vrais dés", resources: "Ressources", view: "Vue",
+    library: "Bibliothèque", diceButton: "Dés du Carnet", resources: "Ressources", view: "Vue",
     editRings: "Edit : Anneaux & Traits", rings: "Anneaux & Traits", agility: "Agilité", done: /^Terminer/,
     newDayMore: "Nouvelle journée…", newDay: "Nouvelle journée", situation: "Situation", aid: "Assistant L5R", stats: "Statistiques",
     combatType: "Type de combat", skirmish: "Escarmouche", combat: "Combat", attack: /^Attaque · Katana/, damageRow: /^└ Dégâts · Katana/, damage: /^Dégâts · Katana/, memento: /^Mémento de combat/,
@@ -40,7 +40,7 @@ const LABELS = {
     photo: "From a photo…", forge: /Open the Forge/, blank: "New blank sheet", importJson: "Import a JSON", importJsonMore: "Import a JSON…",
     useTemplate: (type) => `Use the ${type} template`, templates: "Character templates",
     copyPrompt: "Copy the prompt", aiReply: "AI reply", check: "Check",
-    library: "Library", diceSwitch: "Dice", realDice: "Real dice", resources: "Resources", view: "View",
+    library: "Library", diceButton: "Carnet dice", resources: "Resources", view: "View",
     editRings: "Edit: Rings & Traits", rings: "Rings & Traits", agility: "Agility", done: /^Done/,
     newDayMore: "New day…", newDay: "New day", situation: "Situation", aid: "L5R Assistant", stats: "Statistics",
     combatType: "Combat type", skirmish: "Skirmish", combat: "Combat", attack: /^Attack · Katana/, damageRow: /^└ Damage · Katana/, damage: /^Damage · Katana/, memento: /^Mémento de combat/,
@@ -207,7 +207,7 @@ const SHOTS = [
     marks: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
       return [
-        [1, d.getByRole("group", { name: T.diceSwitch, exact: true }), "tl"],
+        [1, d.getByRole("button", { name: T.diceButton }), "tl"],
         [2, d.locator(".rkeep"), "bl"],
         [3, d.locator(".poolbig"), "tr"],
         [4, d.locator(".ch"), "tr"],
@@ -225,13 +225,13 @@ const SHOTS = [
     margin: 16,
   },
   {
-    // Vrais dés : Attaque · Katana, 1 Augmentation des dégâts, total 31 noté aux vrais dés (annexe 62.7) ; bascule du lanceur (annexe 63.4).
+    // Vrais dés : Attaque · Katana, 1 Augmentation des dégâts, total 31 noté aux vrais dés (annexe 62.7) ; bouton Dés du Carnet éteint (annexes 63.4, 67.4).
     id: "06b-vrais-des", kanji: "賽", viewport: "desktop", display: 304, open: "Bushi",
     steps: async (p) => {
       await skirmish(p);
       await p.getByRole("button", { name: T.attack }).click(); await settle(p);
       const d = p.getByRole("dialog", { name: T.rollerDialog });
-      await d.getByRole("group", { name: T.diceSwitch, exact: true }).getByRole("button", { name: T.realDice }).click();
+      await d.getByRole("button", { name: T.diceButton }).click();
       await d.getByRole("button", { name: T.addDamage }).click();
       await d.getByRole("spinbutton", { name: T.realTotal }).fill("31");
       await d.getByRole("button", { name: T.realNote }).click();

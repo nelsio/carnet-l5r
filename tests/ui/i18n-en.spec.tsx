@@ -120,6 +120,19 @@ describe("Bascule FR | EN : forme (annexe 58.4)", () => {
     expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("lang", "en");
   });
 
+  it("L9 : onglets en creux : --i vaut 0 en français, 1 en anglais (annexe 67.1)", async () => {
+    await openKakita("fr");
+    expect(screen.getByRole("group", { name: "Langue" }).style.getPropertyValue("--i")).toBe("0");
+    act(() => fireEvent.click(screen.getByRole("button", { name: "English" })));
+    expect(screen.getByRole("group", { name: "Language" }).style.getPropertyValue("--i")).toBe("1");
+  });
+
+  it("B2 : plus d'icône globe dans la bascule ni dans l'en-tête (annexe 67.1)", async () => {
+    await openKakita("fr");
+    expect(screen.getByRole("group", { name: "Langue" }).querySelector("svg")).toBeNull();
+    expect(document.querySelector("header.top .globe")).toBeNull();
+  });
+
   it("plus de bouton de langue parmi les actions de l'en-tête", async () => {
     await openKakita("fr");
     const titles = [...document.querySelectorAll("header.top .theme-btn")].map((x) => x.getAttribute("title"));

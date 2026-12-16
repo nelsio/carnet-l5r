@@ -330,15 +330,14 @@ describe("Assistant L5R", () => {
     const { storage } = await renderApp();
     goToAid();
     click(/^Remarquer un détail/);
-    expect(diceButton("Carnet")).toHaveAttribute("aria-pressed", "true");
+    expect(diceButton()).toHaveAttribute("aria-pressed", "true");
     click("Lancer 3g2");
     expect(roller().getByText("Derniers jets")).toBeInTheDocument();
     click("Combat");
     click(/^Attaque · Katana/);
     expect(roller().getByRole("button", { name: "Lancer 5g3" })).toBeInTheDocument();
     chooseDice("Vrais dés");
-    expect(diceButton("Vrais dés")).toHaveAttribute("aria-pressed", "true");
-    expect(diceButton("Carnet")).toHaveAttribute("aria-pressed", "false");
+    expect(diceButton()).toHaveAttribute("aria-pressed", "false");
     expect(roller().queryByRole("button", { name: /^Lancer/ })).toBeNull();
     // Lot 62 (annexe 62.3) : l'historique reste affiché lanceur masqué dès qu'il contient un jet.
     expect(roller().getByText("Derniers jets")).toBeInTheDocument();
@@ -354,7 +353,7 @@ describe("Assistant L5R", () => {
     const first = render(<App storage={storage} rng={always(5)} />);
     await screen.findByRole("heading", { level: 1, name: /Kakita/ });
     goToAid();
-    expect(diceButton("Carnet")).toHaveAttribute("aria-pressed", "true");
+    expect(diceButton()).toHaveAttribute("aria-pressed", "true");
     chooseDice("Vrais dés");
     await vi.waitFor(async () => expect(await storage.prefs.get()).toMatchObject({ diceRoller: false }));
     expect("showDiceRoller" in (await storage.prefs.get())).toBe(false);
@@ -362,7 +361,7 @@ describe("Assistant L5R", () => {
     render(<App storage={storage} rng={always(5)} />);
     await screen.findByRole("heading", { level: 1, name: /Kakita/ });
     goToAid();
-    expect(diceButton("Vrais dés")).toHaveAttribute("aria-pressed", "true");
+    expect(diceButton()).toHaveAttribute("aria-pressed", "false");
   });
 
   it("Q17 : attaque réussie avec 2 augmentations de dégâts → étiquette « +2g0 · augmentations de l'attaque », « Retirer » (J.9)", async () => {

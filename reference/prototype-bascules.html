@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnet · Bascules FR | EN et Dés</title>
+<meta name="claude:search" content="Prototype de trois dessins pour deux bascules d'une application de jeu de rôle : le choix de langue FR / EN dans l'en-tête et le choix des dés Carnet / Vrais dés dans le lanceur. Chaque proposition est cliquable, en bureau ou en mobile, en thème clair ou sombre, à côté du dessin actuel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Jetons repris de src/ui/styles.css (v2.36), clan Grue pour l'exemple. */
+:root{color-scheme:light;--bg:#ece6d8;--surface:#f7f3ea;--surface-2:#fdfbf6;--sunk:#e0d9c8;--ink:#2a261f;
+  --muted:color-mix(in oklab,var(--ink) 70%,var(--surface));--line:color-mix(in oklab,var(--ink) 18%,transparent);
+  --clan-l:#2f7fb5;--clan-ink-l:#345f7d;--clan-d:#8cc4ea;--clan-ink-d:#9fcbe8;
+  --accent:var(--clan-l);--accent-ink:var(--clan-ink-l);--accent-fill:var(--accent-ink);--accent-pale:color-mix(in oklab,var(--accent) 16%,var(--surface));--on-accent:#fff;
+  --seal:#a8382a;--seal-ink:#f7f3ea;
+  --f-display:"Shippori Mincho B1",serif;--f-body:"Zen Kaku Gothic New",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M1 7.2C14 5 46 2.6 92 2.4c38-.2 70 .6 92 1.8l.6 4.6c-22 1.2-58 1.6-96 1.3C50 9.8 20 9 1 7.2zM58 6.1l64-.6v.7l-64 .5zM128 4.6l30 .1v.5l-30 .1z'/%3E%3Cpath d='M180 4.2l18 .9-.4.8-17.6-.4zM182 6.1l15 .7-.5.7-14.5-.3zM178 8.2l13 .6-.8.6-12.2-.2z'/%3E%3C/svg%3E")}
+:root[data-theme=dark]{color-scheme:dark;--bg:#26252a;--surface:#302f33;--surface-2:#3a393e;--sunk:#1c1e21;--ink:#e7e5e0;
+  --accent:var(--clan-d);--accent-ink:var(--clan-ink-d);--accent-fill:var(--accent);--on-accent:var(--bg);--seal:#b5402f;--seal-ink:#f3ece0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);padding:0 16px 48px;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.pbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;max-width:1180px;margin:16px auto 8px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.pbar h1{font:800 19px/1.2 var(--f-display);margin:0 10px 0 0}
+.seg{display:inline-flex;gap:4px;align-items:center}
+.seg>span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;min-height:34px;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lede{max-width:1180px;margin:0 auto 16px;font-size:14px;color:var(--muted)}
+.lede b{color:var(--ink)}
+</style>
+<div class="pbar">
+  <h1>Bascules FR | EN et Dés : 3 propositions</h1>
+  <div class="seg" role="group" aria-label="Thème"><span>Thème</span><button type="button" data-theme-btn="light" aria-pressed="true">Clair</button><button type="button" data-theme-btn="dark" aria-pressed="false">Sombre</button></div>
+  <div class="seg" role="group" aria-label="Écran"><span>Écran</span><button type="button" data-screen="desk" aria-pressed="true">Bureau</button><button type="button" data-screen="mobile" aria-pressed="false">Mobile 390</button></div>
+</div>
+<p class="lede"><b>Le défaut actuel</b> : deux demi-pilules bordées, texte gris, état actif en fond pâle ; on voit deux boutons collés plutôt qu'un seul réglage, et l'état choisi se lit mal (surtout en sombre). Les trois propositions font <b>un seul objet</b> avec un repère qui glisse. Clique dans chaque maquette pour basculer. Kakita Haruto, clan Grue, exemple.</p>
+
+<style>
+.props{max-width:1180px;margin:0 auto;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.prop{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start}
+.prop.cur{border-style:dashed;opacity:.92}
+.prop h2{font:800 19px/1.2 var(--f-display);margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prop h2 .k{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--accent-pale);color:var(--accent-ink);font-size:16px}
+.prop .why{margin:0;font-size:13.5px;color:var(--muted)}
+.prop .why b{color:var(--ink)}
+.prop ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.prop ul b{color:var(--ink)}
+/* Maquette : en-tête + tête du lanceur */
+.stage{background:var(--bg);border-radius:10px;padding:14px;display:grid;gap:14px;margin-inline:auto;width:100%}
+.mobile .stage{max-width:358px}
+.hd{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+.who{display:flex;align-items:center;gap:12px;padding-right:110px}
+.seal{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:7px;background:var(--seal);color:var(--seal-ink);font:800 28px/1 var(--f-display);rotate:-3deg;box-shadow:inset 0 0 0 2px var(--seal),inset 0 0 0 4px var(--seal-ink)}
+.brand{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.who b{display:block;font:800 22px/1.15 var(--f-display)}
+.rbtns{display:flex;gap:6px;align-items:center}
+.rb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted)}
+.rb svg{width:16px;height:16px}
+.hd>.lang{position:absolute;top:0;right:0}
+.mobile .who{padding-right:0}
+.mobile .hd>.lang{position:static;margin-left:auto}
+.mobile .rbtns{width:100%}
+.mobile .rb{width:40px;height:40px}
+.roll{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.roll h3{font:800 18px/1.2 var(--f-display);margin:8px 0 2px}
+.dlab{display:inline-flex;align-items:center;gap:8px}
+.pool{font:700 30px/1 var(--f-mono);color:var(--accent-ink)}
+.pool small{font:500 12.5px var(--f-body);color:var(--muted);margin-left:8px}
+</style>
+<div class="props" id="props"></div>
+
+<style>
+/* ---------- Actuel (lots 58 et 63) ---------- */
+.v0{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.v0 svg{width:14px;height:14px}
+.v0 button{border:1px solid var(--line);background:var(--surface);padding:4px 10px;min-height:28px;font:700 12.5px/1 var(--f-body);color:var(--muted)}
+.v0.lang button{font:600 12px/1 var(--f-mono);letter-spacing:.06em}
+.v0 button:first-of-type{border-radius:999px 0 0 999px}
+.v0 button:last-of-type{border-radius:0 999px 999px 0;margin-left:-1px}
+.v0 button[aria-pressed=true]{background:var(--accent-pale);color:var(--ink);border-color:var(--accent);position:relative}
+.mobile .v0 svg{display:none}
+.mobile .v0 button{min-height:40px;padding:0 12px}
+
+/* ---------- A · Onglets en creux (même dessin que Fiche | Assistant | Statistiques) ---------- */
+.va{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:999px;background:var(--sunk);isolation:isolate}
+.va::before{content:"";position:absolute;z-index:-1;inset:3px auto 3px 3px;width:calc((100% - 6px) / var(--n));border-radius:999px;background:var(--surface);box-shadow:0 1px 2px var(--line),0 0 0 1px var(--line);translate:calc(var(--i) * 100%) 0;transition:translate .18s ease}
+.va button{border:0;background:transparent;border-radius:999px;padding:4px 11px;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 12.5px/1 var(--f-body);color:var(--muted);white-space:nowrap}
+.va button[aria-pressed=true]{color:var(--ink)}
+.va.lang button{font:700 12px/1 var(--f-mono);letter-spacing:.06em;padding-inline:10px}
+.va svg{width:15px;height:15px;flex:none}
+.mobile .va button{min-height:36px;padding-inline:12px}
+.mobile .va.lang button{min-height:34px}
+
+/* ---------- B · Pastille pleine à la couleur du clan ---------- */
+.vb{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:2px;border:1px solid var(--accent);border-radius:999px;background:var(--surface);isolation:isolate}
+.vb::before{content:"";position:absolute;z-index:-1;inset:2px auto 2px 2px;width:calc((100% - 4px) / var(--n));border-radius:999px;background:var(--accent-fill);translate:calc(var(--i) * 100%) 0;transition:translate .18s ease}
+.vb button{border:0;background:transparent;border-radius:999px;padding:4px 12px;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 12.5px/1 var(--f-body);color:var(--accent-ink);white-space:nowrap;transition:color .18s}
+.vb button[aria-pressed=true]{color:var(--on-accent)}
+.vb.lang button{font:700 12px/1 var(--f-mono);letter-spacing:.06em;padding-inline:10px}
+.vb svg{width:15px;height:15px;flex:none}
+.mobile .vb button{min-height:36px;padding-inline:12px}
+
+/* ---------- C · Coup de pinceau, sans cadre ---------- */
+.vc{display:inline-flex;align-items:center;gap:2px}
+.vc .sep{width:1px;height:14px;background:var(--line);margin-inline:4px}
+.vc button{position:relative;border:0;background:transparent;padding:6px 6px 9px;min-height:32px;display:inline-flex;align-items:center;gap:6px;font:700 13px/1 var(--f-body);color:var(--muted);white-space:nowrap}
+.vc.lang button{font:700 12.5px/1 var(--f-mono);letter-spacing:.06em}
+.vc button::after{content:"";position:absolute;left:2px;right:2px;bottom:1px;height:6px;rotate:-1.2deg;background:var(--accent);
+  -webkit-mask:var(--brush) center/100% 100% no-repeat;mask:var(--brush) center/100% 100% no-repeat;scale:0 1;transform-origin:left;transition:scale .2s ease}
+.vc button[aria-pressed=true]{color:var(--ink)}
+.vc button[aria-pressed=true]::after{scale:1 1}
+.vc button:not([aria-pressed=true]):hover{color:var(--accent-ink)}
+.vc svg{width:15px;height:15px;flex:none}
+.mobile .vc button{min-height:40px;padding-inline:8px}
+
+/* ---------- Bouton Dés du Carnet : actif / inactif, une ligne ---------- */
+.dt{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:30px;border-radius:999px;font:700 12.5px/1 var(--f-body);white-space:nowrap}
+.dt .ic{position:relative;display:inline-grid}
+.dt svg{width:17px;height:17px}
+.mobile .dt{min-height:38px}
+/* A : interrupteur dans un rail creusé */
+.dt-a{border:0;background:var(--sunk);padding:3px 4px 3px 10px;color:var(--muted)}
+.dt-a .knob{position:relative;width:30px;height:20px;border-radius:999px;background:color-mix(in oklab,var(--ink) 45%,var(--sunk));transition:background .18s}
+.dt-a .knob::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px var(--line);transition:translate .18s}
+.dt-a[aria-pressed=true]{color:var(--ink)}
+.dt-a[aria-pressed=true] .ic{color:var(--accent-ink)}
+.dt-a[aria-pressed=true] .knob{background:var(--accent-fill)}
+.dt-a[aria-pressed=true] .knob::after{translate:10px 0}
+/* B : plein quand actif, contour quand inactif */
+.dt-b{border:1px solid var(--accent);background:var(--surface);color:var(--accent-ink);padding:4px 12px 4px 9px;transition:background .18s,color .18s}
+.dt-b[aria-pressed=true]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.dt-b[aria-pressed=false] .ic{opacity:.7}
+/* C : à l'encre et souligné quand actif, grisé et barré quand inactif */
+.dt-c{border:0;background:transparent;padding:6px 6px 9px;color:var(--muted);font-size:13px}
+.dt-c svg{width:19px;height:19px}
+.dt-c::after{content:"";position:absolute;left:2px;right:2px;bottom:1px;height:6px;rotate:-1.2deg;background:var(--accent);
+  -webkit-mask:var(--brush) center/100% 100% no-repeat;mask:var(--brush) center/100% 100% no-repeat;scale:0 1;transform-origin:left;transition:scale .2s}
+.dt-c[aria-pressed=true]{color:var(--ink)}
+.dt-c[aria-pressed=true] .ic{color:var(--accent-ink)}
+.dt-c[aria-pressed=true]::after{scale:1 1}
+.dt-c[aria-pressed=false] .ic::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;border-radius:1px;background:currentColor;rotate:45deg;box-shadow:0 0 0 1.5px var(--surface-2)}
+</style>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const ICO = {
+  globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  app: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  d10: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><g fill="currentColor"><circle cx="8.3" cy="8.3" r="1.6"/><circle cx="15.7" cy="8.3" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8.3" cy="15.7" r="1.6"/><circle cx="15.7" cy="15.7" r="1.6"/></g></svg>',
+  theme: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  res: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+};
+const S = { mobile: false, lang: { 0: "fr", a: "fr", b: "fr", c: "fr" }, dice: { 0: 1, a: 1, b: 1, c: 1 } };
+
+const PROPS = [
+  { id: "0", cls: "v0", k: "今", title: "Actuel", cur: true,
+    why: "Pour comparaison : lots 58 (langue) et 63 (dés).", pts: [] },
+  { id: "a", cls: "va", k: "一", title: "A · Onglets en creux",
+    why: "<b>Même dessin que les onglets Fiche | Assistant | Statistiques</b> : un rail creusé, la valeur choisie posée dessus en relief.",
+    pts: ["<b>Cohérent</b> : FR | EN reprend les onglets, rien de nouveau à apprendre.", "<b>Dés</b> : un bouton dé à six faces + « Dés du Carnet » avec un petit interrupteur ; allumé = le Carnet lance, éteint = vrais dés.", "<b>Discret</b> : la couleur du clan n'apparaît que sur l'interrupteur allumé."] },
+  { id: "b", cls: "vb", k: "二", title: "B · Pastille pleine",
+    why: "<b>Un contour et une pastille à la couleur du clan</b> qui glisse sous la valeur choisie, texte blanc dessus.",
+    pts: ["<b>Le plus lisible</b> : l'état se voit d'un coup d'œil, même en sombre.", "<b>Dés</b> : bouton plein quand le Carnet lance, contour seul quand tu lances aux vrais dés. Même logique que les boutons « i » et de repli.", "Limite : deux taches de couleur de plus à l'écran, à côté du bouton Lancer."] },
+  { id: "c", cls: "vc", k: "三", title: "C · Coup de pinceau",
+    why: "<b>Pas de cadre</b> : deux mots, le choisi à l'encre, souligné du coup de pinceau des Anneaux.",
+    pts: ["<b>Le plus léger</b> et le plus « Rokugan » : reprend le liseré au pinceau des cartes d'Anneau.", "<b>Dés</b> : dé à l'encre et souligné quand le Carnet lance ; grisé et barré quand tu lances aux vrais dés.", "Limite : ressemble moins à un bouton ; le soulignement doit rester net (contraste vérifié sur l'accent)."] },
+];
+
+function dt(p) {
+  const on = S.dice[p.id] === 1;
+  return `<button type="button" class="dt dt-${p.id}" aria-pressed="${on}" title="${on ? "Le Carnet lance les dés" : "Tu lances aux vrais dés"}" data-p="${p.id}" data-k="dice" data-v="${on ? 0 : 1}"><span class="ic">${ICO.d10}</span><span>Dés du Carnet</span>${p.id === "a" ? '<span class="knob" aria-hidden="true"></span>' : ""}</button>`;
+}
+
+function sw(p, kind) {
+  const isLang = kind === "lang";
+  const opts = isLang
+    ? [["fr", "FR", "Français"], ["en", "EN", "English"]]
+    : [[1, "Carnet", "", ICO.app], [0, "Vrais dés", "", ICO.d10]];
+  const val = isLang ? S.lang[p.id] : S.dice[p.id];
+  const i = opts.findIndex((o) => o[0] === val);
+  const showIco = p.id !== "0" && !isLang;
+  const lead = p.id === "0" ? (isLang ? ICO.globe : '<span class="label">Dés</span>') : (isLang && p.id === "c" && !S.mobile ? `<span style="color:var(--muted);display:inline-grid">${ICO.globe}</span>` : "");
+  const btns = opts.map((o, n) => `${p.id === "c" && n ? '<span class="sep" aria-hidden="true"></span>' : ""}<button type="button" ${isLang ? `lang="${o[0]}" aria-label="${o[2]}"` : ""} aria-pressed="${o[0] === val}" data-p="${p.id}" data-k="${kind}" data-v="${o[0]}">${showIco ? o[3] : ""}${o[1]}</button>`).join("");
+  const vcLead = p.id === "c" && lead ? lead.replace('display:inline-grid', 'display:inline-grid;width:14px;margin-right:2px') : lead;
+  return `<div class="${p.cls} ${isLang ? "lang" : "dice"}" role="group" aria-label="${isLang ? "Langue" : "Dés"}" style="--n:2;--i:${i}">${p.id === "0" ? lead : p.id === "c" ? vcLead : ""}${btns}</div>`;
+}
+
+function card(p) {
+  return `<article class="prop${p.cur ? " cur" : ""}">
+    <h2><span class="k">${p.k}</span>${p.title}</h2>
+    <p class="why">${p.why}</p>
+    <div class="stage">
+      <div class="hd">
+        <div class="who"><span class="seal">記</span><span><span class="brand">Carnet de Rokugan · Grue</span><b>Kakita Haruto</b></span></div>
+        <div class="rbtns"><span class="rb">${ICO.theme}</span><span class="rb">${ICO.res}</span>${S.mobile ? sw(p, "lang") : ""}</div>
+        ${S.mobile ? "" : sw(p, "lang")}
+      </div>
+      <div class="roll">
+        <div class="rhead"><span class="label">Escarmouche</span>${p.id === "0" ? sw(p, "dice") : dt(p)}</div>
+        <h3>Attaque · Katana</h3>
+        <div class="pool">${S.dice[p.id] ? "5g3" : "5g3"}<small>${S.dice[p.id] ? "Le Carnet lance pour toi" : "Lance aux vrais dés, note le total"}</small></div>
+      </div>
+    </div>
+    ${p.pts.length ? `<ul>${p.pts.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
+  </article>`;
+}
+
+function render() {
+  const f = document.activeElement?.dataset;
+  const key = f?.p ? `[data-p="${f.p}"][data-k="${f.k}"][data-v="${f.v}"]` : null;
+  document.body.classList.toggle("mobile", S.mobile);
+  $("#props").innerHTML = PROPS.map(card).join("");
+  if (key) document.querySelector(key)?.focus();
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-p]");
+  if (b) {
+    const { p, k, v } = b.dataset;
+    if (k === "lang") S.lang[p] = v; else S.dice[p] = Number(v);
+    render(); return;
+  }
+  const t = e.target.closest("[data-theme-btn]");
+  if (t) {
+    document.documentElement.dataset.theme = t.dataset.themeBtn;
+    document.querySelectorAll("[data-theme-btn]").forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
+    return;
+  }
+  const s = e.target.closest("[data-screen]");
+  if (s) {
+    S.mobile = s.dataset.screen === "mobile";
+    document.querySelectorAll("[data-screen]").forEach((x) => x.setAttribute("aria-pressed", String(x === s)));
+    render();
+  }
+});
+render();
+}
+</script>
+</body>
+</html>

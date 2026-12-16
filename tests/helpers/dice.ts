@@ -1,6 +1,9 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 
-/** Bascule « Dés : Carnet | Vrais dés » en haut du lanceur (lot 63, annexe 63.1). */
-export const diceSwitch = () => within(screen.getByRole("group", { name: "Dés" }));
-export const diceButton = (name: "Carnet" | "Vrais dés") => diceSwitch().getByRole("button", { name });
-export const chooseDice = (name: "Carnet" | "Vrais dés") => fireEvent.click(diceButton(name));
+/** Bouton « Dés du Carnet » en haut du lanceur : allumé (aria-pressed) = le Carnet lance, éteint = vrais dés (lot 67, annexe 67.2). */
+export const diceButton = () => screen.getByRole("button", { name: "Dés du Carnet" });
+/** Choisit qui lance : un clic seulement si le bouton n'est pas déjà dans l'état voulu. */
+export const chooseDice = (name: "Carnet" | "Vrais dés") => {
+  const button = diceButton();
+  if ((button.getAttribute("aria-pressed") === "true") !== (name === "Carnet")) fireEvent.click(button);
+};
