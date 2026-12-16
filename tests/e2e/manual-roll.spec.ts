@@ -16,9 +16,9 @@ async function skirmish(page: Page) {
 }
 
 const sheet = (page: Page) => page.getByRole("dialog", { name: "Lanceur de dés" });
-/** Bascule « Dés : Carnet | Vrais dés » du lanceur ouvert (annexe 63.1). */
-const diceSwitch = (page: Page) => sheet(page).getByRole("group", { name: "Dés", exact: true });
-const realDice = (page: Page) => diceSwitch(page).getByRole("button", { name: "Vrais dés" }).click();
+/** Bouton « Dés du Carnet » du lanceur ouvert : éteint = vrais dés (annexes 63.1, 67.2). */
+const diceButton = (page: Page) => sheet(page).getByRole("button", { name: "Dés du Carnet" });
+const realDice = (page: Page) => diceButton(page).click();
 
 async function note(page: Page, total: number) {
   await sheet(page).getByRole("spinbutton", { name: "Total obtenu aux dés" }).fill(String(total));
@@ -32,13 +32,16 @@ for (const width of [360, 390]) {
     test("champ et bouton sur une ligne, 44 px ; résultat visible dans la feuille du bas", async ({ page }) => {
       await skirmish(page);
       await page.getByRole("button", { name: /^Attaque · Katana/ }).click();
-      // D5 (annexe 63.3) : bascule visible dans la feuille du bas, cibles de 36 px au moins.
-      for (const name of ["Carnet", "Vrais dés"]) {
-        const box = (await diceSwitch(page).getByRole("button", { name }).boundingBox())!;
-        expect(box.height).toBeGreaterThanOrEqual(36);
-      }
+      // D5 (annexes 63.3, 67.3) : bouton visible dans la feuille du bas, 36 px au moins.
+      expect((await diceButton(page).boundingBox())!.height).toBeGreaterThanOrEqual(36);
+      // B1 (annexe 67.3) : contexte et bouton sur la même ligne, sans défilement horizontal.
+      const ctx = (await sheet(page).locator(".rhead > .label").boundingBox())!;
+      const dice = (await diceButton(page).boundingBox())!;
+      expect(Math.abs(ctx.y + ctx.height / 2 - (dice.y + dice.height / 2))).toBeLessThanOrEqual(2);
+      expect(dice.x).toBeGreaterThanOrEqual(ctx.x + ctx.width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await realDice(page);
-      await expect(diceSwitch(page).getByRole("button", { name: "Vrais dés" })).toHaveAttribute("aria-pressed", "true");
+      await expect(diceButton(page)).toHaveAttribute("aria-pressed", "false");
       const field = sheet(page).getByRole("spinbutton", { name: "Total obtenu aux dés" });
       const button = sheet(page).getByRole("button", { name: "Noter le résultat" });
       await field.scrollIntoViewIfNeeded();

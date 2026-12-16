@@ -15,3 +15,19 @@ export function ResetIcon() {
     </svg>
   );
 }
+
+/** Dé à six faces (face 5) du bouton « Dés du Carnet » (lot 67, annexe 67.2). */
+export function D6Icon() {
+  return (
+    <svg className="d6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <g fill="currentColor">
+        <circle cx="8.3" cy="8.3" r="1.6" />
+        <circle cx="15.7" cy="8.3" r="1.6" />
+        <circle cx="12" cy="12" r="1.6" />
+        <circle cx="8.3" cy="15.7" r="1.6" />
+        <circle cx="15.7" cy="15.7" r="1.6" />
+      </g>
+    </svg>
+  );
+}

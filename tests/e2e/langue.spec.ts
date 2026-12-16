@@ -1,4 +1,4 @@
-/** Bascule de langue FR | EN à part des actions de l'en-tête (annexe 58) : L5 bureau, L6 mobile, L7 clavier. */
+/** Bascule de langue FR | EN à part des actions de l'en-tête (annexe 58), onglets en creux (annexe 67) : L5 bureau, L6 mobile, L7 clavier. */
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -62,7 +62,8 @@ for (const width of [360, 390]) {
       expect(Math.round(lang.height)).toBe(40);
       expect(Math.round(lang.x + lang.width)).toBe(Math.round(right));
       expect(lang.x).toBeGreaterThanOrEqual(resources.x + resources.width);
-      await expect(langSwitch(page).locator(".globe")).toBeHidden();
+      // B2 (annexe 67.3) : plus d'icône globe.
+      await expect(page.locator("header.top .globe, header.top .lang-switch svg")).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     });
   });

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { clanAccent, schoolRankOf } from "@carnet/core";
 import { SHOW_WOUND_MULTIPLIER, WOUND_MULTIPLIERS } from "../../rules/l5r4e";
 import { useStore } from "../store";
@@ -77,9 +77,10 @@ export function Header() {
             <button type="button" aria-pressed={ui.view === "stats"} onClick={() => dispatch({ type: "view", view: "stats" })}>{t.nav.stats}</button>
           </div>
         )}
-        {/* Bascule de langue, à part des actions (lot 58, annexe 58). La langue active ne se réenregistre pas. */}
-        <div className="lang-switch" role="group" aria-label={t.header.language.group}>
-          <svg className="globe" viewBox="0 0 24 24" aria-hidden="true">{ICONS.globe}</svg>
+        {/* Bascule de langue, à part des actions (lot 58, annexe 58). La langue active ne se réenregistre pas.
+            Onglets en creux : --i place le repère sous la langue active (annexe 67.1). */}
+        <div className="lang-switch" role="group" aria-label={t.header.language.group}
+          style={{ "--i": LOCALES.indexOf(locale) } as CSSProperties}>
           {LOCALES.map((l) => (
             <button key={l} type="button" lang={l} aria-pressed={locale === l} aria-label={t.header.language.names[l]}
               onClick={() => { if (l !== locale) setLocale(l); }}>{l.toUpperCase()}</button>
@@ -99,12 +100,6 @@ const ICONS = {
     <>
       <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
       <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
-    </>
-  ),
-  globe: (
-    <>
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" strokeWidth="1.6" />
     </>
   ),
   wounds: <path d="M12 3.5c3.2 4.2 6 7.4 6 10.6a6 6 0 0 1-12 0c0-3.2 2.8-6.4 6-10.6z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />,
