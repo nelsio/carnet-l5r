@@ -321,7 +321,7 @@ Choosing an action opens the **roller** (a panel that slides up from the bottom 
   <img src="img/guide/en/06-lanceur.png" alt="Dice roller after a successful Attack · Katana, settings taken from the last roll, roll bar with the button to the damage, nine areas marked with a seal" width="304">
 </picture>
 
-- **一** (1) **Carnet dice**: who rolls the dice, the Carnet or you (see below).
+- **一** (1) **Carnet dice**: who rolls the dice, the Carnet or you; the hint next to it says which (see below).
 - **二** (2) **last roll · Reset**: settings taken from this action's last roll, and the button that clears them (see below).
 - **三** (3) **Pool**: `5k3` = roll 5 dice, keep 3.
 - **四** (4) **Success**: your odds of success against the final TN.
@@ -339,7 +339,7 @@ The roller also gives **Min · Avg. · Max**, the Void Point, and, under **More 
 
 **From one roll to the next.** The Carnet keeps the settings of each action's last roll (Raises, maneuvers, bonuses, TN): the **last roll** tag shows it. The target's Armor TN is shared by all your attacks. Void Points are never carried over. **Reset** clears the action, target TN included.
 
-**The tool's dice or real dice?** By default, the tool rolls the dice: **Roll** button, result and history. The **Carnet dice** button, at the top of the roller, chooses who rolls: on, the Carnet rolls for you; off, you roll real dice and record the total (the **Roll** button goes away). The choice is remembered and applies to every roll. With your own dice, when the score matters for what comes next (Initiative, attacks, Full Defense), enter your **Total** in the roller's bar then **Record** (above it, **Your roll with real dice** says what it will be used for): the Carnet shows your Initiative, adds Full Defense to your Armor TN and pre-fills damage (Increased Damage, Feint), as if it had rolled. The total is the one from the “roll by hand” line, bonus included.
+**The tool's dice or real dice?** By default, the tool rolls the dice: **Roll** button, result and history. The **Carnet dice** button, just above **Roll**, chooses who rolls: on, the Carnet rolls for you; off, you roll real dice and record the total (the **Roll** button goes away). The choice is remembered and applies to every roll. With your own dice, when the score matters for what comes next (Initiative, attacks, Full Defense), enter your **Total** in the roller's bar then **Record** (above it, **Your roll with real dice** says what it will be used for): the Carnet shows your Initiative, adds Full Defense to your Armor TN and pre-fills damage (Increased Damage, Feint), as if it had rolled. The total is the one from the “roll by hand” line, bonus included.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/en/sombre/06b-vrais-des.png">

@@ -6,6 +6,17 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [2.38.2] - 2026-12-16
+
+### Modifié
+- Le bouton Dés du Carnet passe juste au-dessus de Lancer, avec une ligne qui dit qui lance ; son fond suit celui du lanceur en thème sombre.
+
+### Technique
+- Tests : bouton dans le pied de jet, aligné à droite au-dessus de Lancer et de Noter (360, 390 et 1280 px), aide selon l'état, focus gardé après le clic, contrastes sur le fond de page.
+
+### Documentation
+- Guide : place du bouton Dés du Carnet ; captures du lanceur, de l'assistant et du README mises à jour.
+
 ## [2.38.1] - 2026-12-16
 
 ### Modifié

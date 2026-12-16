@@ -6,7 +6,7 @@ Fait foi :
 - pour l'UX, le rendu et la version mobile : le prototype validé `reference/prototype.html` ;
 - pour l'architecture, les données et les règles : ce document et le dossier `spec/` qu'il indexe.
 
-**État actuel :** version **v2.38.1**, lot 67 : bascules redessinées. **FR | EN** prend le dessin des onglets (rail creusé, langue active en relief, sans globe) ; le choix des dés devient un bouton **Dés du Carnet**, allumé quand le Carnet lance, sur la ligne du contexte (annexe 67).
+**État actuel :** version **v2.38.2**, lot 68 : le bouton **Dés du Carnet** passe dans le pied de jet, juste au-dessus de **Lancer** (ou de **Noter**), avec une aide qui dit qui lance ; son fond suit le fond de page en thème sombre (annexe 68).
 
 ---
 
@@ -75,6 +75,7 @@ Fait foi :
 | 65 | Pied de jet fixe, sans défilement | 65 | v2.37.0 | [`65-pied-de-jet.md`](spec/annexes/65-pied-de-jet.md) |
 | 66 | Moins de choix à l'écran : Plus d'options, compteurs −/+, Augm. gratuites sur les attaques | 66 | v2.38.0 | [`66-moins-de-choix.md`](spec/annexes/66-moins-de-choix.md) |
 | 67 | Bascules FR \| EN et Dés du Carnet redessinées | 67 | v2.38.1 | [`67-bascules.md`](spec/annexes/67-bascules.md) |
+| 68 | Bouton Dés du Carnet au-dessus de Lancer | 68 | v2.38.2 | [`68-place-des.md`](spec/annexes/68-place-des.md) |
 
 ## Lire pour un lot
 

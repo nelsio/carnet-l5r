@@ -134,16 +134,23 @@ describe("Contrastes (annexe I.1.11)", () => {
   it.each(ALL_CLANS)("L8 : %s : onglet actif sur mobile (encre sur accent pâle) ≥ 4,5:1, deux thèmes (annexe 58)", (_label, c) => {
     for (const t of THEMES) expect(contrast(token("--ink", t, c), token("--accent-pale", t, c)), `${t} ink / accent-pale`).toBeGreaterThanOrEqual(4.5);
   });
-  it.each(ALL_CLANS)("B3 : %s : bascule FR | EN et bouton Dés du Carnet sur le rail --sunk, deux thèmes (annexe 67.3)", (_label, c) => {
+  it.each(ALL_CLANS)("B3 : %s : bascule FR | EN sur le rail --sunk, deux thèmes (annexe 67.3)", (_label, c) => {
     for (const t of THEMES) {
       const sunk = token("--sunk", t, c);
-      // Texte des deux bascules : langue active, inactive, libellé du bouton allumé ou éteint.
+      // Langue active et inactive.
       for (const fg of ["--ink", "--muted"]) expect(contrast(token(fg, t, c), sunk), `${t} ${fg} / sunk`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+  it.each(ALL_CLANS)("B3 : %s : bouton Dés du Carnet sur le fond de page --bg, deux thèmes (annexes 67.3, 68.4)", (_label, c) => {
+    for (const t of THEMES) {
+      const bg = token("--bg", t, c);
+      // Libellé du bouton allumé ou éteint, aide « qui lance » à côté.
+      for (const fg of ["--ink", "--muted"]) expect(contrast(token(fg, t, c), bg), `${t} ${fg} / bg`).toBeGreaterThanOrEqual(4.5);
       // Éléments non textuels : dé allumé, piste de l'interrupteur allumée et éteinte.
-      expect(contrast(token("--accent-ink", t, c), sunk), `${t} accent-ink / sunk`).toBeGreaterThanOrEqual(3);
-      expect(contrast(token("--accent-fill", t, c), sunk), `${t} accent-fill / sunk`).toBeGreaterThanOrEqual(3);
-      // Piste éteinte : 55 % d'encre (45 % du prototype : 2,7:1 en clair, annexe 67.3).
-      expect(contrast(mixOklab(token("--ink", t, c), 0.55, sunk), sunk), `${t} piste éteinte / sunk`).toBeGreaterThanOrEqual(3);
+      expect(contrast(token("--accent-ink", t, c), bg), `${t} accent-ink / bg`).toBeGreaterThanOrEqual(3);
+      expect(contrast(token("--accent-fill", t, c), bg), `${t} accent-fill / bg`).toBeGreaterThanOrEqual(3);
+      // Piste éteinte : 55 % d'encre, comme au lot 67 (45 % de la note du lot 68 : moins de 3:1, annexe 68.2).
+      expect(contrast(mixOklab(token("--ink", t, c), 0.55, bg), bg), `${t} piste éteinte / bg`).toBeGreaterThanOrEqual(3);
     }
   });
   it.each(THEMES)("E8 : %s : pied de jet (surface sur bureau, surface-2 sur mobile) : encre, texte secondaire, verdicts ≥ 4,5:1 ; dé explosé ≥ 3:1 (annexe 65.5)", (t) => {
