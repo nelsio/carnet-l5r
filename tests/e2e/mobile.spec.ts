@@ -161,7 +161,9 @@ test("M5 : après un lancer, le résultat est visible et le panneau reste ouvert
   await panel(page).evaluate((el) => { el.scrollTop = el.scrollHeight; });
   const before = await scrollTop();
   expect(before).toBeGreaterThan(0);
-  await panel(page).getByRole("button", { name: "Ajouter Augmentation des dégâts" }).click();
+  // Clic envoyé à l'élément : tout en bas, le pied plus haut du lot 68 pousse ce bouton hors de la feuille sur iPhone 13,
+  // et `click()` ferait défiler la feuille lui-même pour l'atteindre, ce qui fausserait la mesure (annexe 68.4).
+  await panel(page).getByRole("button", { name: "Ajouter Augmentation des dégâts" }).dispatchEvent("click");
   expect(await scrollTop()).toBe(before);
 });
 

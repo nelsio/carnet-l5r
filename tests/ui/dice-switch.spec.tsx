@@ -1,6 +1,7 @@
 /**
  * Lot 63, v2.35.0 (annexe 63.3) : choix des dés en haut du lanceur, plus dans l'en-tête.
  * Lot 67, v2.38.1 (annexe 67.3) : un seul bouton « Dés du Carnet », allumé quand le Carnet lance.
+ * Lot 68, v2.38.2 (annexe 68.4) : le bouton passe dans le pied de jet, au-dessus de Lancer, avec une aide visible.
  */
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
@@ -28,18 +29,46 @@ const toAttack = () => {
   click(/^Attaque · Katana/);
 };
 
-describe("Bouton Dés du Carnet dans le lanceur (annexes 63.1, 67.2)", () => {
-  it("D1 : visible dans le lanceur, allumé par défaut, dé à six faces, libellé fixe", async () => {
+const bar = () => within(screen.getByTestId("rollbar"));
+
+describe("Bouton Dés du Carnet dans le pied de jet (annexes 67.2, 68.1)", () => {
+  it("D1 : dans le pied, allumé par défaut, dé à six faces, libellé fixe ; P2 : plus rien à côté de « Escarmouche »", async () => {
     await renderApp();
     click(VIEW.aid);
     click("Combat");
-    const button = roller().getByRole("button", { name: "Dés du Carnet" });
-    expect(button).toHaveAttribute("aria-pressed", "true");
-    expect(button).toHaveAttribute("title", "Le Carnet lance les dés");
-    expect(button.querySelector("svg.d6")).not.toBeNull();
     click(/^Attaque · Katana/);
-    expect(roller().getByText("Escarmouche")).toBeInTheDocument();
-    expect(diceButton()).toHaveAttribute("aria-pressed", "true");
+    const button = bar().getByRole("button", { name: "Dés du Carnet" });
+    expect(button).toHaveAttribute("aria-pressed", "true");
+    expect(button).not.toHaveAttribute("title");
+    expect(button.querySelector("svg.d6")).not.toBeNull();
+    const head = document.querySelector(".rhead") as HTMLElement;
+    expect(within(head).getByText("Escarmouche")).toBeInTheDocument();
+    expect(within(head).queryByRole("button")).toBeNull();
+  });
+
+  it("P3 : l'aide dit qui lance et suit l'état ; vrais dés sans suite : rien à noter", async () => {
+    await renderApp();
+    toAttack();
+    expect(bar().getByText("Le Carnet lance pour toi")).toHaveClass("rb-who");
+    fireEvent.click(diceButton());
+    expect(bar().getByText("Tu lances aux vrais dés, note le total")).toHaveClass("rb-who");
+    expect(bar().queryByText("Le Carnet lance pour toi")).toBeNull();
+    click("Enquête");
+    click(/^Remarquer un détail/);
+    expect(bar().getByText("Tu lances aux vrais dés", { selector: ".rb-who" })).toBeInTheDocument();
+    expect(bar().getByText(/le Carnet n'a pas besoin du total\.$/)).toBeInTheDocument();
+  });
+
+  it("P5 : le focus reste sur le bouton après le clic, dans les deux sens", async () => {
+    await renderApp();
+    toAttack();
+    diceButton().focus();
+    fireEvent.click(diceButton());
+    expect(diceButton()).toHaveFocus();
+    expect(bar().getByRole("button", { name: "Noter le résultat" })).toBeInTheDocument();
+    fireEvent.click(diceButton());
+    expect(diceButton()).toHaveFocus();
+    expect(bar().getByRole("button", { name: "Lancer 5g3" })).toBeInTheDocument();
   });
 
   it("D2 : un clic l'éteint → bloc « Ton jet aux vrais dés », plus de bouton Lancer ; un second clic le rallume", async () => {
@@ -48,7 +77,6 @@ describe("Bouton Dés du Carnet dans le lanceur (annexes 63.1, 67.2)", () => {
     expect(roller().getByRole("button", { name: "Lancer 5g3" })).toBeInTheDocument();
     fireEvent.click(diceButton());
     expect(diceButton()).toHaveAttribute("aria-pressed", "false");
-    expect(diceButton()).toHaveAttribute("title", "Tu lances aux vrais dés");
     expect(diceButton()).toHaveTextContent(/^Dés du Carnet$/);
     expect(roller().getByRole("group", { name: "Ton jet aux vrais dés" })).toBeInTheDocument();
     expect(roller().queryByRole("button", { name: /^Lancer/ })).toBeNull();
@@ -66,7 +94,7 @@ describe("Bouton Dés du Carnet dans le lanceur (annexes 63.1, 67.2)", () => {
     view.unmount();
     render(<App storage={storage} rng={() => 5} />);
     await screen.findByRole("heading", { level: 1, name: /Kakita/ });
-    click(VIEW.aid);
+    toAttack();
     expect(diceButton()).toHaveAttribute("aria-pressed", "false");
   });
 
@@ -77,19 +105,21 @@ describe("Bouton Dés du Carnet dans le lanceur (annexes 63.1, 67.2)", () => {
   });
 });
 
-describe("En anglais (annexes 63.2, 67.2)", () => {
-  it("D6 : « Carnet dice »", async () => {
+describe("En anglais (annexes 63.2, 67.2, 68.3)", () => {
+  it("D6 : « Carnet dice », aide visible dans le pied", async () => {
     const storage = memoryStorage();
     await storage.library.put({ id: "kakita", character: structuredClone(kakita) as Character, mode: "edit", updatedAt: "2026-11-28T10:00:00.000Z" });
     renderLocale(<App storage={storage} rng={() => 5} />, { locale: "en" });
     await screen.findByRole("heading", { level: 1, name: /Kakita/ });
     act(() => fireEvent.click(screen.getByRole("button", { name: "L5R Assistant" })));
-    const button = screen.getByRole("button", { name: "Carnet dice" });
+    act(() => fireEvent.click(screen.getByRole("button", { name: "Combat" })));
+    act(() => fireEvent.click(screen.getByRole("button", { name: /^Attack · Katana/ })));
+    const button = bar().getByRole("button", { name: "Carnet dice" });
     expect(button).toHaveAttribute("aria-pressed", "true");
-    expect(button).toHaveAttribute("title", "The Carnet rolls the dice");
+    expect(bar().getByText("The Carnet rolls for you")).toBeInTheDocument();
     act(() => fireEvent.click(button));
     expect(button).toHaveAttribute("aria-pressed", "false");
-    expect(button).toHaveAttribute("title", "You roll real dice");
+    expect(bar().getByText("You roll real dice, enter the total")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Dice roller/ })).toBeNull();
   });
 });

@@ -397,7 +397,7 @@ export const fr = {
       reset: "Réinitialiser",
       resetLabel: (action: string) => `Réinitialiser les réglages de ${action}`,
     },
-    diceSource: { label: "Dés du Carnet", onHint: "Le Carnet lance les dés", offHint: "Tu lances aux vrais dés" },
+    diceSource: { label: "Dés du Carnet", onHint: "Le Carnet lance pour toi", offHint: "Tu lances aux vrais dés, note le total", offHintFree: "Tu lances aux vrais dés" },
     /** Pied de jet fixe en bas du lanceur : ND final, Lancer ou Total, résultat, enchaînements (lot 65, annexe 65.1). */
     bar: {
       tn: "ND final",

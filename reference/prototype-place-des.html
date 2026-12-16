@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnet · Place du bouton Dés du Carnet</title>
+<meta name="claude:search" content="Prototype de trois emplacements pour le bouton Dés du Carnet dans le pied du lanceur de dés d'une application de jeu de rôle, au-dessus du bouton Lancer. Chaque maquette est cliquable : l'interrupteur bascule entre Lancer et la saisie du total aux vrais dés, en bureau ou mobile, thème clair ou sombre, à côté de la place actuelle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Jetons repris de src/ui/styles.css (v2.38), clan Grue pour l'exemple. */
+:root{color-scheme:light;--bg:#ece6d8;--surface:#f7f3ea;--surface-2:#fdfbf6;--sunk:#e0d9c8;--ink:#2a261f;
+  --muted:color-mix(in oklab,var(--ink) 70%,var(--surface));--line:color-mix(in oklab,var(--ink) 18%,transparent);
+  --accent:#2f7fb5;--accent-ink:#345f7d;--accent-fill:var(--accent-ink);--accent-pale:color-mix(in oklab,var(--accent) 16%,var(--surface));--on-accent:#fff;
+  --ok:#276b2b;--danger:#b3261e;
+  --f-display:"Shippori Mincho B1",serif;--f-body:"Zen Kaku Gothic New",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=dark]{color-scheme:dark;--bg:#26252a;--surface:#302f33;--surface-2:#3a393e;--sunk:#1c1e21;--ink:#e7e5e0;
+  --accent:#8cc4ea;--accent-ink:#9fcbe8;--accent-fill:var(--accent);--on-accent:var(--bg);--ok:#7fcb93;--danger:#f2867e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);padding:0 16px 48px;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.pbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;max-width:1240px;margin:16px auto 8px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.pbar h1{font:800 19px/1.2 var(--f-display);margin:0 10px 0 0}
+.seg{display:inline-flex;gap:4px;align-items:center}
+.seg>span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;min-height:34px;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lede{max-width:1240px;margin:0 auto 16px;font-size:14px;color:var(--muted)}
+.lede b{color:var(--ink)}
+</style>
+<div class="pbar">
+  <h1>Bouton Dés du Carnet au-dessus de Lancer : 3 propositions</h1>
+  <div class="seg" role="group" aria-label="Thème"><span>Thème</span><button type="button" data-theme-btn="light" aria-pressed="true">Clair</button><button type="button" data-theme-btn="dark" aria-pressed="false">Sombre</button></div>
+  <div class="seg" role="group" aria-label="Écran"><span>Écran</span><button type="button" data-screen="desk" aria-pressed="true">Bureau</button><button type="button" data-screen="mobile" aria-pressed="false">Mobile 390</button></div>
+</div>
+<p class="lede"><b>Le défaut</b> : en haut du lanceur, à côté de « Escarmouche », le bouton est loin du geste qu'il change (Lancer ou Total + Noter, dans le pied). Les trois propositions le placent <b>dans le pied fixe, juste au-dessus de Lancer</b>, avec le dessin du lot 67 (dé à six faces, interrupteur). Clique l'interrupteur, puis Lancer ou Noter. Kakita Haruto, clan Grue, exemple.</p>
+
+<style>
+.props{max-width:1240px;margin:0 auto;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.prop{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start}
+.prop.cur{border-style:dashed;opacity:.92}
+.prop h2{font:800 19px/1.2 var(--f-display);margin:0;display:flex;align-items:center;gap:8px}
+.prop h2 .k{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--accent-pale);color:var(--accent-ink);font-size:16px}
+.prop .why{margin:0;font-size:13.5px;color:var(--muted)}
+.prop .why b,.prop ul b{color:var(--ink)}
+.prop ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.stage{background:var(--bg);border-radius:10px;padding:14px;margin-inline:auto;width:100%}
+.mobile .stage{max-width:358px;padding:10px}
+/* Maquette du lanceur */
+.roll{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px 0;overflow:hidden}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px}
+.roll h3{font:800 18px/1.2 var(--f-display);margin:6px 0 4px}
+.pool{font:700 32px/1 var(--f-mono);color:var(--accent-ink)}
+.pool small{font:500 12.5px var(--f-body);color:var(--muted);margin-left:8px}
+.statline{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.statline span{background:var(--bg);border-radius:6px;padding:3px 8px;font-size:12.5px;color:var(--muted)}
+.statline b{font-family:var(--f-mono);color:var(--ink)}
+.statline .ch{background:var(--accent-pale)}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12.5px}
+.mini span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.mini span.on{border-color:var(--accent);background:var(--accent-pale);color:var(--ink)}
+.uses{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--accent-ink)}
+/* Pied de jet (lot 65) */
+.rollbar{margin:12px -14px 0;padding:10px 14px 12px;background:var(--surface);border-top:1px solid var(--line);display:grid;gap:8px}
+.mobile .rollbar{background:var(--surface-2)}
+.rb-main{display:flex;align-items:center;gap:10px}
+.rb-tn{display:grid;line-height:1.1;flex:none;min-width:58px}
+.rb-tn .label{font-size:10px}
+.rb-tn b{font:700 22px/1.1 var(--f-mono)}
+.btn{border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:7px;font-weight:700}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.accent{background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent-fill)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.rb-go{flex:1;min-height:46px;font-size:15px;width:100%}
+.rb-manual{flex:1;display:flex;gap:8px;align-items:center}
+.rb-manual input{flex:1 1 70px;min-height:46px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);font:700 18px var(--f-mono);text-align:center}
+.rb-manual input::placeholder{font:500 14px var(--f-body);color:var(--muted)}
+.rb-manual .btn{min-height:46px;white-space:nowrap}
+.rb-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.verdict{font:800 19px/1.15 var(--f-display)}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--danger)}
+.verdict .mono{font:700 14px var(--f-mono)}
+.mobile .rb-go,.mobile .rb-manual input,.mobile .rb-manual .btn{min-height:48px}
+
+/* Bouton Dés du Carnet (lot 67, dessin inchangé) */
+.dicebtn{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:30px;border:0;border-radius:999px;background:var(--bg);
+  padding:3px 4px 3px 10px;font:700 12.5px/1 var(--f-body);color:var(--muted);white-space:nowrap}
+.d6{width:17px;height:17px;flex:none}
+.knob{position:relative;flex:none;width:30px;height:20px;border-radius:999px;background:color-mix(in oklab,var(--ink) 45%,var(--bg));transition:background .18s}
+.knob::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px var(--line);transition:translate .18s}
+[aria-pressed=true] .knob{background:var(--accent-fill)}
+[aria-pressed=true] .knob::after{translate:10px 0}
+[aria-pressed=true]>.d6{color:var(--accent-ink)}
+.dicebtn[aria-pressed=true]{color:var(--ink)}
+.mobile .dicebtn{min-height:38px}
+
+/* A · Ligne au-dessus, calée sur le bord droit de Lancer */
+.rb-top{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.rb-top .hint{font-size:12px;color:var(--muted);margin-right:auto}
+
+/* B · Bandeau pleine largeur avec l'état écrit */
+.dicebar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:42px;border:0;border-radius:8px;background:var(--bg);padding:6px 8px 6px 12px;text-align:left;color:var(--muted)}
+.dicebar .d6{width:20px;height:20px}
+.dicebar b{display:block;font-size:13px;line-height:1.2}
+.dicebar small{display:block;font-size:12px;line-height:1.3}
+.dicebar[aria-pressed=true]{color:var(--ink)}
+.dicebar[aria-pressed=true] small{color:var(--muted)}
+.mobile .dicebar{min-height:48px}
+
+/* C · Languette posée sur le bouton */
+.rb-col{flex:1;display:grid}
+.dicetab{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:30px;border:0;border-radius:8px 8px 0 0;background:var(--bg);padding:4px 6px 3px 10px;font:700 12.5px/1 var(--f-body);color:var(--muted);white-space:nowrap}
+.dicetab[aria-pressed=true]{color:var(--ink)}
+.rb-col .rb-go{border-top-left-radius:0}
+.rb-col .rb-manual{background:var(--bg);border-radius:0 8px 8px 8px;padding:6px}
+.rb-col .rb-manual input,.rb-col .rb-manual .btn{min-height:40px}
+.mobile .dicetab{min-height:36px}
+.mobile .rb-col .rb-manual input,.mobile .rb-col .rb-manual .btn{min-height:44px}
+</style>
+<div class="props" id="props"></div>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const D6 = '<svg class="d6" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><g fill="currentColor"><circle cx="8.3" cy="8.3" r="1.6"/><circle cx="15.7" cy="8.3" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8.3" cy="15.7" r="1.6"/><circle cx="15.7" cy="15.7" r="1.6"/></g></svg>';
+const KNOB = '<span class="knob" aria-hidden="true"></span>';
+const TN = 25;
+const S = { mobile: false, dice: { 0: true, a: true, b: true, c: true }, out: {} };
+
+const PROPS = [
+  { id: "0", k: "今", title: "Actuel (lot 67)", cur: true, why: "Pour comparaison : le bouton est en haut, sur la ligne « Escarmouche », loin du pied.", pts: [] },
+  { id: "a", k: "一", title: "A · Ligne au-dessus",
+    why: "<b>Le même bouton, déplacé</b> : une ligne à lui dans le pied, calé sur le bord droit de Lancer.",
+    pts: ["<b>Le plus simple</b> : aucun nouveau dessin, seule la place change.", "À gauche, une aide courte dit qui lance (« Le Carnet lance » / « Tu lances, note le total »).", "Coût : environ 38 px de plus dans le pied (46 sur mobile)."] },
+  { id: "b", k: "二", title: "B · Bandeau pleine largeur",
+    why: "<b>Une barre sur toute la largeur</b> au-dessus de Lancer, avec l'état écrit en clair sous « Dés du Carnet ».",
+    pts: ["<b>Le plus lisible</b> : on lit ce que fait le Carnet sans deviner l'interrupteur.", "<b>Grande cible</b> au doigt sur mobile (toute la largeur, 48 px).", "Coût : le plus haut des trois, environ 50 px de plus."] },
+  { id: "c", k: "三", title: "C · Languette sur le bouton",
+    why: "<b>Une languette collée sur le haut de Lancer</b>, comme un onglet de classeur : le réglage fait corps avec le geste.",
+    pts: ["<b>Le lien le plus fort</b> : on voit que l'interrupteur change ce bouton-là.", "<b>Le plus compact</b> : 30 px de plus, le ND final reste à gauche, à sa place.", "En vrais dés, la languette coiffe le bloc Total + Noter, posé sur le même fond creusé."] },
+];
+
+const hint = (on) => on ? "Le Carnet lance pour toi" : "Tu lances aux vrais dés, note le total";
+const btn = (p, cls, inner) => `<button type="button" class="${cls}" aria-pressed="${S.dice[p.id]}" title="${hint(S.dice[p.id])}" data-toggle="${p.id}">${inner}</button>`;
+const dicebtn = (p) => btn(p, "dicebtn", `${D6}<span>Dés du Carnet</span>${KNOB}`);
+
+function action(p) {
+  return S.dice[p.id]
+    ? `<button type="button" class="btn primary rb-go" data-roll="${p.id}">Lancer 5g3</button>`
+    : `<div class="rb-manual"><input type="number" inputmode="numeric" min="0" placeholder="Total" aria-label="Total obtenu aux dés" id="tot-${p.id}" data-total="${p.id}"><button type="button" class="btn accent" data-note="${p.id}" aria-label="Noter le résultat" disabled>Noter</button></div>`;
+}
+function out(p) {
+  const o = S.out[p.id]; if (!o) return "";
+  const ok = o.t >= TN, d = o.t - TN;
+  return `<div class="rb-out" aria-live="polite"><span class="verdict ${ok ? "ok" : "ko"}">${ok ? "Réussite" : "Échec"} <span class="mono">${o.t} / ${TN} (${d >= 0 ? "+" : ""}${d})</span></span>${o.manual ? "<span>saisi à la main</span>" : ""}${ok ? "<span>+1g0 pré-rempli sur Dégâts · Katana.</span>" : ""}</div>`;
+}
+function bar(p) {
+  const tn = `<div class="rb-tn"><span class="label">ND final</span><b>${TN}</b></div>`;
+  if (p.id === "a") return `<div class="rb-top"><span class="hint">${hint(S.dice.a)}</span>${dicebtn(p)}</div><div class="rb-main">${tn}${action(p)}</div>`;
+  if (p.id === "b") return `${btn(p, "dicebar", `${D6}<span><b>Dés du Carnet</b><small>${hint(S.dice.b)}</small></span>${KNOB}`)}<div class="rb-main">${tn}${action(p)}</div>`;
+  if (p.id === "c") return `<div class="rb-main">${tn}<div class="rb-col">${btn(p, "dicetab", `${D6}<span>Dés du Carnet</span>${KNOB}`)}${action(p)}</div></div>`;
+  return `<div class="rb-main">${tn}${action(p)}</div>`;
+}
+function card(p) {
+  const on = S.dice[p.id];
+  return `<article class="prop${p.cur ? " cur" : ""}">
+    <h2><span class="k">${p.k}</span>${p.title}</h2>
+    <p class="why">${p.why}</p>
+    <div class="stage"><div class="roll">
+      <div class="rhead"><span class="label">Escarmouche</span>${p.id === "0" ? dicebtn(p) : ""}</div>
+      <h3>Attaque · Katana</h3>
+      <div class="pool">5g3<small>Kenjutsu 2 + Agilité 3</small></div>
+      ${on ? `<div class="statline"><span>Min <b>3</b></span><span>Moy. <b>26</b></span><span>Max <b>30+</b></span><span class="ch">Réussite <b>54 %</b></span></div>` : ""}
+      <div class="mini"><span>ND d'armure cible 20</span><span class="on">Augmentation des dégâts 1</span></div>
+      ${on ? "" : `<ul class="uses"><li>Réussite ou échec contre le ND final (25).</li><li>Si l'attaque touche : +1g0 pré-remplis sur Dégâts · Katana.</li></ul>`}
+      <div class="rollbar">${bar(p)}${out(p)}</div>
+    </div></div>
+    ${p.pts.length ? `<ul>${p.pts.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
+  </article>`;
+}
+function render(focus) {
+  document.body.classList.toggle("mobile", S.mobile);
+  $("#props").innerHTML = PROPS.map(card).join("");
+  if (focus) document.querySelector(focus)?.focus();
+}
+function roll5g3() {
+  const d = Array.from({ length: 5 }, () => { let t = 0, v; do { v = 1 + Math.floor(Math.random() * 10); t += v; } while (v === 10); return t; });
+  return d.sort((x, y) => y - x).slice(0, 3).reduce((a, b) => a + b, 0);
+}
+function note(id) {
+  const i = document.getElementById("tot-" + id);
+  if (!i || i.value === "") return;
+  S.out[id] = { t: Math.max(0, Math.trunc(Number(i.value))), manual: true };
+  render(`#tot-${id}`);
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-toggle]");
+  if (t) { const id = t.dataset.toggle; S.dice[id] = !S.dice[id]; S.out[id] = null; render(`[data-toggle="${id}"]`); return; }
+  const r = e.target.closest("[data-roll]");
+  if (r) { S.out[r.dataset.roll] = { t: roll5g3() }; render(`[data-roll="${r.dataset.roll}"]`); return; }
+  const n = e.target.closest("[data-note]");
+  if (n) { note(n.dataset.note); return; }
+  const th = e.target.closest("[data-theme-btn]");
+  if (th) {
+    document.documentElement.dataset.theme = th.dataset.themeBtn;
+    document.querySelectorAll("[data-theme-btn]").forEach((x) => x.setAttribute("aria-pressed", String(x === th)));
+    return;
+  }
+  const s = e.target.closest("[data-screen]");
+  if (s) {
+    S.mobile = s.dataset.screen === "mobile";
+    document.querySelectorAll("[data-screen]").forEach((x) => x.setAttribute("aria-pressed", String(x === s)));
+    render();
+  }
+});
+document.addEventListener("input", (e) => {
+  const id = e.target.dataset?.total; if (!id) return;
+  const b = document.querySelector(`[data-note="${id}"]`); if (b) b.disabled = e.target.value === "";
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.dataset?.total) note(e.target.dataset.total); });
+render();
+}
+</script>
+</body>
+</html>

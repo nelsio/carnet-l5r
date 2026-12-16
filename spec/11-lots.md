@@ -73,7 +73,8 @@ Chaque lot fait l'objet d'une PR, livrée avec ses tests verts.
 60. **v2.37.0 — pied de jet fixe** (**livrée**, écarts en 65.7) : annexe 65, lot 65. ND final, Lancer ou Total et résultat en bas du lanceur, toujours à l'écran ; lanceur collant sur bureau ; enchaînement vers les dégâts, deuxième attaque en action simple, Fin du round ; plus de défilement automatique.
 61. **v2.38.0 — moins de choix à l'écran** (**livrée**, écarts en 66.7) : annexe 66, lot 66. Sur une attaque, Augm. gratuites remplace Augm. libres et paie les manœuvres ; réglages rares sous Plus d'options, replié et mémorisé, valeurs actives en étiquettes ; compteurs −/+ pour le ND et les augmentations. Fin du handoff des lots 63 à 66.
 62. **v2.38.1 — bascules redessinées** (**livrée**, écarts en 67.5) : annexe 67, lot 67. Bascule FR | EN en onglets en creux, sans globe ; le choix des dés devient un bouton Dés du Carnet, allumé quand le Carnet lance.
-63. **À définir** : journal d'achats en XP (K.6), kata (évalués le 26/10/2026, reportés), voies alternatives et écoles avancées (exclues en D-a), catalogue de sorts hors grimoire du portail (fichier personnel importable, pas dans le dépôt ; le grimoire du portail est lu à la demande depuis la v2.22.0, annexe N), compteurs « N fois par séance » (D-g).
+63. **v2.38.2 — Dés du Carnet au-dessus de Lancer** (**livrée**, écarts en 68.6) : annexe 68, lot 68. Le bouton passe dans le pied de jet, aligné à droite au-dessus de Lancer ou de Noter, avec une aide qui dit qui lance ; fond de page en thème sombre.
+64. **À définir** : journal d'achats en XP (K.6), kata (évalués le 26/10/2026, reportés), voies alternatives et écoles avancées (exclues en D-a), catalogue de sorts hors grimoire du portail (fichier personnel importable, pas dans le dépôt ; le grimoire du portail est lu à la demande depuis la v2.22.0, annexe N), compteurs « N fois par séance » (D-g).
 
 ### Historique des états
 

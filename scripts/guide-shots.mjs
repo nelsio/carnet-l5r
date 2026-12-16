@@ -207,7 +207,8 @@ const SHOTS = [
     marks: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
       return [
-        [1, d.getByRole("button", { name: T.diceButton }), "tl"],
+        // Ligne « qui lance » entière, aide comprise, en tête du pied depuis le lot 68 (annexe 68.5).
+        [1, d.locator(".rb-top"), "tl"],
         [2, d.locator(".rkeep"), "bl"],
         [3, d.locator(".poolbig"), "tr"],
         [4, d.locator(".ch"), "tr"],
@@ -220,12 +221,12 @@ const SHOTS = [
     },
     clip: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
-      return { x: [d], y: [d.locator(".rhead"), d.locator(".rollbar")] };
+      return { x: [d], y: [d.locator(".rtitle"), d.locator(".rollbar")] };
     },
     margin: 16,
   },
   {
-    // Vrais dés : Attaque · Katana, 1 Augmentation des dégâts, total 31 noté aux vrais dés (annexe 62.7) ; bouton Dés du Carnet éteint (annexes 63.4, 67.4).
+    // Vrais dés : Attaque · Katana, 1 Augmentation des dégâts, total 31 noté aux vrais dés (annexe 62.7) ; bouton Dés du Carnet éteint, dans le pied depuis le lot 68 (annexes 63.4, 67.4, 68.5).
     id: "06b-vrais-des", kanji: "賽", viewport: "desktop", display: 304, open: "Bushi",
     steps: async (p) => {
       await skirmish(p);
@@ -241,8 +242,9 @@ const SHOTS = [
     marks: (p) => {
       const d = p.getByRole("dialog", { name: T.rollerDialog });
       return [
-        [1, d.getByRole("spinbutton", { name: T.realTotal }), "tr"],
-        [2, d.getByRole("button", { name: T.realNote }), "tr"],
+        // Le bouton Dés du Carnet est juste au-dessus depuis le lot 68 : marques à l'écart de l'interrupteur (annexe 68.5).
+        [1, d.getByRole("spinbutton", { name: T.realTotal }), "tl"],
+        [2, d.getByRole("button", { name: T.realNote }), "br"],
         [3, d.locator(".mr-use"), "tr"],
         [4, d.locator(".rb-out .verdict"), "bl"],
       ];

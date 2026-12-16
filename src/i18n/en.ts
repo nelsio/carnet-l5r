@@ -380,7 +380,7 @@ export const en: Messages = {
       reset: "Reset",
       resetLabel: (action: string) => `Reset the settings of ${action}`,
     },
-    diceSource: { label: "Carnet dice", onHint: "The Carnet rolls the dice", offHint: "You roll real dice" },
+    diceSource: { label: "Carnet dice", onHint: "The Carnet rolls for you", offHint: "You roll real dice, enter the total", offHintFree: "You roll real dice" },
     bar: {
       tn: "Final TN",
       note: "Record",

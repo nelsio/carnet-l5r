@@ -319,7 +319,7 @@ Choisir une action ouvre le **lanceur** (un panneau qui monte du bas sur mobile)
   <img src="img/guide/06-lanceur.png" alt="Lanceur de dés après une Attaque · Katana réussie, réglages repris du dernier jet, pied de jet avec le bouton vers les dégâts, neuf zones marquées d'un sceau" width="304">
 </picture>
 
-- **一** (1) **Dés du Carnet** : qui lance les dés, le Carnet ou toi (voir plus bas).
+- **一** (1) **Dés du Carnet** : qui lance les dés, le Carnet ou toi ; l'aide à côté le rappelle (voir plus bas).
 - **二** (2) **dernier jet · Réinitialiser** : réglages repris du dernier jet de cette action, et le bouton qui les efface (voir plus bas).
 - **三** (3) **Réserve** : `5g3` = 5 dés lancés, 3 gardés.
 - **四** (4) **Réussite** : ta chance de réussite contre le ND final.
@@ -337,7 +337,7 @@ Le lanceur donne aussi **Min · Moy. · Max**, le point de Vide, et, sous **Plus
 
 **D'un jet à l'autre.** Le Carnet garde les réglages du dernier jet de chaque action (augmentations, manœuvres, bonus, ND) : l'étiquette **dernier jet** le signale. Le ND d'armure de la cible est commun à toutes tes attaques. Les points de Vide ne sont jamais repris. **Réinitialiser** remet l'action à zéro, ND de la cible compris.
 
-**Dés de l'outil ou vrais dés ?** Par défaut, l'outil lance les dés : bouton **Lancer**, résultat et historique. Le bouton **Dés du Carnet**, en haut du lanceur, choisit qui lance : allumé, le Carnet lance pour toi ; éteint, tu lances aux vrais dés et tu notes le total (le bouton **Lancer** disparaît). Le choix est mémorisé et vaut pour tous les jets. Avec tes dés, quand le score compte pour la suite (Initiative, attaques, Défense totale), saisis ton **Total** dans le pied du lanceur puis **Noter** (au-dessus, **Ton jet aux vrais dés** dit à quoi il servira) : le Carnet affiche ton Initiative, ajoute la Défense totale à ton ND d'armure et pré-remplit les dégâts (Augmentation des dégâts, Feinte), comme s'il avait lancé. Le total est celui de la ligne « lancer à la main », bonus compris.
+**Dés de l'outil ou vrais dés ?** Par défaut, l'outil lance les dés : bouton **Lancer**, résultat et historique. Le bouton **Dés du Carnet**, juste au-dessus de **Lancer**, choisit qui lance : allumé, le Carnet lance pour toi ; éteint, tu lances aux vrais dés et tu notes le total (le bouton **Lancer** disparaît). Le choix est mémorisé et vaut pour tous les jets. Avec tes dés, quand le score compte pour la suite (Initiative, attaques, Défense totale), saisis ton **Total** dans le pied du lanceur puis **Noter** (au-dessus, **Ton jet aux vrais dés** dit à quoi il servira) : le Carnet affiche ton Initiative, ajoute la Défense totale à ton ND d'armure et pré-remplit les dégâts (Augmentation des dégâts, Feinte), comme s'il avait lancé. Le total est celui de la ligne « lancer à la main », bonus compris.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/guide/sombre/06b-vrais-des.png">

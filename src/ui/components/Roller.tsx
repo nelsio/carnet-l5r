@@ -53,18 +53,10 @@ export function Roller({ onToast }: { onToast?: (text: string) => void } = {}) {
   const lastRoll = ui.lastRoll;
 
   const context = ui.situation === "combat" ? t.rules.combatSubs[ui.sub] : t.rules.situations[ui.situation];
-  // Contexte à gauche, bouton « Dés du Carnet » à droite, présent même sans action choisie (lot 63, annexe 63.1).
-  // Allumé : le Carnet lance ; éteint : vrais dés. Le libellé ne change pas, seul le dessin suit l'état (annexe 67.2).
+  // Le contexte seul : le bouton « Dés du Carnet » est passé dans le pied, au-dessus de Lancer (annexe 68.1).
   const head = (
     <div className="rhead">
       <div className="label">{context}</div>
-      <button type="button" className="dicebtn" aria-pressed={ui.showDiceRoller}
-        title={ui.showDiceRoller ? r.diceSource.onHint : r.diceSource.offHint}
-        onClick={() => dispatch({ type: "diceRoller", show: !ui.showDiceRoller })}>
-        <D6Icon />
-        <span>{r.diceSource.label}</span>
-        <span className="knob" aria-hidden="true" />
-      </button>
     </div>
   );
 
@@ -943,6 +935,18 @@ function RollBar({ action: a, tn, pool, manual, onRoll, onNote, onToast }: RollB
 
   return (
     <div className="rollbar" data-testid="rollbar">
+      {/* Qui lance, juste au-dessus du geste qu'il change (Lancer, ou Total + Noter) : allumé = le Carnet lance,
+          éteint = vrais dés ; le libellé ne change pas, seul le dessin suit l'état (annexes 67.2, 68.1). */}
+      <div className="rb-top">
+        {/* Vrais dés sans suite : pas de total à noter, l'aide ne le demande pas (annexe 68.3). */}
+        <span className="rb-who">{ui.showDiceRoller ? t.diceSource.onHint : manual ? t.diceSource.offHint : t.diceSource.offHintFree}</span>
+        <button type="button" className="dicebtn" aria-pressed={ui.showDiceRoller}
+          onClick={() => dispatch({ type: "diceRoller", show: !ui.showDiceRoller })}>
+          <D6Icon />
+          <span>{t.diceSource.label}</span>
+          <span className="knob" aria-hidden="true" />
+        </button>
+      </div>
       <div className="rb-main">
         {typeof tn === "number" && (
           <div className="rb-tn"><span className="label">{b.tn}</span><b data-testid="bar-tn">{tn}</b></div>
